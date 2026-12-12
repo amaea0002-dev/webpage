@@ -50,6 +50,7 @@ export default function ReferenceFooter() {
             <h2>{"Company & legal"}</h2>
             <Link href="/about">{"Our story"}</Link>
             <Link href="/contact">{"Contact"}</Link>
+            <Link href="/register-interest">{"Register your interest"}</Link>
             <Link href="/privacy">{"Privacy"}</Link>
             <Link href="/terms">{"Terms of service"}</Link>
             <Link href="/cookies">{"Cookies"}</Link>
