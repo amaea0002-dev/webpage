@@ -34,7 +34,13 @@ export default function ReferenceHeader() {
           <a href="https://app.amaea.co.uk/login" className="sign-in">
             {"Sign in"}
           </a>
+          <Link href="/register-interest" className="nav-register-menu">
+            {"Register your interest"}
+          </Link>
         </nav>
+        <Link className="nav-register" href="/register-interest">
+          {"Register interest"}
+        </Link>
         <Link className="button nav-demo" href="/contact#book-demo">
           {"Book demo"}
         </Link>
