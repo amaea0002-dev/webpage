@@ -32,8 +32,9 @@ export async function handleEnquiry(request: Request, dependencies: Dependencies
   const type = request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()
   const native = type === 'application/x-www-form-urlencoded'
   let values: EnquiryFields = {}
+  let waitlist = false
   const reply = (status: number, error: string, fields: Record<string, string> = {}, reference?: string) => {
-    if (native) return nativeResponse(status, error, values, fields, reference)
+    if (native) return nativeResponse(status, error, values, fields, reference, waitlist)
     return Response.json(status < 300 ? { ok: true, reference } : { error, ...(Object.keys(fields).length ? { fields } : {}) }, {
       status, headers: { 'Cache-Control': 'no-store', ...(status === 429 ? { 'Retry-After': '600' } : {}) },
     })
@@ -52,6 +53,8 @@ export async function handleEnquiry(request: Request, dependencies: Dependencies
       : reply(400, 'We could not read that submission. Please try again.')
   }
   const kind = body.kind
+  // The plain /register-interest page marks its submissions so they aren't filed as founders programme interest.
+  waitlist = kind === 'application' && body.source === 'waitlist'
   if (!isEnquiryKind(kind) || (kind !== 'application' && env.NEXT_PUBLIC_SITE_MODE !== 'full')) return reply(400, 'That form is not available.')
   values = Object.fromEntries(fieldsFor(kind).filter(field => typeof body[field.name] === 'string').map(field => [field.name, String(body[field.name])]))
   if (looksAutomated(body)) return reply(200, 'Thank you. Your interest is registered.')
@@ -69,7 +72,7 @@ export async function handleEnquiry(request: Request, dependencies: Dependencies
   // Identical retries use the same key throughout Resend’s 24-hour retention window, including midnight.
   const fingerprint = createHash('sha256').update(JSON.stringify([kind, result.fields])).digest('hex')
   const reference = `AM-${fingerprint.slice(0, 12).toUpperCase()}`
-  const label = { application: 'Founders programme interest', contact: 'Contact form', newsletter: 'Newsletter signup' }[kind]
+  const label = { application: waitlist ? 'Waitlist interest' : 'Founders programme interest', contact: 'Contact form', newsletter: 'Newsletter signup' }[kind]
   try {
     const response = await send('https://api.resend.com/emails', {
       method: 'POST',

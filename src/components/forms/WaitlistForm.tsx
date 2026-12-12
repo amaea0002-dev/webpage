@@ -7,7 +7,7 @@ import { FormStatus, FieldError, errorProps } from './FormStatus'
 import LoadingMark from '@/components/LoadingMark'
 import { ADVISER_BANDS, CLIENT_BANDS, LIMITS } from '@/lib/forms/validate'
 
-export function WaitlistForm() {
+export function WaitlistForm({ programme = true }: { programme?: boolean } = {}) {
   const { state, message, fieldErrors, reference, submit, clearFieldError } = useEnquirySubmit('application')
   const confirmation = useRef<HTMLDivElement>(null)
   useEffect(() => { if (state === 'sent') confirmation.current?.focus() }, [state])
@@ -17,7 +17,7 @@ export function WaitlistForm() {
       <svg className="success-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
       <span className="eyebrow">Thank you</span>
       <h3 className="h-section">Your interest is registered.</h3>
-      <p>We’ll use your details to follow up about the founders programme and let you know when applications open.</p>
+      <p>{programme ? 'We’ll use your details to follow up about the founders programme and let you know when applications open.' : 'We’ll use your details to let you know when Amaea is ready for your firm.'}</p>
       <p>Registering commits you to nothing.</p>
       {reference && <p className="registration-reference">Your reference: <strong>{reference}</strong></p>}
       <Link href="/" className="text-link">Back to Amaea</Link>
@@ -28,6 +28,7 @@ export function WaitlistForm() {
   return (
     <form className="registration-form" method="post" action="/api/enquiries" onSubmit={submit} onInput={clearFieldError} noValidate aria-busy={state === 'sending'}>
       <input type="hidden" name="kind" value="application" />
+      {!programme && <input type="hidden" name="source" value="waitlist" />}
       <p className="foot">Just your firm and email to get started. Everything else is optional.</p>
       <FormStatus state={state} message={message} sent="Your interest is registered." />
       <div className="field">
@@ -80,7 +81,7 @@ export function WaitlistForm() {
       </details>
       <input {...honeypotProps} />
       <button type="submit" className="btn btn-primary btn-lg" disabled={state === 'sending'}>{state === 'sending' ? <><LoadingMark small />Sending…</> : 'Register your interest →'}</button>
-      <p className="foot">We’ll use your details to reply about the founders programme. Registering commits you to nothing. Read our <Link href="/privacy">privacy notice</Link>.</p>
+      <p className="foot">{programme ? 'We’ll use your details to reply about the founders programme.' : 'We’ll use your details to reply about Amaea.'} Registering commits you to nothing. Read our <Link href="/privacy">privacy notice</Link>.</p>
       <p className="foot">Prefer email? <a href="mailto:hello@amaea.co.uk">hello@amaea.co.uk</a></p>
     </form>
   )
