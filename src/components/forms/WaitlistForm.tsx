@@ -28,6 +28,7 @@ export function WaitlistForm({ programme = true }: { programme?: boolean } = {})
   return (
     <form className="registration-form" method="post" action="/api/enquiries" onSubmit={submit} onInput={clearFieldError} noValidate aria-busy={state === 'sending'}>
       <input type="hidden" name="kind" value="application" />
+      {!programme && <input type="hidden" name="source" value="waitlist" />}
       <p className="foot">Just your firm and email to get started. Everything else is optional.</p>
       <FormStatus state={state} message={message} sent="Your interest is registered." />
       <div className="field">

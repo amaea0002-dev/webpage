@@ -119,3 +119,17 @@ test('rotating untrusted IP headers does not reset the actual fallback limiter',
   }
   assert.equal(sent, 5)
 })
+
+test('submissions from the plain waitlist page are labelled as waitlist, not founders programme', async () => {
+  const subjects: string[] = []
+  const send: typeof fetch = async (_url, init) => { subjects.push(JSON.parse(String(init?.body)).subject); return Response.json({ id: 'id' }) }
+  await handleEnquiry(request({ ...data, source: 'waitlist' }), { ...base, send })
+  await handleEnquiry(request(), { ...base, send })
+  assert.match(subjects[0], /^Waitlist interest: /)
+  assert.match(subjects[1], /^Founders programme interest: /)
+  const success = await (await handleEnquiry(request({ ...data, source: 'waitlist' }, true), { ...base, send })).text()
+  assert.doesNotMatch(success, /founders programme/i)
+  const retry = await (await handleEnquiry(request({ ...data, source: 'waitlist', email: 'wrong' }, true), { ...base, send })).text()
+  assert.match(retry, /name="source" value="waitlist"/)
+  assert.doesNotMatch(retry, /founders programme/i)
+})
