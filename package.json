@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "gsap": "^3.15.0",
-    "next": "16.3.6",
+    "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
@@ -27,9 +27,18 @@
     "@types/react-dom": "^19.3.0",
     "axe-core": "^4.13.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.3.6",
+    "eslint-config-next": "16.4.6",
     "playwright": "^1.63.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "cross-spawn@7": "^7.1.2",
+      "minimatch@10": "^11.0.13",
+      "zod@4": "^4.6.7",
+      "sharp": "^0.35.5",
+      "source-map-js@1": "^1.2.2"
+    }
   }
 }
