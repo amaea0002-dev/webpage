@@ -239,7 +239,11 @@ for (const [name, viewport] of [
     }
     await page.locator(".theme-toggle").click();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+    // The theme is remembered only after opting in on /cookies, so a reload
+    // without that returns to light.
     await page.reload();
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
+    await page.locator(".theme-toggle").click();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     await page.locator(".theme-toggle").click();
     assert.equal(
@@ -407,6 +411,9 @@ if (referenceDirectory)
   });
 await check("Interactive sample previews", async () => {
   await go(page, "/features");
+  // The samples sit in collapsed walkthroughs until they are opened.
+  const closed = page.locator("details.product-walkthrough:not([open]) > summary");
+  while ((await closed.count()) > 0) await closed.first().click();
   await page.locator('[data-client-filter="risk"]').click();
   assert.equal(await page.locator(".client-row:visible").count(), 1);
   await page.locator('[data-client-filter="all"]').click();
@@ -424,13 +431,13 @@ await check("Interactive sample previews", async () => {
   await page.locator('[data-question="rmar"]').click();
   assert.match(
     await page.locator("#assistant-answer").innerText(),
-    /does not hold/,
+    /does not access your firm.s live reporting dates/,
   );
   await page.locator("#assistant-input").fill("An unrecognised question");
   await page.locator('#assistant-form button[type="submit"]').click();
   assert.match(
     await page.locator("#assistant-answer").innerText(),
-    /sample responses/,
+    /Choose a suggested question/,
   );
   await page.locator("#horizon-preview").click();
   assert.match(
@@ -462,7 +469,7 @@ await check("Pricing billing toggle and FAQ", async () => {
   ]);
   assert.match(
     await page.locator(".primary-plans .plan").first().innerText(),
-    /Up to 600 active clients/,
+    /Up to 600 active individuals/,
   );
   assert.match(
     await page.locator(".page-intro").innerText(),
@@ -487,12 +494,12 @@ await check("Pricing billing toggle and FAQ", async () => {
   assert.deepEqual(
     await page
       .getByRole("row", {
-        name: "Active clients 600 1,000 Unlimited 100",
+        name: "Active individuals 600 1,000 Unlimited 300",
         exact: true,
       })
       .locator("td")
       .allTextContents(),
-    ["600", "1,000", "Unlimited", "100"],
+    ["600", "1,000", "Unlimited", "300"],
   );
   const columns = await page
     .locator(".work-cost-grid article")
@@ -598,7 +605,8 @@ for (const width of [1440, 390]) {
     assert.equal(await p.locator(".story-beat").count(), 15);
     assert.equal(
       await p
-        .locator(".hero-promise")
+        .locator(".hero-signature-pen")
+        .first()
         .evaluate((e) => getComputedStyle(e).animationName),
       "none",
     );

@@ -3051,6 +3051,9 @@ tbody th {
 .missing-entry {
   color: #952e38;
 }
+:root[data-theme="dark"] .missing-entry {
+  color: #ff9aa5;
+}
 .missing-signed-date {
   background: #f9eddd;
   color: #895319;
