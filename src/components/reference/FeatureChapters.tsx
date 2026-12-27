@@ -182,7 +182,7 @@ export default function FeatureChapters() {
                   <span className="status breach">{"Critical"}</span>
                   <strong>{"Annual review overdue"}</strong>
                   <p>{"Sarah Wilson · ongoing suitability review"}</p>
-                  <small>{"COBS 9.5 · source to verify"}</small>
+                  <small>{"Review records · source to verify"}</small>
                 </div>
                 <button
                   className="resolve"
