@@ -38,6 +38,7 @@ function describe(source: EnquirySource, fields: EnquiryFields, submittedAt: str
   return [...lines, fields.marketing ? `Marketing emails: Yes, agreed at ${submittedAt}` : 'Marketing emails: No', `Wording shown: “${MARKETING_CONSENT}”`]
 }
 const withOther = (choice = '', other = '') => other ? `Other: ${other}` : choice
+const heardFrom = ({ heard, heardOther, heardFirm }: EnquiryFields) => heardFirm ? `${heard}: ${heardFirm}` : withOther(heard, heardOther)
 
 export async function handleEnquiry(request: Request, dependencies: Dependencies = {}): Promise<Response> {
   const env = dependencies.env ?? process.env
@@ -133,7 +134,7 @@ export async function handleEnquiry(request: Request, dependencies: Dependencies
   const track = async () => {
     const outcome = await recordInTracker({
       date: submittedAt, source: SOURCE_LABELS[source], name: fields.name, role: fields.role ?? '', firm: fields.firm, email: fields.email,
-      clients: fields.clients ?? '', crm: withOther(fields.crm, fields.crmOther), start: fields.start ?? '', heard: withOther(fields.heard, fields.heardOther),
+      clients: fields.clients ?? '', crm: withOther(fields.crm, fields.crmOther), start: fields.start ?? '', heard: heardFrom(fields),
       needs: fields.needs ?? '', message: fields.message ?? '', consent: source === 'invite-only' ? 'Not asked' : fields.marketing ? 'Yes' : 'No', reference, status: 'New',
     }, env, send)
     if (outcome === 'failed' || outcome === 'misconfigured') log({ event: `enquiry.tracker_${outcome}`, reference })

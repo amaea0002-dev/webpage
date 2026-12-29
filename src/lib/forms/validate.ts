@@ -42,6 +42,8 @@ type FieldSpec = {
   tick?:     boolean
   /** Free text kept only while this other field is "Other" or unanswered. */
   otherFor?: string
+  /** With otherFor: keep the text only beside exactly this answer instead. */
+  otherValue?: string
 }
 
 export const SEPARATOR = ', '
@@ -49,7 +51,8 @@ export const SEPARATOR = ', '
 export const CLIENT_BANDS = ['Under 100', '100–249', '250–499', '500–999', '1,000+'] as const
 export const CRMS = ['Intelliflo', 'Iress Xplan', 'Curo', 'Plannr', 'Advisa Centa', 'Salesforce', 'Other'] as const
 export const START_TIMES = ['As soon as possible', 'In the next six months', 'Just exploring for now'] as const
-export const HEARD_FROM = ['LinkedIn', 'Recommended by another firm', 'An event', 'Search engine', 'Other'] as const
+export const RECOMMENDED = 'Recommended by another firm'
+export const HEARD_FROM = ['LinkedIn', RECOMMENDED, 'An event', 'Search engine', 'Other'] as const
 export const NEEDS = ['Overdue annual reviews', 'Missing client documents', 'Consumer Duty board reports', 'Vulnerable client evidence', 'RMAR reporting', 'Getting ready for an FCA visit'] as const
 export const CONTACT_SUBJECTS = ['Demo request', 'Founders programme', 'Integration', 'Press', 'Something else'] as const
 
@@ -72,6 +75,7 @@ const WAITLIST_ONLY_FIELDS: FieldSpec[] = [
   { name: 'start',      label: 'When are you looking to start?', max: LIMITS.short, oneOf: START_TIMES },
   { name: 'heard',      label: 'Where did you hear about us?',   max: LIMITS.short, oneOf: HEARD_FROM },
   { name: 'heardOther', label: 'If other, where did you hear about us?', max: LIMITS.short, otherFor: 'heard' },
+  { name: 'heardFirm',  label: 'Which firm recommended us?',     max: LIMITS.short, otherFor: 'heard', otherValue: RECOMMENDED },
 ]
 const WAITLIST_FIELDS: FieldSpec[] = [
   ...INVITE_FIELDS.slice(0, 7),
@@ -136,9 +140,12 @@ export function validateEnquiry(kind: EnquiryKind, input: unknown, source: Enqui
       if (value === 'yes') fields[spec.name] = 'yes'
       continue
     }
-    // Without JavaScript this box may be filled before "Other" is chosen, so
-    // keep it unless a listed option was picked instead.
-    if (spec.otherFor && fields[spec.otherFor] && fields[spec.otherFor] !== 'Other') continue
+    if (spec.otherFor) {
+      const choice = fields[spec.otherFor]
+      // Where every box is showing, "If other" may be filled before "Other" is
+      // chosen, so keep it unless a listed option was picked instead.
+      if (spec.otherValue ? choice !== spec.otherValue : choice && choice !== 'Other') continue
+    }
 
     if (!value) {
       if (spec.required) errors[spec.name] = `${spec.label} is required.`

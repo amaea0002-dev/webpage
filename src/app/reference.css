@@ -3172,12 +3172,15 @@ tbody th {
 
 /* Contact, registration and invite pages. */
 .contact-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding: 0 0 95px; }
-.contact-card { display: flex; flex-direction: column; align-items: flex-start; padding: 34px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.contact-card, .interest { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.contact-card { display: flex; flex-direction: column; align-items: flex-start; padding: 34px; }
 .contact-card h2 { font-size: 27px; margin-bottom: 15px; }
 .contact-card p { font-size: 15px; line-height: 1.8; margin-bottom: 26px; }
 .contact-card .underlined { margin-top: auto; color: var(--plum); overflow-wrap: anywhere; }
 
-.interest { max-width: 720px; width: calc(100% - 40px); margin: 64px auto 100px; padding: 56px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+.interest { max-width: 720px; width: calc(100% - 40px); margin: 64px auto 100px; padding: 56px; }
+/* In dark mode the usual field colour is the card colour, so use the page colour. */
+[data-theme="dark"] .interest { --field: var(--paper); }
 .interest-calendar { max-width: 960px; }
 .interest-mark { display: block; width: 46px; height: 54px; margin: 0 auto 26px; color: var(--plum); }
 .interest-head { text-align: center; max-width: 560px; margin: 0 auto 40px; }
@@ -3197,11 +3200,12 @@ tbody th {
 .interest-form :is(input, select, textarea):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .interest-form [aria-invalid="true"] { border-color: #a12727; }
 [data-theme="dark"] .interest-form [aria-invalid="true"] { border-color: #ffbaba; }
-/* The two "If other" boxes stay visible wherever :has() is missing. */
+/* The follow-up boxes stay visible wherever :has() is missing. */
 @supports selector(:has(a)) {
   .interest-form .field-other { display: none; }
   .interest-form:has(select[name="crm"] option[value="Other"]:checked) .field-other-crm,
-  .interest-form:has(select[name="heard"] option[value="Other"]:checked) .field-other-heard { display: flex; }
+  .interest-form:has(select[name="heard"] option[value="Other"]:checked) .field-other-heard,
+  .interest-form:has(select[name="heard"] option[value="Recommended by another firm"]:checked) .field-other-firm { display: flex; }
 }
 .interest-form fieldset { border: 0; padding: 0; margin: 4px 0 28px; min-width: 0; }
 .interest-form legend { padding: 0; font-size: 14px; }
@@ -3219,7 +3223,7 @@ tbody th {
 .interest .form-status { font-size: 15px; }
 .interest .form-status:focus { outline: none; }
 .interest-reference { font-size: 14px; overflow-wrap: anywhere; }
-.founding-places { margin: 0 0 40px; padding: 32px; border-radius: 14px; background: var(--surface); }
+.founding-places { margin: 0 0 40px; padding: 32px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
 .founding-places h2 { font-size: 26px; margin: 14px 0; }
 .founding-places p { font-size: 15px; line-height: 1.75; }
 .founding-places ul { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 10px; font-size: 15px; color: var(--ink); }
@@ -3237,7 +3241,7 @@ tbody th {
 @media (max-width: 760px) {
   .contact-cards { grid-template-columns: 1fr; padding-bottom: 60px; }
   .contact-card { padding: 26px; }
-  .interest { margin: 28px auto 60px; padding: 34px 22px; border-radius: 16px; }
+  .interest { margin: 28px auto 60px; padding: 34px 22px; }
   .interest-head { margin-bottom: 30px; }
   .interest-form .form-row { gap: 0; }
   .tick-grid { grid-template-columns: 1fr; }

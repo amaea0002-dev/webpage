@@ -520,6 +520,18 @@ await check("Registration form with mocked replies (no email)", async () => {
     await page.locator("#interest-" + select).selectOption("Other");
     assert.equal(await page.locator("#interest-" + other).isVisible(), true);
   }
+  // The recommending firm is asked for only beside that answer.
+  const firm = page.getByLabel("Which firm recommended us?");
+  for (const heard of ["", "LinkedIn", "Other", "Recommended by another firm"]) {
+    await page.locator("#interest-heard").selectOption(heard);
+    assert.equal(
+      await firm.isVisible(),
+      heard === "Recommended by another firm",
+      heard,
+    );
+  }
+  assert.equal(await page.locator("#interest-heardOther").isVisible(), false);
+  await firm.fill("Sterling Wealth");
   await page.getByLabel("RMAR reporting").check();
   await page.getByLabel("Overdue annual reviews").check();
   await submit.click();
@@ -530,6 +542,8 @@ await check("Registration form with mocked replies (no email)", async () => {
   );
   assert.deepEqual(sent.needs, ["Overdue annual reviews", "RMAR reporting"]);
   assert.equal(sent.source, "waitlist");
+  assert.equal(sent.heardFirm, "Sterling Wealth");
+  assert.equal(await firm.inputValue(), "Sterling Wealth");
   assert.equal("marketing" in sent, false);
   for (const welcome of [false, true]) {
     reply = { json: { ok: true, reference: "AM-PREVIEW-TEST", welcome } };
@@ -752,6 +766,10 @@ await check("Without JavaScript", async () => {
   );
   await np.locator("#interest-crm").selectOption("Other");
   assert.ok(await np.locator("#interest-crmOther").isVisible());
+  await np
+    .locator("#interest-heard")
+    .selectOption("Recommended by another firm");
+  assert.ok(await np.locator("#interest-heardFirm").isVisible());
 });
 await nojs.close();
 await browser.close();

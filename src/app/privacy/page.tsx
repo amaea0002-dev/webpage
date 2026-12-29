@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <h2 className="h-section">2. Information we use</h2>
       <ul>
         <li>Your name, firm’s name and work email address when you register your interest or reply to an invitation.</li>
-        <li>Any optional information you provide: your role, number of clients, CRM, what would help you most and anything else you tell us. The registration form also asks when you are looking to start and where you heard about us.</li>
+        <li>Any optional information you provide: your role, number of clients, CRM, what would help you most and anything else you tell us. The registration form also asks when you are looking to start, where you heard about us and, if another firm recommended us, its name.</li>
         <li>Whether you ticked the box for marketing emails, with the wording you saw and the time you agreed.</li>
         <li>Technical request information used to serve and protect the site, such as IP address, browser information, requested page, time and response status. Our hosting provider processes request and security logs.</li>
         <li>Your name, contact details and the contents of correspondence if you email the team directly.</li>
