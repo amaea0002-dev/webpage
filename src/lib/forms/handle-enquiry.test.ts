@@ -250,6 +250,31 @@ test('the tracker row is complete, and can run after the visitor has their answe
   assert.deepEqual(service.calls.at(-1)?.body.row, { date: '2026-09-25T00:00:00.000Z', source: 'Waitlist', name: 'Test Person', role: '', firm: 'Example & Partners', email: 'test@example.test', clients: '', crm: 'Other: In-house', start: '', heard: '', needs: '', message: '', consent: 'Yes', reference, status: 'New' })
 })
 
+test('the recommending firm reaches the email and the existing sheet column', async () => {
+  const heard = 'Recommended by another firm'
+  for (const [answers, cell, line] of [
+    [{ heard, heardFirm: 'Sterling Wealth' }, 'Recommended by another firm: Sterling Wealth', 'Which firm recommended us: Sterling Wealth'],
+    [{ heard }, heard, 'Which firm recommended us: Not given'],
+    [{ heard: 'LinkedIn', heardFirm: 'Sterling Wealth' }, 'LinkedIn', 'Which firm recommended us: Not given'],
+    [{ heard: 'Other', heardOther: 'A podcast' }, 'Other: A podcast', 'If other, where did you hear about us: A podcast'],
+  ] as const) {
+    const service = services()
+    await handleEnquiry(request({ ...signed, ...answers }), { ...base, env: everything, send: service.send })
+    const { row } = service.calls.find(call => call.host === 'script.google.com')!.body as { row: Record<string, string> }
+    assert.equal(row.heard, cell)
+    assert.equal(Object.keys(row).length, 15)
+    assert.ok(String(service.emails()[0].text).split('\n').includes(line), line)
+  }
+})
+
+test('without JavaScript a refusal keeps the recommending firm on the page', async () => {
+  const service = services()
+  const form = new URLSearchParams({ ...data, heard: 'Recommended by another firm', heardFirm: 'Sterling Wealth' })
+  const response = await handleEnquiry(new Request('https://amaea.co.uk/api/enquiries', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://amaea.co.uk' }, body: form }), { ...base, env: everything, send: service.send })
+  assert.equal(response.status, 403)
+  assert.match(await response.text(), /name="heardFirm"[^>]*value="Sterling Wealth"/)
+})
+
 test('a failed native invite still offers the calendar; a failed registration does not', async () => {
   const send: typeof fetch = async () => new Response('', { status: 500 })
   const invite = await (await handleEnquiry(request({ ...data, source: 'invite-only' }, true), { ...base, send })).text()
