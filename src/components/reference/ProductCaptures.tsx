@@ -11,7 +11,7 @@ export default function ProductCaptures() {
     <section className="product-captures shell" aria-labelledby="product-captures-title">
       <span className="eyebrow">Inside Amaea</span>
       <h2 id="product-captures-title">More of your workspace.</h2>
-      <p>These screens are captured from the working app using fictional records. Open any screenshot to see the full view.</p>
+      <p>These screens are captured from the working app using fictional records.</p>
       <div className="product-captures-grid">
         {captures.map((capture) => (
           <figure key={capture.screen}>

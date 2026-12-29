@@ -412,6 +412,8 @@ if (referenceDirectory)
   });
 await check("Interactive sample previews", async () => {
   await go(page, "/features");
+  assert.equal(await page.locator("img.product-screenshot").count(), 10);
+  assert.equal(await page.locator("a img.product-screenshot").count(), 0);
   // The samples sit in collapsed walkthroughs until they are opened.
   const closed = page.locator("details.product-walkthrough:not([open]) > summary");
   while ((await closed.count()) > 0) await closed.first().click();
