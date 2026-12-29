@@ -7,7 +7,7 @@ export const metadata = pageMetadata('Terms of service · Amaea', 'Terms for usi
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of service." eyebrow="Website and service information" lastUpdated="3 October 2026">
+    <LegalPage title="Terms of service." eyebrow="Website and service information" lastUpdated="29 December 2026">
       <p className="body-large">These terms explain how you may use amaea.co.uk, its public product walkthroughs and its enquiry forms. Paid access to the Amaea platform is governed by the separate written agreement made with your firm.</p>
 
       <h2>1. Who operates the website</h2>
@@ -27,9 +27,9 @@ export default function TermsPage() {
       <p>Amaea supports compliance work by qualified financial planning and compliance professionals. Website information, demonstrations, AI answers, findings and draft reports are not legal advice, regulated financial advice or a guarantee of regulatory compliance.</p>
       <p>Your firm remains responsible for deciding which obligations apply, checking the underlying client records and source evidence, and reviewing and signing off advice, findings and reports. Verify AI outputs and regulatory references before relying on them.</p>
 
-      <h2>5. Product walkthroughs and integrations</h2>
-      <p>Public walkthroughs use example client records to explain the product. They do not access your firm’s live client records or connect your accounts. Connection availability, provider permissions and the scope of each integration are confirmed during onboarding.</p>
-      <p>The public document selector demonstrates the import workflow. Selecting a file there does not upload it to Amaea. Do not use public enquiries or demonstrations to submit real client records, passwords or other sensitive information.</p>
+      <h2>5. Product examples and integrations</h2>
+      <p>Public pages use example client records to explain the product. They do not access your firm’s live client records or connect your accounts. Connection availability, provider permissions and the scope of each integration are confirmed during onboarding.</p>
+      <p>Do not use public enquiries or demonstrations to submit real client records, passwords or other sensitive information.</p>
 
       <h2>6. Content and intellectual property</h2>
       <p>The website design, branding, text and other materials belong to Amaea or their respective owners and licensors. You may view, link to and print reasonable extracts for your firm’s internal evaluation, keeping relevant acknowledgements. Other copying, resale or reuse of Amaea branding requires permission unless permitted by law or an applicable licence.</p>
