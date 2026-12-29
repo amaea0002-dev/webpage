@@ -410,58 +410,12 @@ if (referenceDirectory)
       assert.ok(logoMatches);
     }
   });
-await check("Interactive sample previews", async () => {
+await check("Product screenshots", async () => {
   await go(page, "/features");
   assert.equal(await page.locator("img.product-screenshot").count(), 10);
+  // Plain images: no links, expanders or sample panels around them.
   assert.equal(await page.locator("a img.product-screenshot").count(), 0);
-  // The samples sit in collapsed walkthroughs until they are opened.
-  const closed = page.locator("details.product-walkthrough:not([open]) > summary");
-  while ((await closed.count()) > 0) await closed.first().click();
-  await page.locator('[data-client-filter="risk"]').click();
-  assert.equal(await page.locator(".client-row:visible").count(), 1);
-  await page.locator('[data-client-filter="all"]').click();
-  await page.locator(".client-row").nth(1).click();
-  assert.match(
-    await page.locator(".client-detail .eyebrow").innerText(),
-    /AMELIA/,
-  );
-  await page.locator("#play-client").click();
-  await page.waitForFunction(() =>
-    document.querySelector("#client-progress").textContent.includes("3 / 3"),
-  );
-  await page.locator(".resolve").first().click();
-  assert.match(await page.locator("#alert-count").innerText(), /2 open/);
-  await page.locator('[data-question="rmar"]').click();
-  assert.match(
-    await page.locator("#assistant-answer").innerText(),
-    /does not access your firm.s live reporting dates/,
-  );
-  await page.locator("#assistant-input").fill("An unrecognised question");
-  await page.locator('#assistant-form button[type="submit"]').click();
-  assert.match(
-    await page.locator("#assistant-answer").innerText(),
-    /Choose a suggested question/,
-  );
-  await page.locator("#horizon-preview").click();
-  assert.match(
-    await page.locator("#horizon-result").innerText(),
-    /Sample update/,
-  );
-  await page.locator("#draft-report").click();
-  assert.match(
-    await page.locator("#draft-status").innerText(),
-    /reviewer sign-off/,
-  );
-  await page.locator('[data-integration-tab="import"]').click();
-  await page.locator("#import-file").setInputFiles({
-    name: "synthetic-preview.txt",
-    mimeType: "text/plain",
-    buffer: Buffer.from("Synthetic file for local UI testing only."),
-  });
-  assert.match(
-    await page.locator("#import-status").innerText(),
-    /No file is uploaded/,
-  );
+  assert.equal(await page.locator(".feature-chapters details").count(), 0);
 });
 await check("Pricing billing toggle and FAQ", async () => {
   await go(page, "/pricing");
