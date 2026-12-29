@@ -22,9 +22,9 @@ export default function ReferenceFooter() {
               </svg>
             </Link>
             <p>
-              {"Every client. Every review."}
+              {"Your peace of mind."}
               <br />
-              {"Every document."}
+              {"Every client. Every review. Every document."}
             </p>
           </div>
           <div>
@@ -59,11 +59,6 @@ export default function ReferenceFooter() {
         </div>
         <div className="footer-bottom">
           <span>{"© 2026 Amaea"}</span>
-          <span>
-            {
-              "Findings and drafts require review and sign-off by qualified compliance staff."
-            }
-          </span>
         </div>
       </div>
     </footer>
