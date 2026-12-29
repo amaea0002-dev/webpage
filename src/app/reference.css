@@ -3230,7 +3230,9 @@ tbody th {
 .booking-calendar-shell { --calendar-paper: #edeaed; --calendar-ink: #241c22; background: var(--calendar-paper); border-radius: 14px; overflow: hidden; }
 .booking-calendar-shell[data-calendar-theme="dark"] { --calendar-paper: #26122a; --calendar-ink: #fbf4f9; }
 .booking-calendar-status:not(.sr-only) { padding: 16px 24px; font-size: 14px; color: var(--calendar-ink); }
-.booking-calendar { height: 760px; width: 100%; }
+/* Calendly sets its own height here. Never let it go below the frame, or its
+ * cookie buttons are cut off. */
+.booking-calendar { height: 760px; min-height: 700px; width: 100%; }
 .booking-calendar iframe { width: 100%; height: 100%; min-height: 700px; border: 0; }
 @media (max-width: 760px) {
   .contact-cards { grid-template-columns: 1fr; padding-bottom: 60px; }
