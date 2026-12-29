@@ -11,7 +11,7 @@ test('embeds only the trusted Calendly host',()=>{
 })
 test('keeps provider cookie controls and excludes forwarded contact data',()=>{
  const url=new URL(calendlyEmbedUrl(APPROVED_BOOKING_URL+'?hide_gdpr_banner=1&email=someone@example.test#fragment')!)
- assert.equal(url.pathname,'/hasna-amaea/demo')
+ assert.equal(url.pathname,'/hasna-amaea/your-amaea-setup-call-with-hasna')
  assert.equal(url.searchParams.get('hide_event_type_details'),'1')
  assert.equal(url.searchParams.has('hide_gdpr_banner'),false)
  assert.equal(url.searchParams.has('email'),false)

@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { handleEnquiry } from './handle-enquiry.ts'
 import { MARKETING_CONSENT } from './validate.ts'
+import { APPROVED_BOOKING_URL } from '../booking.ts'
 import { readLimitedBody, MAX_BODY_BYTES, BodyTooLarge } from './read-body.ts'
 
 const env = { RESEND_API_KEY: 'test-key', ENQUIRY_FROM: 'test@example.test', ENQUIRY_INBOX: 'inbox@example.test' }
@@ -252,7 +253,7 @@ test('the tracker row is complete, and can run after the visitor has their answe
 test('a failed native invite still offers the calendar; a failed registration does not', async () => {
   const send: typeof fetch = async () => new Response('', { status: 500 })
   const invite = await (await handleEnquiry(request({ ...data, source: 'invite-only' }, true), { ...base, send })).text()
-  assert.match(invite, /href="https:\/\/calendly\.com\/hasna-amaea\/demo"/)
+  assert.ok(invite.includes(`href="${APPROVED_BOOKING_URL}"`))
   assert.doesNotMatch(await (await handleEnquiry(request(data, true), { ...base, send })).text(), /calendly/)
   const success = await (await handleEnquiry(request({ ...data, source: 'invite-only' }, true), { ...base, send: respond() })).text()
   assert.match(success, /Pick a time that suits you/)
