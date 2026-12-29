@@ -26,14 +26,15 @@ the static project's old output-directory settings. Keep the existing
 Do not change the app subdomain or email DNS.
 
 The new route set includes Home, About, Features, Pricing and Contact, plus
-Register Interest, Privacy and Cookies. Founders redirects to registration.
+Register Interest, Privacy, Cookies, Terms and Security. `/invite-only` is
+published for people sent the link, but is noindex and absent from the sitemap,
+header and footer. Founders and Waitlist redirect to registration.
 `/signin` still points to the app. HTML-form URLs redirect to their clean
 equivalents. Other legacy routes, including draft contractual terms, return 404.
 Do not use `NEXT_PUBLIC_SITE_MODE=full` to enable unreviewed legacy content.
 
-Set `NEXT_PUBLIC_BOOKING_URL` to the team's approved HTTPS scheduler address
-before building. Until supplied, the demo card links to the existing contact
-email. The preview does not invent availability or confirm bookings.
+`NEXT_PUBLIC_BOOKING_URL` can replace the approved Calendly address used on
+`/invite-only`. It must be HTTPS and is read when the site is built.
 
 Email delivery requires `RESEND_API_KEY` and a verified sender. Existing
 `WAITLIST_FROM_EMAIL` / `WAITLIST_TO_EMAIL`, `DEMO_FROM_EMAIL` /
@@ -41,6 +42,16 @@ Email delivery requires `RESEND_API_KEY` and a verified sender. Existing
 work. The previous defaults are retained: the relevant Amaea sender at
 `hello@amaea.co.uk`, delivering to `founders@amaea.co.uk`. `ENQUIRY_FROM` and
 `ENQUIRY_INBOX` can override these. Never put credentials in source control.
+
+Three optional features stay off until configured. See
+[Website operations](docs/WEBSITE-OPERATIONS.md#optional-form-features).
+
+| Setting | Turns on |
+| --- | --- |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` | Cloudflare's security check on the registration form |
+| `WELCOME_EMAIL_ENABLED=true` (needs Turnstile too) | The welcome email from Hasna. `WELCOME_EMAIL_FROM` changes its sender |
+| `ENQUIRY_TRACKER_URL` and `ENQUIRY_TRACKER_SECRET` | [The Google Sheet tracker](docs/ENQUIRY-TRACKER.md) |
+
 Existing `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` enable the
 shared rate limiter; otherwise a bounded per-instance fallback applies.
 

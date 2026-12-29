@@ -11,19 +11,28 @@ if (process.argv.includes('--wait')) {
   assert.ok(ready, 'Website did not start within 30 seconds')
 }
 const results = []
-for (const path of ['/', '/about', '/features', '/pricing', '/contact', '/waitlist', '/privacy', '/cookies']) {
+for (const path of ['/', '/about', '/features', '/pricing', '/contact', '/register-interest', '/invite-only', '/privacy', '/cookies']) {
   const response = await fetch(new URL(path, base), { signal: AbortSignal.timeout(15_000) })
   assert.equal(response.status, 200, `${path} must be available`)
   assert.ok(response.headers.get('content-security-policy'), `${path} must have a CSP`)
   const html = await response.text()
   assert.match(html, /rel="canonical"/, `${path} canonical missing`)
   assert.match(html, /property="og:image"/, `${path} social image missing`)
-  if (path === '/waitlist') {
+  if (path === '/register-interest' || path === '/invite-only') {
     assert.match(html, /method="post"/, 'Registration must use POST without JavaScript')
     assert.match(html, /action="\/api\/enquiries"/, 'Native registration endpoint missing')
   }
+  assert.equal(/<meta name="robots" content="[^"]*noindex/.test(html), path === '/invite-only', `${path} search visibility`)
   results.push({ path, status: response.status })
 }
+for (const path of ['/waitlist', '/founders']) {
+  const response = await fetch(new URL(path, base), { redirect: 'manual' })
+  assert.equal(response.status, 307, `${path} must redirect temporarily`)
+  assert.equal(new URL(response.headers.get('location'), base).pathname, '/register-interest', `${path} destination`)
+}
+const sitemap = await (await fetch(new URL('/sitemap.xml', base))).text()
+assert.match(sitemap, /\/register-interest</)
+assert.doesNotMatch(sitemap, /invite-only|waitlist/, 'Unlisted pages must stay out of the sitemap')
 const image = await fetch(new URL('/opengraph-image', base))
 assert.equal(image.status, 200)
 assert.match(image.headers.get('content-type') ?? '', /image\/png/)
