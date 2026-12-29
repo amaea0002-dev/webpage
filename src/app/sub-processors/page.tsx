@@ -58,6 +58,9 @@ export default function SubProcessorsPage() {
 
       <p>“Where” is the main place each company stores or processes the data. Their support teams and systems may be in other countries too. Our <Link href="/privacy#providers">privacy notice</Link> explains how website information is protected when it leaves the UK.</p>
 
+      <h2>If this list changes</h2>
+      <p>We’ll give customers at least 30 days’ notice before we add or replace a company that handles their client data.</p>
+
       <h2>Questions?</h2>
       <p>Email <a href="mailto:privacy@amaea.co.uk">privacy@amaea.co.uk</a>. You can also read <Link href="/security">how we keep your clients’ data safe</Link>.</p>
     </LegalPage>
