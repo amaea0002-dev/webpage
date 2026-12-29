@@ -2887,15 +2887,6 @@ tbody th {
 }
 .hero-signature-frame[data-animated="false"] .hero-signature-pen,
 .hero-signature-frame[data-animated="false"] .hero-signature-tagline { animation: none !important; }
-.hero-signature-replay {
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  margin: -14px auto 0; min-height: 44px; padding: 8px 14px; border: 0;
-  border-radius: 24px; background: transparent; color: var(--muted);
-  font: inherit; font-size: 12px; cursor: pointer;
-  transition: background 120ms ease-out, color 120ms ease-out;
-}
-.hero-signature-replay:hover { color: var(--plum); background: var(--surface); }
-.hero-signature-replay:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
 .hero-home .hero-descriptor {
   width: auto; white-space: normal; text-align: center; clip-path: none;
   animation: hero-signature-appear 400ms cubic-bezier(.4,0,.2,1) 3s both;
@@ -2918,7 +2909,6 @@ tbody th {
   .hero-signature-tagline { font-size: 60px; transform: translateY(-2px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-signature-replay { display: none; }
   .hero-signature-pen { animation: none !important; stroke-dashoffset: 0; }
   .hero-signature-tagline { animation: none !important; clip-path: none; opacity: 1; }
   .hero-home .hero-descriptor { opacity: 1; transform: none; }
