@@ -106,6 +106,22 @@ export function initializeReference() {
     }
     syncTheme();
   });
+  // Next leaves the scroll position alone when a link points at the page
+  // already open, and stops at the wrong section when it only drops the hash.
+  // Handle those clicks here, before Next sees them.
+  const followSamePageLink = (event) => {
+    const link = event.target.closest?.("a[href]");
+    if (!link || link.target || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+    if (!url.hash) {
+      event.preventDefault();
+      if (location.hash) history.pushState(null, "", url);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else if (url.hash === location.hash)
+      document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  };
+  listen(document, "click", followSamePageLink, { capture: true });
   const menu = $(".menu-toggle"),
     nav = $("#navigation");
   const closeMenu = () => {
@@ -378,116 +394,8 @@ export function initializeReference() {
       });
     }),
   );
-  $$("[data-client-filter]").forEach((b) =>
-    listen(b, "click", () => {
-      $$("[data-client-filter]").forEach((x) => {
-        x.classList.toggle("selected", x === b);
-        x.setAttribute("aria-pressed", String(x === b));
-      });
-      $$(".client-row").forEach(
-        (row) =>
-          (row.hidden =
-            b.dataset.clientFilter !== "all" &&
-            row.dataset.status !== b.dataset.clientFilter),
-      );
-    }),
-  );
-  $$(".client-row").forEach((row) =>
-    listen(row, "click", () => {
-      $(".client-detail .eyebrow").textContent =
-        `${row.dataset.client.toUpperCase()} · CLIENT JOURNEY`;
-      $("#client-context").textContent = $("small", row).textContent;
-      $("#client-progress").textContent = "Client journey";
-    }),
-  );
-  let journeyTimer;
-  listen($("#play-client"), "click", () => {
-    clearTimeout(journeyTimer);
-    const steps = $$(".journey-track span");
-    steps.forEach((s, i) => s.classList.toggle("done", i === 0));
-    $("#client-context").textContent =
-      "Checking the document and its client match…";
-    $("#client-progress").textContent = "1 / 3 · Evidence received";
-    const finish = () => {
-      steps.forEach((s) => s.classList.add("done"));
-      $("#client-context").textContent =
-        "Signed agreement matched. Review evidence recorded.";
-      $("#client-progress").textContent = "3 / 3 · Sample journey complete";
-    };
-    if (reduced.matches) {
-      finish();
-      return;
-    }
-    journeyTimer = setTimeout(() => {
-      steps[1].classList.add("done");
-      $("#client-progress").textContent = "2 / 3 · Document matched";
-      journeyTimer = setTimeout(finish, 1100);
-    }, 1100);
-  });
-  $$(".resolve").forEach((b) =>
-    listen(b, "click", () => {
-      const resolved = b.closest(".insight").classList.toggle("resolved");
-      b.textContent = resolved ? "Undo" : "Resolve";
-      b.setAttribute("aria-pressed", String(resolved));
-      const count = $$(".insight:not(.resolved)").length;
-      $("#alert-count").textContent =
-        `${count} open issue${count === 1 ? "" : "s"}`;
-    }),
-  );
-  const answers = {
-    priority:
-      "Start with Sarah Wilson’s overdue review, then Oliver Bennett’s missing agreement. Check the supporting evidence and record your judgement.",
-    duty: "Review the outstanding outcome evidence and vulnerability reassessments before completing the Consumer Duty board pack. Your qualified reviewer retains the assessment and sign-off.",
-    rmar: "Use the firm’s reporting schedule in Governance to confirm the applicable return and deadline. This walkthrough does not access your firm’s live reporting dates.",
-  };
-  $$("[data-question]").forEach((b) =>
-    listen(
-      b,
-      "click",
-      () => ($("#assistant-answer").textContent = answers[b.dataset.question]),
-    ),
-  );
-  listen($("#assistant-form"), "submit", (e) => {
-    e.preventDefault();
-    const q = $("#assistant-input").value.toLowerCase();
-    $("#assistant-answer").textContent = q.includes("rmar")
-      ? answers.rmar
-      : q.includes("duty")
-        ? answers.duty
-        : q.includes("priorit") || q.includes("week")
-          ? answers.priority
-          : "Choose a suggested question to explore Amaea AI.";
-    $("#assistant-input").value = "";
-  });
-  listen($("#horizon-preview"), "click", () => {
-    $("#horizon-result").textContent =
-      "Sample update: one publication added to the review queue. Assess its relevance and assign an owner.";
-  });
-  listen($("#draft-report"), "click", () => {
-    $("#draft-status").textContent =
-      "Sample Consumer Duty draft prepared. Evidence gaps and reviewer sign-off remain visible.";
-    $("#draft-report").textContent = "Replay draft preview";
-  });
-  $$("[data-integration-tab]").forEach((b) =>
-    listen(b, "click", () => {
-      $$("[data-integration-tab]").forEach((x) => {
-        x.classList.toggle("selected", x === b);
-        x.setAttribute("aria-pressed", String(x === b));
-      });
-      $("#connections-panel").hidden =
-        b.dataset.integrationTab !== "connections";
-      $("#import-panel").hidden = b.dataset.integrationTab !== "import";
-    }),
-  );
-  listen($("#import-file"), "change", (e) => {
-    const file = e.target.files?.[0];
-    $("#import-status").textContent = file
-      ? `${file.name} selected locally. No file is uploaded from this website.`
-      : "19 document types · extraction, classification, matching";
-  });
   return () => {
     controller.abort();
-    clearTimeout(journeyTimer);
     storyContext?.revert();
   };
 }

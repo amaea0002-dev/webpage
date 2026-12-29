@@ -1,9 +1,18 @@
 'use client'
 
 import { useCallback, useState } from 'react'
-import { validateEnquiry, type EnquiryKind } from '@/lib/forms/validate'
+import { validateEnquiry, type EnquiryKind, type EnquirySource } from '@/lib/forms/validate'
 
 export type SubmitState = 'idle' | 'sending' | 'sent' | 'error'
+
+type Options = {
+  source?: EnquirySource
+  /** Checked once the answers are valid. Return a message to stop the submission. */
+  guard?: () => string
+  /** Called when the server did not accept the submission. */
+  onRefused?: () => void
+}
+type Receipt = { reference: string; welcome: boolean; name: string; email: string }
 
 /**
  * Submitting a public form: the same validation the server runs, so a mistake
@@ -13,11 +22,13 @@ export type SubmitState = 'idle' | 'sending' | 'sent' | 'error'
  * show when something goes wrong. Nothing is cleared on failure, a person who
  * typed a paragraph keeps it.
  */
-export function useEnquirySubmit(kind: EnquiryKind) {
+export function useEnquirySubmit(kind: EnquiryKind, { source, guard, onRefused }: Options = {}) {
   const [state, setState]   = useState<SubmitState>('idle')
   const [message, setMessage] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
-  const [reference, setReference] = useState('')
+  const [receipt, setReceipt] = useState<Receipt | null>(null)
+  /** True when the details were fine but we could not take them. */
+  const [undelivered, setUndelivered] = useState(false)
 
   const clearFieldError = useCallback((event: React.FormEvent<HTMLFormElement>) => {
     const name = (event.target as HTMLInputElement).name
@@ -31,7 +42,8 @@ export function useEnquirySubmit(kind: EnquiryKind) {
 
   const focusError = (form: HTMLFormElement, errors: Record<string, string>) => {
     requestAnimationFrame(() => {
-      const field = form.elements.namedItem(Object.keys(errors)[0]) as HTMLElement | null
+      const named = form.elements.namedItem(Object.keys(errors)[0])
+      const field = (named instanceof RadioNodeList ? named[0] : named) as HTMLElement | null
       const details = field?.closest('details')
       if (details) details.open = true
       if (field) { field.focus(); field.scrollIntoView({ block: 'center', behavior: 'instant' }) }
@@ -42,17 +54,27 @@ export function useEnquirySubmit(kind: EnquiryKind) {
   const submit = useCallback(async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
-    const data = Object.fromEntries(new FormData(form).entries())
-    const values = Object.fromEntries(
-      Object.entries(data).map(([k, v]) => [k, typeof v === 'string' ? v : '']),
+    const data = new FormData(form)
+    const values: Record<string, string | string[]> = Object.fromEntries(
+      [...data.entries()].map(([k, v]) => [k, typeof v === 'string' ? v : '']),
     )
+    if (data.has('needs')) values.needs = data.getAll('needs').map(String)
+    setUndelivered(false)
 
-    const local = validateEnquiry(kind, values)
+    const local = validateEnquiry(kind, values, source)
     if (!local.ok) {
       setState('error')
       setFieldErrors(local.errors)
       setMessage('Please check the highlighted fields.')
       focusError(form, local.errors)
+      return
+    }
+    const blocked = guard?.()
+    if (blocked) {
+      setState('error')
+      setFieldErrors({})
+      setMessage(blocked)
+      focusError(form, {})
       return
     }
 
@@ -64,30 +86,34 @@ export function useEnquirySubmit(kind: EnquiryKind) {
       const res = await fetch('/api/enquiries', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ ...values, kind }),
-        signal: AbortSignal.timeout(20_000),
+        body:    JSON.stringify({ ...values, kind, ...(source ? { source } : {}) }),
+        signal: AbortSignal.timeout(30_000),
       })
-      const body = await res.json().catch(() => ({})) as { ok?: boolean; error?: string; fields?: Record<string, string>; reference?: string }
+      const body = await res.json().catch(() => ({})) as { ok?: boolean; error?: string; fields?: Record<string, string>; reference?: string; welcome?: boolean }
 
       if (!res.ok) {
         setState('error')
         setFieldErrors(body.fields ?? {})
         setMessage(body.error ?? (res.status === 429 ? 'You have sent several messages recently. Please try again in ten minutes, or email hello@amaea.co.uk.' : 'We could not send that just now. Please try again, or email hello@amaea.co.uk.'))
         focusError(form, body.fields ?? {})
+        setUndelivered(!body.fields)
+        onRefused?.()
         return
       }
 
       if (!body.ok) throw new Error('Unconfirmed submission')
-      setReference(body.reference ?? '')
+      setReceipt({ reference: body.reference ?? '', welcome: body.welcome === true, name: local.fields.name ?? '', email: local.fields.email })
       setState('sent')
     } catch {
       setState('error')
       setMessage('We could not reach the server. Check your connection and try again, or email hello@amaea.co.uk.')
       focusError(form, {})
+      setUndelivered(true)
+      onRefused?.()
     }
-  }, [kind])
+  }, [kind, source, guard, onRefused])
 
-  return { state, message, fieldErrors, reference, submit, clearFieldError }
+  return { state, message, fieldErrors, receipt, undelivered, submit, clearFieldError }
 }
 
 /** The hidden field a bot fills in and a person never sees. */

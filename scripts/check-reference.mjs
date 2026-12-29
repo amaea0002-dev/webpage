@@ -204,7 +204,8 @@ for (const [name, viewport] of [
       "/features",
       "/pricing",
       "/contact",
-      "/waitlist",
+      "/register-interest",
+      "/invite-only",
       "/privacy",
       "/cookies",
     ]) {
@@ -409,56 +410,12 @@ if (referenceDirectory)
       assert.ok(logoMatches);
     }
   });
-await check("Interactive sample previews", async () => {
+await check("Product screenshots", async () => {
   await go(page, "/features");
-  // The samples sit in collapsed walkthroughs until they are opened.
-  const closed = page.locator("details.product-walkthrough:not([open]) > summary");
-  while ((await closed.count()) > 0) await closed.first().click();
-  await page.locator('[data-client-filter="risk"]').click();
-  assert.equal(await page.locator(".client-row:visible").count(), 1);
-  await page.locator('[data-client-filter="all"]').click();
-  await page.locator(".client-row").nth(1).click();
-  assert.match(
-    await page.locator(".client-detail .eyebrow").innerText(),
-    /AMELIA/,
-  );
-  await page.locator("#play-client").click();
-  await page.waitForFunction(() =>
-    document.querySelector("#client-progress").textContent.includes("3 / 3"),
-  );
-  await page.locator(".resolve").first().click();
-  assert.match(await page.locator("#alert-count").innerText(), /2 open/);
-  await page.locator('[data-question="rmar"]').click();
-  assert.match(
-    await page.locator("#assistant-answer").innerText(),
-    /does not access your firm.s live reporting dates/,
-  );
-  await page.locator("#assistant-input").fill("An unrecognised question");
-  await page.locator('#assistant-form button[type="submit"]').click();
-  assert.match(
-    await page.locator("#assistant-answer").innerText(),
-    /Choose a suggested question/,
-  );
-  await page.locator("#horizon-preview").click();
-  assert.match(
-    await page.locator("#horizon-result").innerText(),
-    /Sample update/,
-  );
-  await page.locator("#draft-report").click();
-  assert.match(
-    await page.locator("#draft-status").innerText(),
-    /reviewer sign-off/,
-  );
-  await page.locator('[data-integration-tab="import"]').click();
-  await page.locator("#import-file").setInputFiles({
-    name: "synthetic-preview.txt",
-    mimeType: "text/plain",
-    buffer: Buffer.from("Synthetic file for local UI testing only."),
-  });
-  assert.match(
-    await page.locator("#import-status").innerText(),
-    /No file is uploaded/,
-  );
+  assert.equal(await page.locator("img.product-screenshot").count(), 10);
+  // Plain images: no links, expanders or sample panels around them.
+  assert.equal(await page.locator("a img.product-screenshot").count(), 0);
+  assert.equal(await page.locator(".feature-chapters details").count(), 0);
 });
 await check("Pricing billing toggle and FAQ", async () => {
   await go(page, "/pricing");
@@ -529,31 +486,155 @@ await check("Pricing billing toggle and FAQ", async () => {
     "",
   );
 });
-await check(
-  "Registration validation and mocked success (no email)",
-  async () => {
-    await go(page, "/waitlist");
-    await page.getByRole("button", { name: /Register your interest/ }).click();
+async function fillRequired(page) {
+  await page.locator("#interest-name").fill("Preview Test");
+  await page.locator("#interest-firm").fill("AMAEA DESIGN PREVIEW TEST");
+  await page.locator("#interest-email").fill("website-audit@example.com");
+}
+await check("Registration form with mocked replies (no email)", async () => {
+  let reply = { status: 502, json: { error: "Kept. Please try again." } },
+    sent;
+  await page.route("**/api/enquiries", (route) => {
+    sent = route.request().postDataJSON();
+    return route.fulfill(reply);
+  });
+  await go(page, "/register-interest");
+  const submit = page.getByRole("button", { name: "Register my interest" });
+  await submit.click();
+  for (const field of ["name", "firm", "email"])
     assert.equal(
-      await page.locator("#application-firm").getAttribute("aria-invalid"),
+      await page.locator("#interest-" + field).getAttribute("aria-invalid"),
       "true",
     );
-    await page.locator("#application-firm").fill("AMAEA DESIGN PREVIEW TEST");
-    await page.locator("#application-email").fill("website-audit@example.com");
-    await page.route("**/api/enquiries", (route) =>
-      route.fulfill({ json: { ok: true, reference: "AM-PREVIEW-TEST" } }),
+  await page.waitForFunction(
+    () => document.activeElement?.id === "interest-name",
+  );
+  assert.equal(sent, undefined);
+  assert.equal(await page.locator('[name="marketing"]').isChecked(), false);
+  await fillRequired(page);
+  for (const [select, other] of [
+    ["crm", "crmOther"],
+    ["heard", "heardOther"],
+  ]) {
+    assert.equal(await page.locator("#interest-" + other).isVisible(), false);
+    await page.locator("#interest-" + select).selectOption("Other");
+    assert.equal(await page.locator("#interest-" + other).isVisible(), true);
+  }
+  await page.getByLabel("RMAR reporting").check();
+  await page.getByLabel("Overdue annual reviews").check();
+  await submit.click();
+  await page.getByText("Kept. Please try again.").waitFor();
+  assert.equal(
+    await page.locator("#interest-name").inputValue(),
+    "Preview Test",
+  );
+  assert.deepEqual(sent.needs, ["Overdue annual reviews", "RMAR reporting"]);
+  assert.equal(sent.source, "waitlist");
+  assert.equal("marketing" in sent, false);
+  for (const welcome of [false, true]) {
+    reply = { json: { ok: true, reference: "AM-PREVIEW-TEST", welcome } };
+    await go(page, "/register-interest");
+    await fillRequired(page);
+    await submit.click();
+    const thanks = page.getByRole("heading", {
+      name: "Thank you for registering your interest",
+    });
+    await thanks.waitFor();
+    await page.waitForFunction(
+      () => document.activeElement?.tagName === "H1",
     );
-    await page.getByRole("button", { name: /Register your interest/ }).click();
-    await page
-      .getByRole("heading", { name: "Your interest is registered." })
-      .waitFor();
-    assert.ok(
-      await page
-        .locator(".registration-confirmation")
-        .evaluate((el) => document.activeElement === el),
+    assert.equal(
+      await page.getByText("short welcome email from Hasna").count(),
+      welcome ? 1 : 0,
     );
-  },
-);
+  }
+});
+await check("Invite form reaches the calendar, prefilled", async () => {
+  // Stand in for Calendly: nothing leaves this computer.
+  await page.route("https://assets.calendly.com/**", (route) =>
+    route.fulfill({
+      contentType: "text/javascript",
+      body: "window.Calendly={initInlineWidget:o=>{window.calendarUrl=o.url}}",
+    }),
+  );
+  await go(page, "/invite-only");
+  await fillRequired(page);
+  await page.unroute("**/api/enquiries");
+  await page.route("**/api/enquiries", (route) =>
+    route.fulfill({ status: 502, json: { error: "Not delivered." } }),
+  );
+  const submit = page.getByRole("button", {
+    name: "Skip Queue & View Calendar",
+  });
+  await submit.click();
+  await page.getByRole("link", { name: /choose a time on Calendly/ }).waitFor();
+  assert.equal(
+    await page.evaluate(() => window.calendarUrl),
+    undefined,
+  );
+  await page.unroute("**/api/enquiries");
+  await page.route("**/api/enquiries", (route) =>
+    route.fulfill({
+      json: { ok: true, reference: "AM-PREVIEW-TEST", welcome: false },
+    }),
+  );
+  await submit.click();
+  await page
+    .getByRole("heading", { name: "Pick a time that suits you" })
+    .waitFor();
+  await page.waitForFunction(() => window.calendarUrl);
+  const url = new URL(await page.evaluate(() => window.calendarUrl));
+  assert.equal(url.host, "calendly.com");
+  assert.equal(url.searchParams.get("name"), "Preview Test");
+  assert.equal(url.searchParams.get("email"), "website-audit@example.com");
+  assert.doesNotMatch(url.href, /AMAEA/);
+  const separate = page.getByRole("link", { name: /Open the calendar on Calendly/ });
+  assert.doesNotMatch(await separate.getAttribute("href"), /[?]/);
+  await page.unroute("**/api/enquiries");
+});
+await check("Page links land at the top, chapter links on their heading", async () => {
+  for (const viewport of [
+    { width: 1280, height: 800 },
+    { width: 375, height: 667 },
+  ]) {
+    await page.setViewportSize(viewport);
+    for (const [start, href] of [
+      ["/", "/features"],
+      ["/features", "/features"],
+      ["/features#chapter-4", "/features"],
+      ["/features", "/"],
+      ["/pricing", "/features#chapter-7"],
+      ["/features#chapter-7", "/features#chapter-7"],
+    ]) {
+      // A blank page first: changing only the #part would not load anything.
+      await page.goto("about:blank");
+      await go(page, start);
+      await page.evaluate(() =>
+        scrollTo({ top: document.body.scrollHeight * 0.7, behavior: "instant" }),
+      );
+      const link = page
+        .locator(`header a[href="${href}"], footer a[href="${href}"]`)
+        .filter({ visible: true })
+        .first();
+      if (!(await link.count())) await page.locator(".menu-toggle").click();
+      await link.click();
+      await page.waitForTimeout(1200);
+      const at = await page.evaluate(() => {
+        const heading = document.querySelector(location.hash + " h2" === " h2" ? "h1" : location.hash + " h2");
+        return {
+          y: scrollY,
+          heading: heading.getBoundingClientRect().top,
+          header: document.querySelector(".ribbon").getBoundingClientRect().bottom,
+        };
+      });
+      const label = `${viewport.width}px ${start} to ${href}`;
+      if (href.includes("#"))
+        assert.ok(at.heading >= at.header && at.heading < viewport.height - 60, `${label}: heading at ${at.heading}`);
+      else assert.ok(at.y <= 2, `${label}: stopped at ${at.y}`);
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
+});
 await check("Accessibility, both themes", async () => {
   for (const route of [
     "/",
@@ -561,7 +642,10 @@ await check("Accessibility, both themes", async () => {
     "/features",
     "/pricing",
     "/contact",
-    "/waitlist",
+    "/register-interest",
+    "/invite-only",
+    "/privacy",
+    "/cookies",
   ])
     for (const dark of [false, true]) {
       await go(page, route);
@@ -660,6 +744,14 @@ await check("Without JavaScript", async () => {
       .isVisible(),
   );
   assert.equal(await np.locator(".chapter").count(), 7);
+  const response = await np.goto(base + "/register-interest");
+  assert.equal(response.status(), 200);
+  assert.equal(
+    await np.locator("form.interest-form").getAttribute("method"),
+    "post",
+  );
+  await np.locator("#interest-crm").selectOption("Other");
+  assert.ok(await np.locator("#interest-crmOther").isVisible());
 });
 await nojs.close();
 await browser.close();

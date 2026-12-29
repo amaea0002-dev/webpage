@@ -14,9 +14,10 @@ export const metadata = pageMetadata(
 export default function Page() {
   return (
     <>
-      <h1 className="sr-only">
-        {"Every client, every review, every document | Amaea features"}
-      </h1>
+      <section className="page-intro shell">
+        <span className="eyebrow">{"FEATURES"}</span>
+        <h1>{"Every client. Every review. Every document."}</h1>
+      </section>
       <FeatureChapters />
       <TeamAccess />
       <ProductCaptures />

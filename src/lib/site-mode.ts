@@ -1,6 +1,12 @@
 // Public routes in the updated website. Unreviewed legacy marketing pages remain gated.
 
-export const RELEASE_ROUTES = ['/', '/about', '/features', '/pricing', '/contact', '/waitlist', '/register-interest', '/privacy', '/cookies', '/terms', '/security'] as const
+/** Published pages that search engines may list. */
+export const LISTED_ROUTES = ['/', '/about', '/features', '/pricing', '/contact', '/register-interest', '/privacy', '/cookies', '/terms', '/security'] as const
+
+/** Published for people who are sent the link: noindex, and not in the sitemap, header or footer. */
+export const UNLISTED_ROUTES = ['/invite-only'] as const
+
+export const RELEASE_ROUTES = [...LISTED_ROUTES, ...UNLISTED_ROUTES] as const
 
 export function isFullSite(mode = process.env.NEXT_PUBLIC_SITE_MODE): boolean {
   return mode === 'full'

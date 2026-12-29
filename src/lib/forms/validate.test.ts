@@ -3,24 +3,60 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { validateEnquiry, looksAutomated, LIMITS } from './validate.ts'
 
+const person = { name: 'Test Person', firm: 'Example IFA', email: 'person@example.co.uk' }
+
 test('a complete application passes and comes back trimmed', () => {
   const result = validateEnquiry('application', {
-    firm: '  Example IFA  ', fcaReference: '123456', advisers: '6–10', clients: '100–249',
-    role: 'Compliance Officer', email: ' person@example.co.uk ', setup: 'Intelliflo and spreadsheets',
+    ...person, firm: '  Example IFA  ', email: ' person@example.co.uk ', role: 'Compliance Officer', clients: '100–249', crm: 'Other', crmOther: 'In-house',
+    start: 'Just exploring for now', heard: 'An event', needs: ['RMAR reporting', 'Overdue annual reviews'], message: 'Hello', marketing: 'yes',
   })
   assert.equal(result.ok, true)
   if (!result.ok) return
   assert.equal(result.fields.firm, 'Example IFA')
   assert.equal(result.fields.email, 'person@example.co.uk')
+  assert.equal(result.fields.crmOther, 'In-house')
+  assert.equal(result.fields.needs, 'Overdue annual reviews, RMAR reporting')
+  assert.equal(result.fields.marketing, 'yes')
 })
 
-test('required fields are named in plain language', () => {
-  const result = validateEnquiry('application', { fcaReference: '123456' })
+test('only name, firm and email are required, in plain language', () => {
+  const result = validateEnquiry('application', { role: 'Adviser' })
   assert.equal(result.ok, false)
   if (result.ok) return
-  assert.equal(result.errors.firm, 'Firm name is required.')
-  assert.equal(result.errors.email, 'Email is required.')
-  assert.ok(!('fcaReference' in result.errors), 'FCA reference is optional')
+  assert.deepEqual(result.errors, { name: 'Your name is required.', firm: 'Firm name is required.', email: 'Work email is required.' })
+  assert.equal(validateEnquiry('application', person).ok, true)
+})
+
+test('marketing consent needs an explicit tick', () => {
+  for (const marketing of [undefined, '', 'no', 'on', 'true', true, ['yes']]) {
+    const result = validateEnquiry('application', { ...person, marketing })
+    assert.ok(result.ok && !('marketing' in result.fields), String(marketing))
+  }
+})
+
+test('help options must come from the list', () => {
+  for (const needs of [['Something else'], ['RMAR reporting', 7], 'RMAR reporting, Overdue annual reviews', [['RMAR reporting']]]) {
+    const result = validateEnquiry('application', { ...person, needs })
+    assert.equal(result.ok, false, JSON.stringify(needs))
+  }
+  const one = validateEnquiry('application', { ...person, needs: 'RMAR reporting' })
+  assert.ok(one.ok && one.fields.needs === 'RMAR reporting')
+  const none = validateEnquiry('application', { ...person, needs: [] })
+  assert.ok(none.ok && !('needs' in none.fields))
+})
+
+test('"if other" text is kept unless a listed option was chosen', () => {
+  for (const [crm, kept] of [['Other', true], ['', true], ['Curo', false]] as const) {
+    const result = validateEnquiry('application', { ...person, crm, crmOther: 'My own system' })
+    assert.ok(result.ok)
+    assert.equal(result.ok && 'crmOther' in result.fields, kept, crm)
+  }
+})
+
+test('the invite form drops the questions it does not ask', () => {
+  const result = validateEnquiry('application', { ...person, start: 'nonsense', heard: 'An event', marketing: 'yes', crm: 'Curo' }, 'invite-only')
+  assert.ok(result.ok)
+  if (result.ok) assert.deepEqual(result.fields, { ...person, crm: 'Curo' })
 })
 
 test('a bad email is rejected, a real one is not', () => {
@@ -50,11 +86,11 @@ test('over-long values are refused rather than truncated', () => {
 
 test('a value outside the offered options is refused', () => {
   const r = validateEnquiry('application', {
-    firm: 'F', advisers: 'one thousand', clients: '100–249', email: 'a@b.co',
+    ...person, clients: 'one thousand',
   })
   assert.equal(r.ok, false)
   if (r.ok) return
-  assert.match(r.errors.advisers, /Choose one of/)
+  assert.match(r.errors.clients, /Choose one of/)
 })
 
 test('newlines are stripped from single-line fields but kept in the message', () => {

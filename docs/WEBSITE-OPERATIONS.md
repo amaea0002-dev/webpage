@@ -24,6 +24,18 @@ An `enquiry.accepted` event means Resend accepted the message, not that the rece
 
 The founders should assign one person to check the inbox and Resend delivery failures each working day, reply within the published promise (if one is agreed), and record follow-up status. A delivery webhook/alert integration can be connected once its credentials and destination are approved; do not claim that it is active merely because the send returned 200.
 
+## Optional form features
+
+Each is off until its settings are added in Vercel, and needs a new deployment afterwards.
+
+- **Turnstile** (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`). Create a Managed widget in Cloudflare for `amaea.co.uk` only. Set both keys together: with only one, the form works but nothing is checked. With both, a registration is refused unless Cloudflare confirms it, including when Cloudflare is down; the visitor is given hello@amaea.co.uk. Cloudflare's published test keys work on previews and are refused in production. The invite form never uses Turnstile.
+- **Welcome email** (`WELCOME_EMAIL_ENABLED=true`). Sent once per address in 24 hours, only for a registration that passed Turnstile, and only after the team email was accepted. It is sent whether or not the visitor ticked the marketing box, so keep it a one-off thank you.
+- **Tracker** (`ENQUIRY_TRACKER_URL`, `ENQUIRY_TRACKER_SECRET`). See [Enquiry tracker](ENQUIRY-TRACKER.md).
+
+The team email records the marketing answer, the time of a yes and the exact wording shown. Only email updates to people who said yes, include a way to unsubscribe in each one, and keep a list of those who opt out.
+
+Log events for these features carry a reference or a reason, never contact details: `enquiry.turnstile_refused`, `enquiry.tracker_failed`, `enquiry.tracker_misconfigured`, `enquiry.welcome_failed`.
+
 ## Abuse protection
 
 Vercel firewall rule `Protect website registrations`: `/api/enquiries`, fixed window, 10 requests per IP in 600 seconds, HTTP 429 beyond the limit. This acts before the serverless handler. Do not replace it with a log-only rule. Keep the per-instance five-valid-submissions limit as defence in depth. If Upstash is configured later, update the provider inventory and retention documentation before sending it personal data.
@@ -40,7 +52,7 @@ Before a campaign, check search indexing/backlinks in Search Console and record 
 
 ## Data retention and rights
 
-The founders own the privacy inbox and enquiry retention. Review enquiries monthly. Delete closed-programme records once conversations end; delete enquiries with no contact for twelve months; action a valid earlier deletion request, subject to any applicable legal exception. Include inbox folders/trash and ask providers to remove records where needed. Record completion without retaining the deleted message itself.
+The founders own the privacy inbox and enquiry retention. Review enquiries monthly. Delete records once conversations end; delete enquiries with no contact for twelve months; action a valid earlier deletion request, subject to any applicable legal exception. Include inbox folders/trash and the enquiry tracker, and ask providers to remove records where needed. Record completion without retaining the deleted message itself.
 
 For a rights request: acknowledge it, confirm identity proportionately, locate the inbox/provider records, respond normally within one month and record the outcome. Do not ask for client documents as proof of identity. Explain any lawful exception or extension.
 

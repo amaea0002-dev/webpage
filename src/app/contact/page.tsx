@@ -1,58 +1,39 @@
 import ReferenceInteractions from "@/components/reference/ReferenceInteractions";
-/* Approved mockup page; preserve copy and story order. */
 import { pageMetadata } from "@/lib/metadata";
-import BookingScheduler from "@/components/reference/BookingScheduler";
 
 export const metadata = pageMetadata(
-  "Contact Amaea | Book a demo",
-  "Talk to Amaea about your firm, your CRM and a demo of the platform.",
+  "Contact us | Amaea",
+  "How to reach Amaea: support, general enquiries, security and privacy, and LinkedIn.",
   "/contact",
 );
+
+const cards = [
+  { title: "Support", text: "Already using Amaea and need a hand? Include your firm name and we’ll find you fast.", link: "support@amaea.co.uk" },
+  { title: "General enquiries", text: "Questions about Amaea, partnerships or anything else.", link: "hello@amaea.co.uk" },
+  { id: "security", title: "Security and privacy", text: "Security questions, data protection requests or reporting a concern.", link: "security@amaea.co.uk" },
+];
 
 export default function Page() {
   return (
     <>
       <section className="page-intro shell">
-        <span className="eyebrow">{"LET’S FIND YOUR PEACE OF MIND"}</span>
-        <h1>{"Meet Amaea."}</h1>
-        <p>
-          {
-            "A conversation about your firm, the way you work and where Amaea could help."
-          }
-        </p>
+        <span className="eyebrow">CONTACT</span>
+        <h1>Contact us.</h1>
+        <p>However you’d like to reach us, we’d love to hear from you.</p>
       </section>
-      <section className="contact-layout shell" id="book-demo">
-        <div className="contact-copy">
-          <h2>
-            {"A demo built"}
-            <br />
-            {"around you."}
-          </h2>
-          <p>
-            {
-              "Explore the platform, discuss your CRM and team, or find the right plan for your firm."
-            }
-          </p>
-          <a className="underlined" href="mailto:hello@amaea.co.uk">
-            {"hello@amaea.co.uk"}
-          </a>
-        </div>
-        <BookingScheduler />
-      </section>
-      <section className="security-request shell" id="security">
-        <span className="eyebrow">{"TRUST & SECURITY"}</span>
-        <h2>{"The detail your firm needs."}</h2>
-        <p>
-          {
-            "Discuss encryption, hosting and data residency, data protection and the platform’s current security documentation with the Amaea team."
-          }
-        </p>
-        <a
-          className="underlined"
-          href="mailto:security@amaea.co.uk?subject=Platform%20security%20documentation"
-        >
-          {"Request security documentation"}
-        </a>
+      <section className="contact-cards shell" aria-label="Ways to reach us">
+        {cards.map(card => (
+          <article className="contact-card" key={card.title} id={card.id}>
+            <h2>{card.title}</h2>
+            <p>{card.text}</p>
+            <a className="underlined" href={`mailto:${card.link}`}>{card.link}</a>
+          </article>
+        ))}
+        <article className="contact-card">
+          <h2>Follow us</h2>
+          <p>News, updates and what we’re building.</p>
+          <a className="underlined" href="https://www.linkedin.com/company/amaeauk/" target="_blank" rel="noopener noreferrer">Amaea on LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
+        </article>
       </section>
       <ReferenceInteractions />
     </>

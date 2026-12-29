@@ -19,6 +19,19 @@ export function calendlyEmbedUrl(configured: string, theme: "light" | "dark" = "
  return url.href
 }
 
+/** The invite page only: the same embed, plus the name and email its visitor
+ * has just given us. Nothing else is ever forwarded. */
+export function calendlyPrefilledUrl(configured: string, theme: "light" | "dark", contact: { name: string; email: string }): string | null {
+ const embed = calendlyEmbedUrl(configured, theme)
+ if(!embed) return null
+ const url = new URL(embed)
+ url.searchParams.set('name', contact.name)
+ url.searchParams.set('email', contact.email)
+ // Calendly's script reads "+" literally, so "Jo Smith" would arrive as "Jo+Smith".
+ url.search = url.search.replaceAll('+', '%20')
+ return url.href
+}
+
 /** Read only a documented readiness event from this calendar's own window. */
 export function isCalendlyReadyMessage(event: { origin: string; source: unknown; data: unknown }, frameWindow: unknown): boolean {
  if(!frameWindow || event.source !== frameWindow || event.origin !== 'https://calendly.com') return false

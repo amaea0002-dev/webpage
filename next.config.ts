@@ -1,8 +1,5 @@
 import type { NextConfig } from "next";
-
-// A document's CSP survives Next.js client-side navigation. Use the same narrow
-// Calendly allowlist on every entry page; the widget still mounts only after opt-in.
-const sitePolicy = `default-src 'self'; script-src 'self' https://assets.calendly.com/assets/external/widget.js 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}; style-src 'self' https://assets.calendly.com/assets/external/widget.css 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-src https://calendly.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'`;
+import { contentSecurityPolicy } from "./src/lib/content-policy.ts";
 
 const nextConfig: NextConfig = {
   agentRules: false,
@@ -22,7 +19,8 @@ const nextConfig: NextConfig = {
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/index", destination: "/", permanent: true },
       { source: "/:page.html", destination: "/:page", permanent: true },
-      { source: "/founders", destination: "/waitlist", permanent: false },
+      { source: "/founders", destination: "/register-interest", permanent: false },
+      { source: "/waitlist", destination: "/register-interest", permanent: false },
     ];
   },
   async headers() {
@@ -38,7 +36,7 @@ const nextConfig: NextConfig = {
           key: "Content-Security-Policy",
           // Next hydration and the existing theme bootstrap use inline scripts.
           // Development additionally needs eval for its debugging runtime.
-          value: sitePolicy,
+          value: contentSecurityPolicy(),
         },
       ],
     }];

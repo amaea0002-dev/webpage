@@ -6,7 +6,7 @@ export const metadata = pageMetadata('Cookie notice · Amaea', 'Cookies, browser
 
 export default function CookiesPage() {
   return (
-    <LegalPage title="Cookie notice." eyebrow="Cookies and browser storage" lastUpdated="6 October 2026">
+    <LegalPage title="Cookie notice." eyebrow="Cookies and browser storage" lastUpdated="29 December 2026">
       <p className="body-large">This notice covers amaea.co.uk. Cookies and similar technologies can store information on your device or read information already stored there. Browser local storage is one of these technologies.</p>
 
       <h2>1. What this website uses</h2>
@@ -33,10 +33,10 @@ export default function CookiesPage() {
       <p>You can also delete Amaea’s site data in your browser settings or use your browser’s storage controls. If browser storage is blocked, you can still browse the website; the theme may not be remembered between visits.</p>
 
       <h2>4. Other services</h2>
-      <p>The public app sign-in is a separate service with its own privacy and storage arrangements. On the demo page, Calendly stays unloaded until you choose “Load booking calendar”. Loading it connects your browser to Calendly, which processes technical information and uses its own cookies. We do not hide Calendly’s cookie banner. Use Calendly’s Cookie settings to decline optional cookies or manage your choices; if those controls are unavailable in the embed, open the separate booking link. You can also open the booking page separately.</p>
+      <p>The public app sign-in is a separate service with its own privacy and storage arrangements. On the invitation page, Calendly stays unloaded until you send your details by choosing “Skip Queue & View Calendar”. Loading it connects your browser to Calendly, passes on your name and email address, and lets Calendly process technical information and use its own cookies. We do not hide Calendly’s cookie banner. Use Calendly’s Cookie settings to decline optional cookies or manage your choices; if those controls are unavailable in the embed, open the separate booking link.</p>
 
-      <p>Select “Hide calendar” to remove the embedded calendar. This does not delete cookies Calendly has already set. Manage these using Calendly’s Cookie settings or your browser controls. We do not save the choice to load the calendar for later visits.</p>
-      <p>The optional plan guide uses answers only in memory on the current page. It does not store them in cookies or local storage and does not send them to Amaea or Calendly. <a href="https://calendly.com/privacy" rel="noreferrer">Read Calendly’s privacy notice</a>.</p>
+      <p>Leaving the page removes the embedded calendar. This does not delete cookies Calendly has already set. Manage these using Calendly’s Cookie settings or your browser controls. We do not save the choice to load the calendar for later visits. <a href="https://calendly.com/privacy" rel="noreferrer">Read Calendly’s privacy notice</a>.</p>
+      <p>The registration form may use Cloudflare Turnstile, a security check that helps stop automated submissions. When the check appears on the form, opening the page connects your browser to Cloudflare, which processes technical information to run it. We use it only to protect the form. <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noreferrer">Read Cloudflare’s Turnstile privacy addendum</a>.</p>
 
       <h2>5. Changes and questions</h2>
       <p>If additional storage or tracking is introduced, this notice and the relevant controls will be updated. Technologies requiring consent will remain off until you agree to their use. Contact <a href="mailto:privacy@amaea.co.uk">privacy@amaea.co.uk</a> or <a href="mailto:hello@amaea.co.uk">hello@amaea.co.uk</a> with questions about the website’s use of browser storage.</p>

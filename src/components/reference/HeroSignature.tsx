@@ -1,24 +1,22 @@
 "use client";
 
-import { useId, useState, type CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import artwork from "./signature-artwork.json";
 
 export type SignatureDirection = "flow";
 
-export default function HeroSignature({ direction = "flow", animated = true, showReplay = true, previewTime }: {
+export default function HeroSignature({ direction = "flow", animated = true, previewTime }: {
   direction?: SignatureDirection;
   animated?: boolean;
-  showReplay?: boolean;
   previewTime?: number;
 }) {
-  const [replay, setReplay] = useState(0);
   const id = `signature-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const design = artwork.variants.find((variant) => variant.id === direction) ?? artwork.variants[0];
 
   return (
     <div className="hero-signature-frame" data-direction={direction} data-animated={animated}
       style={{ "--signature-complete": `${design.complete}ms` } as CSSProperties}>
-      <svg key={`${direction}-${replay}-${previewTime ?? "play"}`} className="hero-signature" viewBox="0 0 1000 230"
+      <svg key={`${direction}-${previewTime ?? "play"}`} className="hero-signature" viewBox="0 0 1000 230"
         role="img" aria-labelledby={`${id}-title`}>
         <title id={`${id}-title`}>Amaea. Your peace of mind.</title>
         <defs>
@@ -73,11 +71,7 @@ export default function HeroSignature({ direction = "flow", animated = true, sho
           your peace of mind
         </text>
       </svg>
-      {showReplay && animated && <button type="button" className="hero-signature-replay"
-        aria-label="Replay Amaea handwriting animation" onClick={() => setReplay((value) => value + 1)}>
-        <span aria-hidden="true">↻</span> Replay
-      </button>}
-      <noscript><style>{".hero-signature-replay{display:none}.hero-signature-pen,.hero-signature-promise{animation:none!important;stroke-dashoffset:0!important}.hero-signature-tagline{animation:none!important;clip-path:none!important;opacity:1!important}"}</style></noscript>
+      <noscript><style>{".hero-signature-pen,.hero-signature-promise{animation:none!important;stroke-dashoffset:0!important}.hero-signature-tagline{animation:none!important;clip-path:none!important;opacity:1!important}"}</style></noscript>
     </div>
   );
 }

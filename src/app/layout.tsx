@@ -16,7 +16,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-GB" data-theme="light" suppressHydrationWarning>
+    <html
+      lang="en-GB"
+      data-theme="light"
+      // Next 16 only jumps straight to the top of a new page when this is set.
+      // Without it the CSS smooth scroll animates across the page change, and
+      // the homepage story can interrupt it part of the way.
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <link
           rel="preload"
