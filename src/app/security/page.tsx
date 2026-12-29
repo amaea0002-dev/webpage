@@ -21,7 +21,7 @@ export default function SecurityPage() {
       <h2>Who can see what</h2>
       <p>Everyone at your firm has their own login. Administrators and compliance officers see the whole firm. Advisers see the clients assigned to them.</p>
       <p>Anyone can add two-factor sign-in with an authenticator app. Once it’s on, Amaea asks for the code before opening any client data. Inviting or removing people always needs it.</p>
-      <p>Only one person at Amaea, a founder, can access client data, and only to run the service or support your firm.</p>
+      <p>Only Amaea’s two founders can access client data, and only to run the service, support your firm or recover it in an emergency.</p>
 
       <h2>How we use AI</h2>
       <p>Documents are only sent for AI reading once your firm has approved it. We keep a log of every AI request, so there’s a trail of when AI was used and which model answered.</p>
@@ -31,7 +31,7 @@ export default function SecurityPage() {
       <p>Your firm’s records and documents are stored in Ireland. The app runs in the United States, and some of the companies we use, including our AI providers, also process data outside the UK. Our <Link href="/sub-processors">sub-processors page</Link> lists every one, what it does and where.</p>
 
       <h2>Backups</h2>
-      <p>We back up the app’s database and documents every day and keep each backup for 30 days. Each one is encrypted before it’s stored, and kept separately from the live app.</p>
+      <p>We back up the app’s database and documents every day and keep each backup for 21 days. Each one is encrypted before it’s stored, and kept separately from the live app.</p>
 
       <h2>If something goes wrong</h2>
       <p>If a data breach affects your firm, we’ll tell you without undue delay, and within 48 hours of becoming aware of it, along with what we know and what we’re doing about it.</p>
