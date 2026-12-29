@@ -38,7 +38,7 @@ export default function InviteOnly({ bookingUrl, embeds }: { bookingUrl: string;
     <section className="interest">
       <div className="interest-head">
         <BrandMark className="interest-mark" />
-        <h1>So you’ve met Hasna and she thought you were amazing <em>(I promise)</em>.</h1>
+        <h1>So you’ve met Hasna and she thought you were amazing <em>(I promise)</em>.</h1>
         <p>We want to help bring that peace of mind to your firm’s compliance.</p>
         <p><strong>Because you were so fantastic, you get to skip the waitlist entirely.</strong></p>
         <p>Fill in your details below to book a direct chat with Hasna and see how Amaea can help you.</p>

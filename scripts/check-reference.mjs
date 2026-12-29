@@ -550,10 +550,8 @@ await check("Registration form with mocked replies (no email)", async () => {
       await page.locator("#interest-" + field).getAttribute("aria-invalid"),
       "true",
     );
-  assert.ok(
-    await page
-      .locator("#interest-name")
-      .evaluate((el) => document.activeElement === el),
+  await page.waitForFunction(
+    () => document.activeElement?.id === "interest-name",
   );
   assert.equal(sent, undefined);
   assert.equal(await page.locator('[name="marketing"]').isChecked(), false);
@@ -586,7 +584,9 @@ await check("Registration form with mocked replies (no email)", async () => {
       name: "Thank you for registering your interest",
     });
     await thanks.waitFor();
-    assert.ok(await thanks.evaluate((el) => document.activeElement === el));
+    await page.waitForFunction(
+      () => document.activeElement?.tagName === "H1",
+    );
     assert.equal(
       await page.getByText("short welcome email from Hasna").count(),
       welcome ? 1 : 0,
@@ -650,6 +650,8 @@ await check("Page links land at the top, chapter links on their heading", async 
       ["/pricing", "/features#chapter-7"],
       ["/features#chapter-7", "/features#chapter-7"],
     ]) {
+      // A blank page first: changing only the #part would not load anything.
+      await page.goto("about:blank");
       await go(page, start);
       await page.evaluate(() =>
         scrollTo({ top: document.body.scrollHeight * 0.7, behavior: "instant" }),

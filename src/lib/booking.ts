@@ -27,6 +27,8 @@ export function calendlyPrefilledUrl(configured: string, theme: "light" | "dark"
  const url = new URL(embed)
  url.searchParams.set('name', contact.name)
  url.searchParams.set('email', contact.email)
+ // Calendly's script reads "+" literally, so "Jo Smith" would arrive as "Jo+Smith".
+ url.search = url.search.replaceAll('+', '%20')
  return url.href
 }
 

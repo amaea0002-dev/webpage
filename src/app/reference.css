@@ -3680,7 +3680,7 @@ tbody th {
 [data-theme="dark"] .interest-form [aria-invalid="true"] { border-color: #ffbaba; }
 /* The two "If other" boxes stay visible wherever :has() is missing. */
 @supports selector(:has(a)) {
-  .field-other { display: none; }
+  .interest-form .field-other { display: none; }
   .interest-form:has(select[name="crm"] option[value="Other"]:checked) .field-other-crm,
   .interest-form:has(select[name="heard"] option[value="Other"]:checked) .field-other-heard { display: flex; }
 }
