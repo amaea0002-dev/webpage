@@ -19,7 +19,7 @@ export default function NotFound() {
         </p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link href="/" className="btn btn-primary btn-lg">Back to the home page</Link>
-          <Link href="/waitlist" className="btn btn-ghost btn-lg">Founders programme</Link>
+          <Link href="/register-interest" className="btn btn-ghost btn-lg">Register your interest</Link>
         </div>
       </div>
       <ReferenceInteractions />

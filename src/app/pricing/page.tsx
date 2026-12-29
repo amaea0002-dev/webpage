@@ -55,7 +55,7 @@ export default function Page() {
         <span className="eyebrow">{plan.label}</span><h2>{plan.name}</h2>
         <div className="plan-price">{plan.price ? <><span className="price-number" data-monthly={plan.price}>£{plan.price.toLocaleString("en-GB")}</span><span className="price-unit"> / mo</span><small className="billing-note">billed monthly</small></> : <><span className="price-number custom">Custom pricing</span><small>tailored to your network</small></>}</div>
         <p>{plan.description}</p><ul>{plan.features.map(feature => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>
-        <a className={`button ${plan.name === "Professional" ? "" : "secondary"}`} href="/contact#book-demo">{plan.name === "Enterprise" ? "Discuss your firm" : "Book a demo"}</a>
+        <a className={`button ${plan.name === "Professional" ? "" : "secondary"}`} href={plan.name === "Enterprise" ? "/contact" : "/register-interest"}>{plan.name === "Enterprise" ? "Discuss your firm" : "Register your interest"}</a>
       </article>)}
     </section>
     <p className="pricing-scope-note shell">Reports are drafts for your team to review and sign off. <a href="#availability">See integration availability</a> before choosing a plan.</p>
