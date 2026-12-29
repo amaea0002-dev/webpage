@@ -28,7 +28,7 @@ export default function SecurityPage() {
       <p>Amaea AI is decision support for qualified compliance staff, not regulated advice. Verify before acting.</p>
 
       <h2 id="hosting">Where your data is</h2>
-      <p>Your firm’s records and documents are stored in Ireland. The app runs in the United States, and some of the companies we use, including our AI providers, also process data outside the UK. Our <Link href="/sub-processors">sub-processors page</Link> lists every one, what it does and where.</p>
+      <p>Our app servers and database are in Ireland, and that’s where your firm’s records and documents are stored. Some of the companies we use, including our AI providers, also process data outside the UK, and our hosting provider checks sign-ins through its worldwide network. Our <Link href="/sub-processors">sub-processors page</Link> lists every one, what it does and where.</p>
 
       <h2>Backups</h2>
       <p>We back up the app’s database and documents every day and keep each backup for 21 days. Each one is encrypted before it’s stored, and kept separately from the live app.</p>
