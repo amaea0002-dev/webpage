@@ -689,6 +689,10 @@ button:disabled {
   padding: 100px 0;
   border-bottom: 1px solid var(--line);
 }
+/* Chapter links skip the blank padding, so the heading is on screen below the header. */
+.chapter {
+  scroll-margin-top: -56px;
+}
 .chapter:nth-child(even) {
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
 }

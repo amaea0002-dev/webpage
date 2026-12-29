@@ -106,6 +106,22 @@ export function initializeReference() {
     }
     syncTheme();
   });
+  // Next leaves the scroll position alone when a link points at the page
+  // already open, and stops at the wrong section when it only drops the hash.
+  // Handle those clicks here, before Next sees them.
+  const followSamePageLink = (event) => {
+    const link = event.target.closest?.("a[href]");
+    if (!link || link.target || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+    if (!url.hash) {
+      event.preventDefault();
+      if (location.hash) history.pushState(null, "", url);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else if (url.hash === location.hash)
+      document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  };
+  listen(document, "click", followSamePageLink, { capture: true });
   const menu = $(".menu-toggle"),
     nav = $("#navigation");
   const closeMenu = () => {
