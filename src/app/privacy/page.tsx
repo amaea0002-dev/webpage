@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       <h3>When you register your interest or reply to an invitation</h3>
       <ul>
         <li>Your name, firm’s name and work email address.</li>
-        <li>Anything else you choose to tell us: your role, number of clients, CRM, what would help you most, when you’re looking to start and where you heard about us.</li>
+        <li>Anything else you choose to tell us: your role, number of clients, CRM, what would help you most, when you’re looking to start, where you heard about us and, if another firm recommended us, its name.</li>
         <li>Whether you ticked the box for marketing emails, with the wording you saw and the time you agreed.</li>
         <li>A reference number and delivery details, so we can trace an enquiry that goes missing. We don’t put your message or contact details in our website logs.</li>
       </ul>

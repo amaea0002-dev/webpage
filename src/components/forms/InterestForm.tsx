@@ -29,7 +29,7 @@ export default function InterestForm({ source, button, note, fallback, onSent }:
   const { state, message, fieldErrors, receipt, undelivered, submit, clearFieldError } = useEnquirySubmit('application', { source, guard, onRefused })
   useEffect(() => { if (state === 'sent' && receipt) onSent(receipt) }, [state, receipt, onSent])
 
-  const text = (name: string, label: string, props: React.ComponentProps<'input'> = {}, className = '') => (
+  const text = (name: string, label: ReactNode, props: React.ComponentProps<'input'> = {}, className = '') => (
     <div className={`field ${className}`}>
       <label htmlFor={`interest-${name}`}>{label} {props.required && <span>(required)</span>}</label>
       <input id={`interest-${name}`} name={name} type="text" maxLength={LIMITS.short} {...props} {...errorProps(name, fieldErrors)} />
@@ -71,6 +71,7 @@ export default function InterestForm({ source, button, note, fallback, onSent }:
           {choice('heard', 'Where did you hear about us?', HEARD_FROM)}
         </div>
         {text('heardOther', 'If other, where did you hear about us?', {}, 'field-other field-other-heard')}
+        {text('heardFirm', <>Which firm recommended us? <span>(optional)</span></>, { autoComplete: 'off' }, 'field-other field-other-firm')}
       </>}
       <fieldset aria-describedby="needs-help">
         <legend>What would help you most?</legend>

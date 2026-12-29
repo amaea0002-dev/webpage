@@ -53,6 +53,22 @@ test('"if other" text is kept unless a listed option was chosen', () => {
   }
 })
 
+test('the recommending firm is kept only beside that answer', () => {
+  const heardFirm = 'Sterling Wealth'
+  for (const heard of ['LinkedIn', 'An event', 'Search engine', 'Other', '', 'Recommended by another firm']) {
+    const result = validateEnquiry('application', { ...person, heard, heardFirm })
+    assert.ok(result.ok)
+    assert.equal(result.ok && result.fields.heardFirm, heard === 'Recommended by another firm' ? heardFirm : undefined, heard)
+  }
+  const long = { ...person, heardFirm: 'A'.repeat(LIMITS.short + 1) }
+  const refused = validateEnquiry('application', { ...long, heard: 'Recommended by another firm' })
+  assert.ok(!refused.ok && /too long/.test(refused.errors.heardFirm))
+  assert.ok(validateEnquiry('application', { ...long, heard: 'LinkedIn' }).ok)
+  const invite = validateEnquiry('application', { ...person, heard: 'Recommended by another firm', heardFirm }, 'invite-only')
+  assert.ok(invite.ok)
+  if (invite.ok) assert.deepEqual(invite.fields, person)
+})
+
 test('the invite form drops the questions it does not ask', () => {
   const result = validateEnquiry('application', { ...person, start: 'nonsense', heard: 'An event', marketing: 'yes', crm: 'Curo' }, 'invite-only')
   assert.ok(result.ok)
