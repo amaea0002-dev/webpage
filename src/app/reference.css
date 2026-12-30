@@ -2319,21 +2319,25 @@ tbody th {
   animation-duration: var(--duration); animation-delay: var(--delay);
   animation-timing-function: linear; animation-fill-mode: both;
 }
-/* Per-stroke keyframes encode the pen's curve-dependent speed, not uniform motion. */
+/* Per-stroke keyframes hold one continuous pen speed; see scripts/retime-signature.mjs. */
+/* Masks are redrawn on every frame and have rough edges on some screens, so each
+   letter is hidden before its turn, masked while it is written, then left plain. */
+.hero-signature-ink {
+  will-change: opacity; /* Its own layer: without one, Chrome draws stair-stepped edges on the GPU. */
+  animation: hero-signature-wait var(--ink-start) step-end, hero-signature-settle 1ms step-start var(--ink-end) forwards;
+}
+@keyframes hero-signature-wait { from, to { visibility: hidden; } }
+@keyframes hero-signature-settle { from, to { mask: none; } }
 .hero-signature-tagline {
   font: 400 42px "Pinyon Script", cursive; fill: currentColor;
-  animation: hero-signature-flow 650ms cubic-bezier(.4,0,.2,1) var(--delay) both;
+  animation: hero-signature-flow 900ms cubic-bezier(.35,.1,.25,1) var(--delay) both;
 }
 .hero-signature-frame[data-animated="false"] .hero-signature-pen,
+.hero-signature-frame[data-animated="false"] .hero-signature-ink,
 .hero-signature-frame[data-animated="false"] .hero-signature-tagline { animation: none !important; }
 .hero-home .hero-descriptor {
   width: auto; white-space: normal; text-align: center; clip-path: none;
-  animation: hero-signature-appear 400ms cubic-bezier(.4,0,.2,1) 3s both;
-}
-@keyframes hero-signature-write {
-  0% { stroke-dashoffset: 100; opacity: 0; }
-  1% { opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 1; }
+  animation: hero-signature-appear 600ms cubic-bezier(.4,0,.2,1) 3.2s both;
 }
 @keyframes hero-signature-flow {
   0% { opacity: 0; clip-path: inset(-40% 100% -45% 0) fill-box; }
@@ -2349,6 +2353,7 @@ tbody th {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-signature-pen { animation: none !important; stroke-dashoffset: 0; }
+  .hero-signature-ink { animation: none !important; }
   .hero-signature-tagline { animation: none !important; clip-path: none; opacity: 1; }
   .hero-home .hero-descriptor { opacity: 1; transform: none; }
 }
