@@ -2319,6 +2319,8 @@ tbody th {
   animation-duration: var(--duration); animation-delay: var(--delay);
   animation-timing-function: linear; animation-fill-mode: both;
 }
+/* A flat tip: a round one would uncover a disc of ink as soon as each section starts. */
+.hero-signature-nib { stroke-linecap: butt; }
 /* Per-stroke keyframes hold one continuous pen speed; see scripts/retime-signature.mjs. */
 /* Masks are redrawn on every frame and have rough edges on some screens, so each
    letter is hidden before its turn, masked while it is written, then left plain. */

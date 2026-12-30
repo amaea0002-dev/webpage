@@ -23,6 +23,10 @@ export default function HeroSignature({ direction = "flow", animated = true, pre
   const from = (time: number) => `${Number((time - (previewTime ?? 0)).toFixed(3))}ms`;
   const animationPlayState = previewTime === undefined ? "running" : "paused";
   const pen = (index: number) => ({ animationName: `${id}-stroke-${index}`, animationPlayState, "--delay": from(design.strokes[index].delay), "--duration": `${design.strokes[index].duration}ms` }) as CSSProperties;
+  /** One pen stroke, kept to its own section of the letter so it never uncovers a neighbour. */
+  const nib = (index: number) => <path key={index} className="hero-signature-pen hero-signature-nib" d={design.strokes[index].pen} pathLength="100"
+    mask={index === design.tailStroke ? undefined : `url(#${id}-region-${index})`}
+    fill="none" stroke="white" strokeWidth={design.strokes[index].maskWidth} style={pen(index)} />;
   /** Ink is hidden until its first stroke starts, and loses its mask when its last stroke ends. */
   const ink = (indexes: number[]) => {
     const strokes = indexes.map((index) => design.strokes[index]);
@@ -40,32 +44,20 @@ export default function HeroSignature({ direction = "flow", animated = true, pre
             `@keyframes ${id}-stroke-${index}{0%{stroke-dashoffset:100;opacity:0}.1%{opacity:1}${stroke.frames.filter((frame) => frame.at > 0).map((frame) =>
               `${frame.at}%{stroke-dashoffset:${frame.offset}}`).join("")}}`
           ).join("")}</style>
-          {design.strokes.map((stroke, index) => stroke.parent >= 3 && (
+          {design.strokes.map((stroke, index) => index !== design.tailStroke && (
             <mask key={index} id={`${id}-region-${index}`} maskUnits="userSpaceOnUse" {...maskBox([stroke.region])}>
-              <path d={stroke.region} fill="white" stroke="white" strokeWidth=".8" strokeLinejoin="round" />
+              <path d={stroke.region} fill="white" stroke="white" strokeWidth=".8" strokeLinejoin="round" fillRule="evenodd" />
             </mask>
           ))}
           {/* Capital strokes overlap so a crossing never leaves a reserved gap. */}
           {artwork.capitalStrokes.map((capital, capitalIndex) => (
             <mask key={capitalIndex} id={`${id}-capital-${capitalIndex}`} maskUnits="userSpaceOnUse" x="45" y="10" width="210" height="170">
-              {capital.strokes.map((strokeIndex) => {
-                const stroke = design.strokes[strokeIndex];
-                return <path key={strokeIndex} className="hero-signature-pen" d={stroke.pen} pathLength="100"
-                  fill="none" stroke="white" strokeWidth={stroke.maskWidth} style={pen(strokeIndex)} />;
-              })}
+              {capital.strokes.map(nib)}
             </mask>
           ))}
           {artwork.glyphs.map((glyph, glyphIndex) => glyphIndex > 0 && (
             <mask key={glyphIndex} id={`${id}-mask-${glyphIndex}`} maskUnits="userSpaceOnUse" {...maskBox(glyph.strokes.map((index) => design.strokes[index].region))}>
-              {glyph.strokes.map((strokeIndex) => {
-                const stroke = design.strokes[strokeIndex];
-                return <g key={strokeIndex}>
-                  <path className="hero-signature-pen" d={stroke.pen} pathLength="100" mask={`url(#${id}-region-${strokeIndex})`}
-                    fill="none" stroke="white" strokeWidth={stroke.maskWidth} style={pen(strokeIndex)} />
-                  <path className="hero-signature-pen" d={stroke.pen} pathLength="100"
-                    fill="none" stroke="white" strokeWidth="6" style={pen(strokeIndex)} />
-                </g>;
-              })}
+              {glyph.strokes.map(nib)}
             </mask>
           ))}
           <mask id={`${id}-tail`} maskUnits="userSpaceOnUse" x="450" y="130" width="500" height="45">
