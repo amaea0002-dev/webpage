@@ -182,21 +182,21 @@ test('with Turnstile on, nothing is sent until it passes', async () => {
 test('without JavaScript the Turnstile refusal keeps every answer on the page', async () => {
   const service = services()
   const form = new URLSearchParams({ ...data, message: 'My long answer', marketing: 'yes', crm: 'Curo' })
-  form.append('needs', 'RMAR reporting'); form.append('needs', 'Overdue annual reviews')
+  form.append('needs', 'RMAR reporting'); form.append('needs', 'Overdue suitability reviews')
   const post = new Request('https://amaea.co.uk/api/enquiries', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://amaea.co.uk' }, body: form })
   const response = await handleEnquiry(post, { ...base, env: everything, send: service.send })
   const html = await response.text()
   assert.equal(response.status, 403)
   assert.equal(service.calls.length, 0)
-  for (const kept of [/value="Test Person"/, /My long answer/, /value="RMAR reporting" checked/, /value="Overdue annual reviews" checked/, /value="Missing client documents">/, /name="marketing" value="yes" checked/, /<option selected>Curo/, /<noscript>.*needs JavaScript.*hello@amaea/, /data-action="register-interest"/, /name="source" value="waitlist"/]) assert.match(html, kept)
+  for (const kept of [/value="Test Person"/, /My long answer/, /value="RMAR reporting" checked/, /value="Overdue suitability reviews" checked/, /value="Missing client documents">/, /name="marketing" value="yes" checked/, /<option selected>Curo/, /<noscript>.*needs JavaScript.*hello@amaea/, /data-action="register-interest"/, /name="source" value="waitlist"/]) assert.match(html, kept)
 })
 
 test('a native post records every ticked box', async () => {
   const { send, emails } = services()
   const form = new URLSearchParams(data)
-  form.append('needs', 'RMAR reporting'); form.append('needs', 'Overdue annual reviews')
+  form.append('needs', 'RMAR reporting'); form.append('needs', 'Overdue suitability reviews')
   await handleEnquiry(new Request('https://amaea.co.uk/api/enquiries', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://amaea.co.uk' }, body: form }), { ...base, send })
-  assert.match(String(emails()[0].text), /help you most: Overdue annual reviews, RMAR reporting/)
+  assert.match(String(emails()[0].text), /help you most: Overdue suitability reviews, RMAR reporting/)
 })
 
 test('the welcome email follows only a verified waitlist registration, after the team email', async () => {

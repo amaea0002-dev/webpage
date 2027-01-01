@@ -514,14 +514,14 @@ await check("Registration form with mocked replies (no email)", async () => {
   assert.equal(await page.locator("#interest-heardOther").isVisible(), false);
   await firm.fill("Sterling Wealth");
   await page.getByLabel("RMAR reporting").check();
-  await page.getByLabel("Overdue annual reviews").check();
+  await page.getByLabel("Overdue suitability reviews").check();
   await submit.click();
   await page.getByText("Kept. Please try again.").waitFor();
   assert.equal(
     await page.locator("#interest-name").inputValue(),
     "Preview Test",
   );
-  assert.deepEqual(sent.needs, ["Overdue annual reviews", "RMAR reporting"]);
+  assert.deepEqual(sent.needs, ["Overdue suitability reviews", "RMAR reporting"]);
   assert.equal(sent.source, "waitlist");
   assert.equal(sent.heardFirm, "Sterling Wealth");
   assert.equal(await firm.inputValue(), "Sterling Wealth");

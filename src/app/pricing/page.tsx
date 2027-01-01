@@ -9,7 +9,7 @@ export const metadata = pageMetadata("Amaea plans and pricing | Compliance softw
 const included = [
   ["No implementation fee.", "Set-up, system connections and onboarding are all included in your plan, whether you pay monthly or annually."],
   ["Priced by firm.", "You pay according to the number of clients you look after, not the number of people who log in. Add advisers, paraplanners or compliance staff without the bill creeping up."],
-  ["One tool.", "Annual-review tracking, your Consumer Duty evidence and firm-wide document questions sit in one place."],
+  ["One tool.", "Suitability-review tracking, your Consumer Duty evidence and firm-wide document questions sit in one place."],
 ];
 const core = [
   "SharePoint and Intelliflo Office connections, as each goes live",
@@ -123,7 +123,7 @@ export default function Page() {
       <section className="pp-card" id="availability">
         <div className="pp-heading"><p className="pp-eyebrow">Your existing systems</p><h2>Where each connection stands</h2></div>
         <div className="pp-connections">{connections.map(([name, status, text]) => <div key={name}><div><h3>{name}</h3><span>{status}</span></div><p>{text}</p></div>)}</div>
-        <p className="pp-note">Verified client and annual-review CSV imports can also support your setup.</p>
+        <p className="pp-note">Verified client and suitability-review CSV imports can also support your setup.</p>
         <div className="pp-system">
           <div><h3>Don’t see your system?</h3><p>We want to connect to as many systems as we can, and your feedback decides what comes next. Please let us know which ones you use.</p></div>
           <Link className="pp-button pp-outline" href="/contact">Tell us your system</Link>

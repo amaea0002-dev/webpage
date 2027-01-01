@@ -8,14 +8,14 @@ const person = { name: 'Test Person', firm: 'Example IFA', email: 'person@exampl
 test('a complete application passes and comes back trimmed', () => {
   const result = validateEnquiry('application', {
     ...person, firm: '  Example IFA  ', email: ' person@example.co.uk ', role: 'Compliance Officer', clients: '100–249', crm: 'Other', crmOther: 'In-house',
-    start: 'Just exploring for now', heard: 'An event', needs: ['RMAR reporting', 'Overdue annual reviews'], message: 'Hello', marketing: 'yes',
+    start: 'Just exploring for now', heard: 'An event', needs: ['RMAR reporting', 'Overdue suitability reviews'], message: 'Hello', marketing: 'yes',
   })
   assert.equal(result.ok, true)
   if (!result.ok) return
   assert.equal(result.fields.firm, 'Example IFA')
   assert.equal(result.fields.email, 'person@example.co.uk')
   assert.equal(result.fields.crmOther, 'In-house')
-  assert.equal(result.fields.needs, 'Overdue annual reviews, RMAR reporting')
+  assert.equal(result.fields.needs, 'Overdue suitability reviews, RMAR reporting')
   assert.equal(result.fields.marketing, 'yes')
 })
 
@@ -35,7 +35,7 @@ test('marketing consent needs an explicit tick', () => {
 })
 
 test('help options must come from the list', () => {
-  for (const needs of [['Something else'], ['RMAR reporting', 7], 'RMAR reporting, Overdue annual reviews', [['RMAR reporting']]]) {
+  for (const needs of [['Something else'], ['RMAR reporting', 7], 'RMAR reporting, Overdue suitability reviews', [['RMAR reporting']]]) {
     const result = validateEnquiry('application', { ...person, needs })
     assert.equal(result.ok, false, JSON.stringify(needs))
   }

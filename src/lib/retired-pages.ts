@@ -3,7 +3,7 @@
  * Redirects are temporary, because a page may be published again at its old address.
  */
 export const RETIRED_PAGES: Readonly<Record<string, string>> = {
-  'annual-reviews': '/features#chapter-2',
+  'annual-reviews': '/features#suitability-reviews',
   'consumer-duty': '/features',
   'vulnerable-clients': '/features#chapter-2',
   'rmar-filing': '/features#chapter-6',
