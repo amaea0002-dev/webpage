@@ -59,6 +59,45 @@
 .legal-prose ul {
   padding-left: 24px;
 }
+.stay-in-control {
+  max-width: 860px;
+  padding-block: 70px 90px;
+  text-align: center;
+}
+.stay-in-control p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 22px auto 26px;
+}
+/* Provider tables: a normal table on wide screens, one card per provider on phones. */
+.provider-table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  margin: 24px 0 40px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.provider-table th,
+.provider-table td {
+  padding: 16px 18px 16px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.provider-table thead th {
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .stay-in-control { padding-block: 45px 60px; }
+  .provider-table, .provider-table :is(tbody, tr, th, td) { display: block; }
+  .provider-table thead { display: none; }
+  .provider-table tr { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .provider-table :is(th, td) { padding: 0 0 8px; border: 0; }
+  .provider-table tbody th { font-size: 18px; }
+  .provider-table td::before { content: attr(data-label) ": "; font-weight: 600; }
+}
 .cookie-settings-card {
   border: 1px solid var(--line);
   border-radius: 20px;
