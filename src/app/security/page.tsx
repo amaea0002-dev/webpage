@@ -6,7 +6,7 @@ export const metadata = pageMetadata('Security · Amaea', 'How Amaea keeps your 
 
 export default function SecurityPage() {
   return (
-    <LegalPage title="How we keep your clients’ data safe." eyebrow="Trust and security" lastUpdated="29 December 2026">
+    <LegalPage title="How we keep your clients’ data safe." eyebrow="Trust and security" lastUpdated="1 January 2027">
       <p className="body-large">Your clients trust you with their details, and you’re trusting us. Here’s how we look after them.</p>
 
       <h2>Your data stays yours</h2>
@@ -20,7 +20,7 @@ export default function SecurityPage() {
 
       <h2>Who can see what</h2>
       <p>Everyone at your firm has their own login. Administrators and compliance officers see the whole firm. Advisers see the clients assigned to them.</p>
-      <p>Anyone can add two-factor sign-in with an authenticator app. Once it’s on, Amaea asks for the code before opening any client data. Inviting or removing people always needs it.</p>
+      <p>Anyone can add two-factor sign-in with an authenticator app. Once it’s on, Amaea asks for the code when they sign in. Inviting or removing people always needs it.</p>
       <p>Only Amaea’s two founders can access client data, and only to run the service, support your firm or recover it in an emergency.</p>
 
       <h2>How we use AI</h2>

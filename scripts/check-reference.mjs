@@ -749,6 +749,62 @@ for (const width of [1440, 390]) {
   });
   await ctx.close();
 }
+await check("Signature grows from the pen", async () => {
+  // Steps the paused signature and counts new ink, so no piece can appear all at once.
+  const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+    }),
+    p = await ctx.newPage(),
+    counter = await ctx.newPage();
+  await go(p, "/");
+  await p.bringToFront();
+  const end = await p.evaluate(() => {
+    const frame = document.querySelector(".hero-signature-frame"),
+      svg = document.querySelector(".hero-signature");
+    svg.style.cssText =
+      "position:fixed;left:0;top:0;width:1000px;height:230px;z-index:99999;background:#fff;color:#000";
+    document.body.append(svg);
+    document.getAnimations().forEach((animation) => animation.pause());
+    return parseFloat(
+      getComputedStyle(frame).getPropertyValue("--signature-complete"),
+    );
+  });
+  const step = 20,
+    first = 440,
+    limit = 190,
+    ink = [];
+  for (let time = first; time < end - 600; time += step) {
+    await p.evaluate((time) => {
+      for (const animation of document.getAnimations())
+        animation.currentTime = time;
+    }, time);
+    const shot = await p.screenshot({
+      clip: { x: 50, y: 20, width: 460, height: 140 },
+    });
+    ink.push(
+      await counter.evaluate(async (data) => {
+        const image = new Image();
+        image.src = "data:image/png;base64," + data;
+        await image.decode();
+        const canvas = new OffscreenCanvas(image.width, image.height),
+          context = canvas.getContext("2d");
+        context.drawImage(image, 0, 0);
+        const pixels = context.getImageData(0, 0, image.width, image.height);
+        return pixels.data.reduce(
+          (sum, value, i) => (i % 4 ? sum : sum + (255 - value) / 255),
+          0,
+        );
+      }, shot.toString("base64")),
+    );
+  }
+  assert.ok(ink.at(-1) > 5000, "The word is not written");
+  const added = ink.slice(1).map((value, i) => Math.round(value - ink[i]));
+  assert.ok(
+    Math.max(...added) < limit && Math.min(...added) > -3,
+    `Ink jumps by ${Math.max(...added)} at ${first + step * (1 + added.indexOf(Math.max(...added)))} ms`,
+  );
+  await ctx.close();
+});
 const nojs = await browser.newContext({ javaScriptEnabled: false }),
   np = await nojs.newPage();
 await check("Without JavaScript", async () => {

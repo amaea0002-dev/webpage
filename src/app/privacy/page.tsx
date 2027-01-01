@@ -7,7 +7,7 @@ export const metadata = pageMetadata('Privacy notice · Amaea', 'What personal i
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy notice." eyebrow="Privacy" lastUpdated="29 December 2026">
+    <LegalPage title="Privacy notice." eyebrow="Privacy" lastUpdated="1 January 2027">
       <p className="body-large">This notice explains how we use your personal information when you visit amaea.co.uk, get in touch with us, hear from us, or work at a firm that uses Amaea.</p>
       <p className="body-large"><strong>We do not sell your information.</strong></p>
       <p className="body-large">It doesn’t cover the client information a firm keeps in the Amaea app. For that, we act on the firm’s behalf under our data processing agreement with them. If you’re a client of a firm that uses Amaea, please contact your firm. Please don’t put client names, documents or sensitive information in our website forms.</p>

@@ -7,7 +7,7 @@ export const metadata = pageMetadata('Terms of service · Amaea', 'Terms for usi
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of service." eyebrow="Website and service information" lastUpdated="29 December 2026">
+    <LegalPage title="Terms of service." eyebrow="Website and service information" lastUpdated="1 January 2027">
       <p className="body-large">These terms explain how you may use amaea.co.uk, its product information and its enquiry forms. Paid access to the Amaea platform is governed by the separate written agreement made with your firm.</p>
 
       <h2>1. Who operates the website</h2>

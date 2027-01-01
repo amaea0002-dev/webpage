@@ -45,7 +45,7 @@ function Providers({ caption, rows }: { caption: string; rows: Provider[] }) {
 
 export default function SubProcessorsPage() {
   return (
-    <LegalPage title="Sub-processors." eyebrow="Trust and security" lastUpdated="29 December 2026">
+    <LegalPage title="Sub-processors." eyebrow="Trust and security" lastUpdated="1 January 2027">
       <p className="body-large">These are the companies that help us run Amaea, what each one does and the data it handles.</p>
 
       <h2>In the Amaea app</h2>
