@@ -202,6 +202,7 @@ for (const [name, viewport] of [
     for (const route of [
       "/about",
       "/features",
+      "/ask-amaea",
       "/pricing",
       "/contact",
       "/register-interest",
@@ -410,6 +411,26 @@ if (referenceDirectory)
       assert.ok(logoMatches);
     }
   });
+await check("Ask Amaea page and links", async () => {
+  for (const start of ["/", "/features"]) {
+    await go(page, start);
+    assert.equal(
+      await page.locator('#chapter-4 a[href="/ask-amaea"]').innerText(),
+      "See what you can ask",
+    );
+  }
+  assert.equal(
+    await page.locator('#navigation a[href="/ask-amaea"]').count(),
+    1,
+  );
+  await go(page, "/ask-amaea");
+  assert.equal(
+    await page.locator("h1").innerText(),
+    "Ask a question of the whole firm.",
+  );
+  assert.equal(await page.locator(".ask-questions dt").count(), 7);
+  assert.equal(await page.locator(".ask-columns li").count(), 11);
+});
 await check("Product screenshots", async () => {
   await go(page, "/features");
   assert.equal(await page.locator("img.product-screenshot").count(), 10);
@@ -654,6 +675,7 @@ await check("Accessibility, both themes", async () => {
     "/",
     "/about",
     "/features",
+    "/ask-amaea",
     "/pricing",
     "/contact",
     "/register-interest",

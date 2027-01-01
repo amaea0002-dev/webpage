@@ -68,6 +68,7 @@ export default function FeatureChapters() {
               "Amaea AI is decision support for qualified compliance staff, not regulated advice. Verify before acting."
             }
           </p>
+          <a className="underlined" href="/ask-amaea">See what you can ask</a>
         </div>
         <figure className="chapter-proof">
           <ProductScreenshot screen="assistant" />

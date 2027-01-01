@@ -15,10 +15,10 @@ const screens = {
 
 export type ProductScreen = keyof typeof screens;
 
-export default function ProductScreenshot({ screen }: { screen: ProductScreen }) {
+export default function ProductScreenshot({ screen, sizes = "(max-width: 760px) 92vw, 50vw" }: { screen: ProductScreen; sizes?: string }) {
   return (
     <Image className="product-screenshot" src={`/product/${screen}-20261006.jpg`}
       alt={`Amaea’s current ${screens[screen]}, captured from the working app with fictional records.`}
-      width={1440} height={1000} sizes="(max-width: 760px) 92vw, 50vw" />
+      width={1440} height={1000} sizes={sizes} />
   );
 }
