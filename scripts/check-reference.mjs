@@ -419,30 +419,27 @@ await check("Product screenshots", async () => {
 });
 await check("Pricing: Core and Pro, no public prices", async () => {
   await go(page, "/pricing");
-  assert.deepEqual(await page.locator(".plan h2").allTextContents(), [
+  assert.deepEqual(await page.locator(".pp-plan h2").allTextContents(), [
     "Core",
     "Pro",
   ]);
   const text = await page.locator("main").textContent();
   assert.doesNotMatch(text, /£|Professional|Enterprise|Essentials|\bScale\b/);
   assert.deepEqual(
-    await page.locator(".comparison thead th").allTextContents(),
+    await page.locator("#plan-comparison thead th").allTextContents(),
     ["Feature", "Core", "Pro"],
   );
   // Other pages link to these two sections.
   assert.equal(await page.locator("#plan-comparison").count(), 1);
   assert.equal(await page.locator("#availability").count(), 1);
   const columns = await page
-    .locator(".work-cost-grid article")
+    .locator(".pp-work > div")
     .evaluateAll((es) => es.map((e) => e.getBoundingClientRect().top));
   assert.equal(columns.length, 2);
   assert.ok(Math.abs(columns[0] - columns[1]) < 1);
-  assert.equal(await page.locator(".faq details").count(), 13);
-  await page.locator(".faq summary").first().click();
-  assert.equal(
-    await page.locator(".faq details").first().getAttribute("open"),
-    "",
-  );
+  // Every answer is on show, as in the mock-up.
+  assert.equal(await page.locator(".pp-questions h3").count(), 13);
+  assert.ok(await page.locator(".pp-questions p").last().isVisible());
 });
 async function fillRequired(page) {
   await page.locator("#interest-name").fill("Preview Test");
