@@ -31,7 +31,7 @@ export default function SecurityPage() {
       <p>Our app servers and database are in Ireland, and that’s where your firm’s records and documents are stored. Some of the companies we use, including our AI providers, also process data outside the UK, and our hosting provider checks sign-ins through its worldwide network. Our <Link href="/sub-processors">sub-processors page</Link> lists every one, what it does and where.</p>
 
       <h2>Backups</h2>
-      <p>We back up the app’s database and documents. Each backup is encrypted before it’s stored, and kept separately from the live app.</p>
+      <p>We back up the app’s database and documents every day and keep each backup for 21 days. Each one is encrypted before it’s stored, and kept separately from the live app.</p>
 
       <h2>If something goes wrong</h2>
       <p>If a data breach affects your firm, we’ll tell you without undue delay, and within 48 hours of becoming aware of it, along with what we know and what we’re doing about it.</p>

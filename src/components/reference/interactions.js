@@ -383,8 +383,8 @@ export function initializeReference() {
         const monthly = Number(x.dataset.monthly);
         x.textContent = `£${(annual ? monthly * 10 : monthly).toLocaleString("en-GB")}`;
         $(".price-unit", x.parentElement).textContent = annual
-          ? " / yr"
-          : " / mo";
+          ? " / year, "
+          : " / month, ";
         $(".billing-note", x.parentElement).textContent = annual
           ? "billed annually · 2 months free"
           : "billed monthly";

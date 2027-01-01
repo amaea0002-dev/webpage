@@ -51,9 +51,9 @@ export default function PrivacyPage() {
       <p>Registering your interest doesn’t commit you to buying anything. We don’t use this website to make automated decisions that have legal or similarly significant effects on you.</p>
 
       <h2 id="providers">6. Who we share it with</h2>
-      <p>These companies process information for us. Some of them do it outside the UK, mostly in the United States. Their terms set out the safeguards they use:</p>
+      <p>These companies process information for us. Some of them do it outside the UK, mostly in the United States, so each one’s terms include a safeguard that UK law recognises:</p>
       <ul>
-        <li><strong>Vercel</strong> hosts the website and handles the forms. <a href="https://vercel.com/legal/dpa" rel="noreferrer">Vercel’s data processing terms</a> explain how it protects information outside the UK.</li>
+        <li><strong>Vercel</strong> hosts the website and handles the forms. Safeguard: Standard Contractual Clauses with the UK Addendum (<a href="https://vercel.com/legal/dpa" rel="noreferrer">Vercel’s terms</a>).</li>
         <li><strong>Resend</strong> sends your enquiry to our team and any welcome email to you. Safeguard: Standard Contractual Clauses with the UK Addendum (<a href="https://resend.com/security/gdpr" rel="noreferrer">Resend’s terms</a>).</li>
         <li><strong>Google Workspace</strong> runs our email and the list of enquiries we follow up. Safeguard: the UK Extension to the EU-US Data Privacy Framework (<a href="https://cloud.google.com/terms/alternative-transfer-solution" rel="noreferrer">Google’s terms</a>).</li>
         <li><strong>Cloudflare Turnstile</strong> may check that the registration form is being used by a person. When the check appears, your browser connects to Cloudflare, which processes technical information such as your IP address and browser details. Cloudflare says it doesn’t read what you type. Safeguard: the UK Extension to the EU-US Data Privacy Framework, or Standard Contractual Clauses with the UK Addendum (<a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noreferrer">Cloudflare’s terms</a> and <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noreferrer">Turnstile privacy addendum</a>).</li>
