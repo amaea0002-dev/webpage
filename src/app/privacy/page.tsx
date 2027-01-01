@@ -1,53 +1,103 @@
+import Link from 'next/link'
 import { pageMetadata } from '@/lib/metadata'
 import LegalPage from '@/components/LegalPage'
 import WebsiteOperator from '@/components/WebsiteOperator'
 
-export const metadata = pageMetadata('Privacy notice · Amaea', 'How Amaea handles website enquiries, technical request information and your data protection rights.', '/privacy')
+export const metadata = pageMetadata('Privacy notice · Amaea', 'What personal information Amaea collects, why, who we share it with, how long we keep it and your rights.', '/privacy')
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy notice." eyebrow="Website privacy" lastUpdated="29 December 2026">
-      <p className="body-large">This notice explains how we use personal information when you visit amaea.co.uk, register your interest, reply to an invitation from us, or contact us about the product or a security concern. It does not cover client information in the Amaea app. Please do not put client names, documents or sensitive information in our forms.</p>
-      <h2 className="h-section">1. Who is responsible</h2>
+    <LegalPage title="Privacy notice." eyebrow="Privacy" lastUpdated="1 January 2027">
+      <p className="body-large">This notice explains how we use your personal information when you visit amaea.co.uk, get in touch with us, hear from us, or work at a firm that uses Amaea.</p>
+      <p className="body-large"><strong>We do not sell your information.</strong></p>
+      <p className="body-large">It doesn’t cover the client information a firm keeps in the Amaea app. For that, we act on the firm’s behalf under our data processing agreement with them. If you’re a client of a firm that uses Amaea, please contact your firm. Please don’t put client names, documents or sensitive information in our website forms.</p>
+
+      <h2>1. Who we are</h2>
       <WebsiteOperator />
-      <p className="body-large">For questions about how Amaea handles the website enquiries described here, contact <a href="mailto:privacy@amaea.co.uk">privacy@amaea.co.uk</a>.</p>
-      <h2 className="h-section">2. Information we use</h2>
+      <p>For anything about your personal information, email <a href="mailto:privacy@amaea.co.uk">privacy@amaea.co.uk</a>.</p>
+
+      <h2>2. What we collect</h2>
+      <h3>When you register your interest or reply to an invitation</h3>
       <ul>
-        <li>Your name, firm’s name and work email address when you register your interest or reply to an invitation.</li>
-        <li>Any optional information you provide: your role, number of clients, CRM, what would help you most and anything else you tell us. The registration form also asks when you are looking to start, where you heard about us and, if another firm recommended us, its name.</li>
+        <li>Your name, firm’s name and work email address.</li>
+        <li>Anything else you choose to tell us: your role, number of clients, CRM, what would help you most, when you’re looking to start, where you heard about us and, if another firm recommended us, its name.</li>
         <li>Whether you ticked the box for marketing emails, with the wording you saw and the time you agreed.</li>
-        <li>Technical request information used to serve and protect the site, such as IP address, browser information, requested page, time and response status. Our hosting provider processes request and security logs.</li>
-        <li>Your name, contact details and the contents of correspondence if you email the team directly.</li>
-        <li>A short-lived identifier derived from your network address to limit repeated form submissions. It is used to apply a ten-minute rate-limit window and kept temporarily in server memory until expired entries are cleaned up or the process ends.</li>
-        <li>A registration reference, delivery identifier and delivery/failure events so we can investigate problems. We do not put your message or contact details into our application logs.</li>
+        <li>A reference number and delivery details, so we can trace an enquiry that goes missing. We don’t put your message or contact details in our website logs.</li>
       </ul>
-      <p className="body-large">Amaea does not add advertising pixels or visitor analytics. The optional Calendly booking service has its own privacy information and cookie controls. Your browser stores a light/dark theme preference only if you turn on “Remember my theme” in <a href="/cookies#cookie-settings">Cookie settings</a>. It is off by default.</p>
-      <h2 className="h-section">3. Why we use it</h2>
-      <p className="body-large">We use your enquiry to reply, discuss whether Amaea suits your firm, and follow up with you. When you register your interest, we may also send you one short welcome email. Our lawful basis is our legitimate interest in responding to a request you chose to make. We use technical information for our legitimate interests in operating a reliable website, preventing abuse and diagnosing delivery problems.</p>
-      <p className="body-large">If you tick the marketing box, we use your name and email address to send you updates about Amaea. Our lawful basis is your consent. The box is not ticked for you, and you can register without it. You can withdraw your consent at any time by replying to one of those emails or emailing <a href="mailto:privacy@amaea.co.uk">privacy@amaea.co.uk</a>. Each update will also tell you how to unsubscribe. Withdrawing does not affect emails we sent before.</p>
-      <p className="body-large">Registering interest does not sign you up to marketing emails unless you tick the box, and it does not commit you to buying anything. We do not make decisions with legal or similarly significant effects about you through this website.</p>
-      <p className="body-large">Fields marked as required are needed to send and respond to your enquiry. Optional fields may be left blank. Without an email address we cannot reply to you through that form.</p>
-      <h2 className="h-section">4. Providers and international processing</h2>
+      <p>We need the fields marked as required to reply to you. The rest are up to you.</p>
+      <h3>When you email us</h3>
+      <p>Your name, contact details and what you write.</p>
+      <h3>When you visit the website</h3>
       <ul>
-        <li><strong>Vercel</strong> hosts the website, runs the form handler and provides network and abuse protection.</li>
-        <li><strong>Resend</strong> sends your enquiry to our founders inbox, sends any welcome email to you, and keeps email delivery records.</li>
-        <li><strong>Google Workspace</strong> receives email for amaea.co.uk. Your enquiry and any follow-up correspondence are handled in our email service. We may also keep a list of enquiries in a Google Sheet so that we can follow up.</li>
-        <li><strong>Cloudflare Turnstile</strong> may check that the registration form is being used by a person rather than automated software. When the check appears on the form, your browser connects to Cloudflare, which processes technical information such as your IP address and browser details. Cloudflare says Turnstile does not read what you type into the form. The invitation form does not use it.</li>
+        <li>Technical information used to run and protect the site, such as your IP address, browser, the page you asked for and the time.</li>
+        <li>A short-lived identifier based on your network address, which stops the forms being submitted over and over. It works in ten-minute windows and is held only in temporary memory.</li>
       </ul>
-      <p className="body-large">These services may process information outside the UK. Resend states that it stores email content and delivery records in the United States. Its data processing terms include Standard Contractual Clauses and the UK Addendum. Vercel, Google and Cloudflare describe their international processing and transfer safeguards in their data processing terms.</p>
-      <p className="body-large">You can read <a href="https://vercel.com/legal/dpa" rel="noreferrer">Vercel’s data processing terms</a>, <a href="https://resend.com/security/gdpr" rel="noreferrer">Resend’s processing and retention information</a>, and <a href="https://workspace.google.com/terms/dpa_terms.html" rel="noreferrer">Google Workspace’s data processing terms</a>. Cloudflare publishes a <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noreferrer">Turnstile privacy addendum</a> and <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noreferrer">data processing terms</a>. Contact us for information about the safeguards relevant to your enquiry. We do not sell your information.</p>
-      <p className="body-large">The invitation page uses a Calendly calendar to book a chat. It loads only after you send your details by choosing “Skip Queue & View Calendar”. We then pass your name and email address to Calendly so they are already filled in, and your browser connects to Calendly. Calendly receives those details, technical information and anything else you enter when booking. Amaea receives the details needed to arrange and follow up on your chat. Calendly provides its own cookie controls. If these are unavailable in the embed, open the separate booking link to manage your choices. Read <a href="https://calendly.com/privacy" rel="noreferrer">Calendly’s privacy notice</a> for its processing, retention and international transfer information.</p>
-      <h2 className="h-section">5. Retention</h2>
-      <p className="body-large">We keep enquiry correspondence until our conversation has ended, or delete it sooner if you ask and there is no legal reason to retain it. If we have not been in contact for twelve months, we delete the enquiry. If you agreed to marketing emails, we keep your name, email address and record of consent until you withdraw it, and then only what we need to make sure we do not email you again. This timetable applies to our inbox records and any list of enquiries; providers also have technical log and backup retention periods under their service terms.</p>
-      <p className="body-large">Resend publishes a 30-day email/log retention period for its standard plans. Website security and delivery logs are kept for the limited period available in our hosting plan and are used for operations, not advertising. If you opt in to remembering your theme, the saved preference stays in your browser until you switch remembering off or clear the site data.</p>
-      <h2 className="h-section">6. Your rights</h2>
-      <p className="body-large">You can ask to access or correct your information, request its deletion, restrict its use where the right applies, or object to processing based on legitimate interests. You can tell us at any time that you no longer want us to follow up, or withdraw your consent to marketing emails. Other rights, including portability, depend on the lawful basis and circumstances.</p>
-      <p className="body-large">Email <a href="mailto:privacy@amaea.co.uk">privacy@amaea.co.uk</a>. We normally respond within one month. If we need information to confirm your identity or an extension permitted by law, we will explain why.</p>
-      <p className="body-large">You can complain directly to the <a href="https://ico.org.uk/make-a-complaint/" rel="noreferrer">Information Commissioner’s Office</a>. You do not have to contact us first.</p>
-      <h3>Your right to object</h3>
-      <p className="body-large">You can object to our use of your information where we rely on legitimate interests. You can also ask us to stop following up at any time by replying to our email or contacting privacy@amaea.co.uk. We will consider other objections in line with the applicable law.</p>
-      <h2 className="h-section">7. Contact and security concerns</h2>
-      <p className="body-large">For website security concerns, contact <a href="mailto:security@amaea.co.uk">security@amaea.co.uk</a> or <a href="mailto:hello@amaea.co.uk">hello@amaea.co.uk</a>. Please describe the issue without sending real client information.</p>
+      <p>We don’t use advertising pixels or visitor analytics. Our <Link href="/cookies">cookie notice</Link> explains the little we do store, and how to change it.</p>
+
+      <h2>3. When we get your details from somewhere else</h2>
+      <p>We may also have your name, firm, role and work contact details because you gave us a business card, someone referred you to us, or we found them on the FCA Register or LinkedIn. We keep a note of where they came from and tell you when we first get in touch.</p>
+
+      <h2>4. If your firm uses Amaea</h2>
+      <p>If you’re a compliance officer, adviser, billing contact or anyone else we deal with at a customer’s firm, we use your name, role, contact details, login details and messages to us, along with your firm’s contract and payment records. We may use DocuSign to sign contracts and Stripe to take payments. They would handle the details needed for that.</p>
+
+      <h2>5. Why we use it</h2>
+      <ul>
+        <li><strong>To reply to you and talk about whether Amaea suits your firm.</strong> When you register your interest, we may also send you one short welcome email. We rely on our legitimate interest in answering a request you made.</li>
+        <li><strong>To contact people at firms we think Amaea could help.</strong> We rely on our legitimate interest in growing our business. You can tell us to stop at any time.</li>
+        <li><strong>To send you marketing emails, such as updates and tips.</strong> Only if you’ve agreed, for example by ticking the box when you register. We rely on your consent. Every email tells you how to unsubscribe, and you can also email <a href="mailto:privacy@amaea.co.uk">privacy@amaea.co.uk</a>. Withdrawing your consent doesn’t affect emails we’ve already sent.</li>
+        <li><strong>To provide Amaea to your firm.</strong> We rely on our legitimate interest in running our contract with your firm, and on our legal obligations for things like tax records.</li>
+        <li><strong>To keep the website working and safe.</strong> We rely on our legitimate interest in preventing abuse and fixing problems.</li>
+      </ul>
+      <p>Registering your interest doesn’t commit you to buying anything. We don’t use this website to make automated decisions that have legal or similarly significant effects on you.</p>
+
+      <h2 id="providers">6. Who we share it with</h2>
+      <p>These companies process information for us. Some of them do it outside the UK, mostly in the United States. Their terms set out the safeguards they use:</p>
+      <ul>
+        <li><strong>Vercel</strong> hosts the website and handles the forms. <a href="https://vercel.com/legal/dpa" rel="noreferrer">Vercel’s data processing terms</a> explain how it protects information outside the UK.</li>
+        <li><strong>Resend</strong> sends your enquiry to our team and any welcome email to you. Safeguard: Standard Contractual Clauses with the UK Addendum (<a href="https://resend.com/security/gdpr" rel="noreferrer">Resend’s terms</a>).</li>
+        <li><strong>Google Workspace</strong> runs our email and the list of enquiries we follow up. Safeguard: the UK Extension to the EU-US Data Privacy Framework (<a href="https://cloud.google.com/terms/alternative-transfer-solution" rel="noreferrer">Google’s terms</a>).</li>
+        <li><strong>Cloudflare Turnstile</strong> may check that the registration form is being used by a person. When the check appears, your browser connects to Cloudflare, which processes technical information such as your IP address and browser details. Cloudflare says it doesn’t read what you type. Safeguard: the UK Extension to the EU-US Data Privacy Framework, or Standard Contractual Clauses with the UK Addendum (<a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noreferrer">Cloudflare’s terms</a> and <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noreferrer">Turnstile privacy addendum</a>).</li>
+        <li><strong>Calendly</strong> provides the calendar on our invitation page. It loads only after you choose “Skip Queue & View Calendar”. We then pass it your name and email address so they’re filled in for you, and it receives anything else you enter. It has its own cookie controls; if you can’t see them, use the link under the calendar to open Calendly itself. Safeguard: Standard Contractual Clauses with the UK Addendum (<a href="https://calendly.com/dpa" rel="noreferrer">Calendly’s terms</a> and <a href="https://calendly.com/privacy" rel="noreferrer">privacy notice</a>).</li>
+      </ul>
+      <p>Our <Link href="/sub-processors">sub-processors page</Link> lists these alongside the companies that help us run the app.</p>
+      <p>We may also share information with:</p>
+      <ul>
+        <li>our lawyers, accountants and other professional advisers, when we need their help;</li>
+        <li>regulators, the police, courts and other authorities, when the law requires it;</li>
+        <li>a buyer or investor, if we sell or restructure the business. They would have to protect it in line with this notice.</li>
+      </ul>
+
+      <h2>7. How long we keep it</h2>
+      <ul>
+        <li><strong>Enquiries, emails and contact details we found elsewhere:</strong> until our conversation has ended, and never more than 12 months after we were last in contact, unless your firm becomes a customer.</li>
+        <li><strong>Marketing emails:</strong> until you unsubscribe. We then keep only what we need to make sure we don’t email you again.</li>
+        <li><strong>If your firm is a customer:</strong> while your firm uses Amaea, then for as long as the law requires us to keep contract and tax records.</li>
+        <li><strong>Website logs:</strong> our hosting provider keeps the site’s activity logs for up to one day.</li>
+        <li><strong>Email delivery records:</strong> Resend sets how long it keeps these, and <a href="https://resend.com/security/gdpr" rel="noreferrer">publishes the current period</a>.</li>
+        <li><strong>Your theme choice:</strong> stays in your browser until you turn it off or clear it.</li>
+      </ul>
+      <p>We’ll delete your information sooner if you ask and there’s no legal reason to keep it.</p>
+
+      <h2>8. How we protect it</h2>
+      <p>The website uses encrypted connections, and only our team can open the inbox your enquiry goes to. Read more on our <Link href="/security">security page</Link>.</p>
+
+      <h2>9. Your rights</h2>
+      <p>You can ask us to:</p>
+      <ul>
+        <li>give you a copy of your information;</li>
+        <li>correct it or delete it;</li>
+        <li>limit how we use it;</li>
+        <li>pass it to you or someone else in a portable format, where that right applies;</li>
+        <li>stop using it for marketing. You can withdraw your consent at any time, and we’ll always stop.</li>
+      </ul>
+      <p><strong>You also have the right to object</strong> whenever we rely on legitimate interests, including when we contact you about Amaea. Reply to our email or write to <a href="mailto:privacy@amaea.co.uk">privacy@amaea.co.uk</a>.</p>
+      <p>We’ll respond within one month. If your request is complex, the law lets us take up to two months more, and we’ll tell you why within the first month. We may need to check who you are first.</p>
+
+      <h2>10. If you’re unhappy</h2>
+      <p>Email <a href="mailto:privacy@amaea.co.uk">privacy@amaea.co.uk</a> and tell us what’s gone wrong. We’ll acknowledge your complaint within 30 days, look into it without undue delay and tell you the outcome. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/" rel="noreferrer">Information Commissioner’s Office</a>.</p>
+
+      <h2>11. Changes to this notice</h2>
+      <p>When we change this notice, we’ll update the date at the top. If a change makes a real difference to how we use your information, we’ll do our best to tell you directly.</p>
     </LegalPage>
   )
 }

@@ -34,6 +34,7 @@ export default function ReferenceFooter() {
             <h2>{"Trust & Security"}</h2>
             <Link href="/security">{"Security & encryption"}</Link>
             <Link href="/privacy">{"GDPR & data protection"}</Link>
+            <Link href="/sub-processors">{"Sub-processors"}</Link>
             <Link href="/security#hosting">{"Hosting & data residency"}</Link>
           </div>
           <div>

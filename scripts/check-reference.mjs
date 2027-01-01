@@ -208,6 +208,8 @@ for (const [name, viewport] of [
       "/invite-only",
       "/privacy",
       "/cookies",
+      "/security",
+      "/sub-processors",
     ]) {
       await go(page, route);
       assert.ok(await page.locator("main h1").count(), route + " heading");
