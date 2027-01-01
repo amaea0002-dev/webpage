@@ -12,7 +12,7 @@ const APP: Provider[] = [
   { name: 'Supabase', does: 'Database, sign-in and document storage', data: 'Your firm’s client records and documents, and your users’ accounts', where: 'Ireland' },
   { name: 'Vercel', does: 'Runs the app', data: 'Client data while the app is handling it', where: 'Ireland. Sign-in checks and content delivery run on its worldwide network' },
   { name: 'Anthropic', does: 'AI answers, report drafts and document reading', data: 'The questions, records and documents sent for AI processing', where: 'United States and other countries where Anthropic operates' },
-  { name: 'Voyage AI', does: 'Makes records and FCA sources searchable for Amaea AI', data: 'Text from your firm’s records, and the questions you ask', where: 'No fixed region' },
+  { name: 'Voyage AI', does: 'Makes records and FCA sources searchable for Amaea AI', data: 'Text from your firm’s records, and the questions you ask', where: 'United States' },
   { name: 'Google Workspace', does: 'Stores our encrypted backups', data: 'Backup copies of the app, encrypted before they reach Google', where: 'Countries where Google operates' },
   { name: 'Sentry', does: 'Tells us when something breaks', data: 'Technical error reports, with client details removed', where: 'European Union' },
 ]
