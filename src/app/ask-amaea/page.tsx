@@ -10,7 +10,7 @@ const questions = [
   ["Which clients have overdue reviews?", "You can narrow it to one adviser or a range of dates."],
   ["Show reviews due this month", "Every review due this month, including any your team has already done."],
   ["Which clients have missing documents?", "Checked against a standard list of seven documents, once your firm’s documents are in Amaea."],
-  ["Which clients have a fee mismatch?", "Compares the fee in each signed agreement with the fee in the client file you last imported. It also tells you how many clients couldn’t be compared, and why."],
+  ["Which clients have a fee mismatch?", "Compares the fee in each client’s latest signed agreement with the fee in the client file you last imported. It also tells you how many clients couldn’t be compared, and why."],
   ["Which client agreements are unsigned?", "The ones your team has confirmed are unsigned, plus any with no signature details. It can’t tell if a signature page is missing from the file."],
   ["Where is our Consumer Duty evidence?", "Shows which clients have evidence in each outcome area and where the gaps are, from the outcome assessments your team has completed."],
   ["Which clients are vulnerable?", "The clients your team has recorded as vulnerable. Amaea doesn’t make that decision for you."],
@@ -36,11 +36,11 @@ export default function Page() {
     <section className="ask-section shell" aria-labelledby="ask-source">
       <h2 id="ask-source">When the system isn’t the source</h2>
       <p>A back-office system holds what someone typed in. The client file holds what was agreed. When the two don’t match, it’s the file you need to see.</p>
-      <p>Amaea compares the fee in the signed agreement with the fee in your client file, and shows you both where they differ. We set up document reading with your firm during onboarding, and your team checks the details it finds.</p>
+      <p>Amaea compares the fee in the signed agreement with the fee in your client file, and shows you both where they differ. We set up document reading with your firm during onboarding. Your team checks any details Amaea isn’t sure of, and every fee read from a scan.</p>
     </section>
     <section className="ask-section shell" aria-labelledby="ask-working">
       <h2 id="ask-working">Every answer shows its working</h2>
-      <p>Answers about your firm come from your records and show when they were checked. Each client or document in a list links to its own record, and where Amaea knows the page of a PDF, the link opens there. Answers about the rules link to the FCA sources they use.</p>
+      <p>Answers about your firm come from your records and show when they were checked. Each client or document in a list links to its own record. In the fee, signature and Consumer Duty lists, there’s also a link to the page of the PDF where Amaea knows it. Answers about the rules link to the FCA sources they use.</p>
     </section>
     <section className="ask-section shell" aria-labelledby="ask-export">
       <h2 id="ask-export">Export the full list</h2>
