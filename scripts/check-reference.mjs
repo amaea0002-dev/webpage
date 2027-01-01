@@ -208,6 +208,8 @@ for (const [name, viewport] of [
       "/invite-only",
       "/privacy",
       "/cookies",
+      "/security",
+      "/sub-processors",
     ]) {
       await go(page, route);
       assert.ok(await page.locator("main h1").count(), route + " heading");
@@ -560,6 +562,17 @@ await check("Invite form reaches the calendar, prefilled", async () => {
   const separate = page.getByRole("link", { name: /Open the calendar on Calendly/ });
   assert.doesNotMatch(await separate.getAttribute("href"), /[?]/);
   await page.unroute("**/api/enquiries");
+});
+await check("Top menu and homepage wording", async () => {
+  await go(page, "/");
+  assert.ok((await page.locator("#navigation a").count()) >= 4);
+  assert.equal(await page.locator('header a[href="/contact"]').count(), 0);
+  assert.equal(await page.locator('footer a[href="/contact"]').count(), 1);
+  assert.match(await page.title(), /Compliance Software for IFAs/);
+  assert.equal(
+    await page.locator(".hero-bottom .eyebrow").textContent(),
+    "Compliance Software for IFAs and UK financial advisers",
+  );
 });
 await check("Page links land at the top, chapter links on their heading", async () => {
   for (const viewport of [
