@@ -719,14 +719,6 @@ button:disabled {
   color: var(--muted);
   line-height: 1.5;
 }
-.billing-toggle button {
-  background: none;
-  border: 1px solid transparent;
-  border-radius: 100px;
-  padding: 7px 12px;
-  font-size: 11px;
-  color: var(--muted);
-}
 .dashboard-image {
   display: block;
 }
@@ -854,7 +846,6 @@ button:disabled {
   font-size: 15px;
   line-height: 1.8;
 }
-/* Pricing keeps the complete plan comparison; annual billing charges ten months. */
 .page-intro {
   padding: 80px 0 55px;
 }
@@ -866,34 +857,6 @@ button:disabled {
   font-size: 17px;
   line-height: 1.8;
 }
-.billing-toggle {
-  display: flex;
-  gap: 5px;
-  width: fit-content;
-  background: var(--surface);
-  padding: 5px;
-  border: 1px solid var(--line);
-  border-radius: 100px;
-  margin-top: 32px;
-}
-.billing-toggle button {
-  font-size: 13px;
-  padding: 10px 20px;
-}
-.billing-toggle button.selected {
-  background: var(--plum);
-  color: var(--paper);
-}
-.billing-toggle button > span {
-  font-size: 10px;
-  margin-left: 7px;
-}
-.plan-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  align-items: stretch;
-}
 .plan {
   padding: 27px 23px;
   border: 1px solid var(--line);
@@ -901,54 +864,6 @@ button:disabled {
   display: flex;
   flex-direction: column;
   background: transparent;
-}
-.plan.popular {
-  border: 2px solid var(--plum);
-  padding: 26px 22px;
-}
-.plan .eyebrow {
-  font-size: 9px;
-  min-height: 32px;
-  letter-spacing: 0.1em;
-}
-.plan h2 {
-  font-size: 24px;
-  margin: 12px 0 25px;
-}
-.plan-price {
-  min-height: 76px;
-  color: var(--plum);
-  white-space: nowrap;
-}
-.price-number {
-  font-size: clamp(25px, 2.4vw, 33px);
-  letter-spacing: -0.04em;
-  font-weight: 600;
-}
-.price-unit {
-  font-size: 13px;
-  color: var(--muted);
-}
-.plan-price small {
-  display: block;
-  font-size: 11px;
-  color: var(--muted);
-}
-.price-number.custom {
-  font-size: 23px;
-}
-.plan > p {
-  font-size: 13px;
-  line-height: 1.8;
-  margin: 22px 0 25px;
-  min-height: 145px;
-}
-.plan ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 30px;
-  font-size: 12px;
-  line-height: 1.7;
 }
 .plan li {
   display: flex;
@@ -958,17 +873,6 @@ button:disabled {
 .plan li > span {
   color: var(--plum);
   flex-shrink: 0;
-}
-.plan .excluded {
-  color: var(--muted);
-}
-.plan .excluded > span {
-  color: var(--muted);
-}
-.plan .button {
-  margin-top: auto;
-  padding-inline: 12px;
-  font-size: 12px;
 }
 .perspective {
   padding: 95px 0 70px;
@@ -1138,19 +1042,6 @@ tbody th {
   }
   .chapter {
     gap: 35px;
-  }
-  .plan-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-  }
-  .plan > p {
-    min-height: 90px;
-  }
-  .plan .eyebrow {
-    min-height: 0;
-  }
-  .plan-price .price-number {
-    font-size: 34px;
   }
   .footer-grid {
     gap: 25px;
@@ -1463,35 +1354,8 @@ tbody th {
   .page-intro > p {
     font-size: 16px;
   }
-  .billing-toggle button {
-    font-size: 12px;
-    padding: 9px 15px;
-  }
-  .plan-grid {
-    grid-template-columns: 1fr;
-  }
   .plan {
     padding: 27px;
-  }
-  .plan.popular {
-    padding: 26px;
-  }
-  .plan > p {
-    min-height: 0;
-    font-size: 14px;
-    margin: 18px 0 23px;
-  }
-  .plan ul {
-    font-size: 13px;
-  }
-  .plan .eyebrow {
-    font-size: 10px;
-  }
-  .plan .button {
-    font-size: 13px;
-  }
-  .plan-price {
-    min-height: 0;
   }
   .perspective {
     padding: 60px 0;
@@ -2280,10 +2144,8 @@ tbody th {
 }
 
 /* Smooth original letter outlines with separate, curvature-timed pen paths. */
-.pricing-public-plans .plan > p { min-height: 104px; }
 .pricing-scope-note { padding-top: 24px; font-size: 13px; line-height: 1.8; color: var(--muted); }
 .pricing-scope-note a { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
-.pricing-overview-note { margin-top: 22px; font-size: 14px; color: var(--muted); max-width: 730px; }
 .integration-availability { padding: 55px 0 80px; border-top: 1px solid var(--line); scroll-margin-top: 105px; }
 .availability-intro { max-width: 720px; }
 .availability-intro h2, .team-access h2 { margin: 22px 0; }
@@ -2302,7 +2164,6 @@ tbody th {
 .team-access > .underlined, .chapter-copy > .underlined { display: inline-block; margin-top: 20px; font-size: 14px; }
 .team-access-grid .eyebrow { font-size: 10px; }
 @media (max-width: 760px) {
-  .pricing-public-plans .plan > p { min-height: 0; }
   .availability-grid, .team-access-grid { grid-template-columns: 1fr; }
   .availability-card, .team-access-grid article { padding: 24px; }
   .availability-roadmap { grid-template-columns: 1fr; }
@@ -2672,47 +2533,6 @@ tbody th {
 .story.is-animated .beat-relief > .underlined {
   font-size: 14px;
 }
-.primary-plans {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-.primary-plans .plan .eyebrow {
-  font-size: 11px;
-  min-height: 20px;
-}
-.primary-plans .plan > p {
-  font-size: 14px;
-  min-height: 110px;
-}
-.primary-plans .plan ul {
-  font-size: 13px;
-}
-.essentials-option {
-  padding-top: 30px;
-}
-.essentials-option details {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 20px 0;
-}
-.essentials-option summary {
-  font-size: 14px;
-  color: var(--muted);
-  cursor: pointer;
-  width: fit-content;
-}
-.essentials-option .plan {
-  max-width: 650px;
-  margin: 25px 0 0;
-}
-.essentials-option .plan > p {
-  min-height: 0;
-}
-.essentials-option .plan .underlined {
-  width: fit-content;
-  margin-top: auto;
-  font-size: 14px;
-}
 .work-cost-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2743,25 +2563,6 @@ tbody th {
   max-width: 100%;
   color: var(--plum);
   letter-spacing: -0.02em;
-}
-@media (max-width: 1000px) {
-  .primary-plans {
-    grid-template-columns: 1fr;
-  }
-  .primary-plans .plan > p {
-    min-height: 0;
-  }
-  .primary-plans .plan ul {
-    columns: 2;
-    column-gap: 30px;
-  }
-  .primary-plans .plan li {
-    break-inside: avoid;
-  }
-  .primary-plans .plan .button {
-    width: fit-content;
-    min-width: 190px;
-  }
 }
 @media (max-width: 760px) {
   .story.is-animated {
@@ -2918,12 +2719,6 @@ tbody th {
   }
   .story.is-animated .beat-relief > .underlined {
     font-size: 12px;
-  }
-  .primary-plans .plan ul {
-    columns: auto;
-  }
-  .primary-plans .plan .button {
-    width: 100%;
   }
   .work-cost-grid {
     grid-template-columns: 1fr;
@@ -3275,4 +3070,88 @@ tbody th {
   .founding-places { padding: 24px 20px; }
   .booking-calendar { height: 850px; }
   .interest-calendar .booking-calendar-shell { margin-inline: -14px; }
+}
+
+/* Pricing. Measurements and light colours come from the approved mock-up. */
+body:has(.pp) .closing { border-top: 0; }
+@media (min-width: 761px) {
+  body:has(.pp) .closing > p { font-size: 34px; }
+  body:has(.pp) .closing em { font-size: 46px; }
+}
+.pp {
+  --pp-card: #fff; --pp-soft: #f6f4f6; --pp-tint: #fbf9fb; --pp-head: #371936; --pp-body: #4f4550; --pp-quiet: #5f5765; --pp-line: #e4dee3; --pp-mark: #6e3f6b;
+  --pp-pro: #371936; --pp-pro-line: #5a3558;
+  max-width: 1088px; margin: 0 auto; padding: 72px 24px 0; display: flex; flex-direction: column; gap: 40px; line-height: normal;
+}
+[data-theme="dark"] .pp {
+  --pp-card: var(--surface); --pp-soft: var(--card); --pp-tint: var(--card); --pp-head: var(--ink); --pp-body: #dccbda; --pp-quiet: var(--muted); --pp-line: var(--line); --pp-mark: #d9b8d6;
+  --pp-pro: #55305c; --pp-pro-line: #7a4f82;
+}
+.pp :is(h1, h2, h3) { letter-spacing: normal; line-height: normal; font-weight: 700; color: var(--pp-head); }
+.pp h1 { font-size: 44px; line-height: 1.15; letter-spacing: -0.02em; text-align: center; }
+.pp h2 { font-size: 28px; }
+.pp p { color: var(--pp-body); }
+.pp .pp-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pp-mark); }
+.pp-card { background: var(--pp-card); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 105px; }
+.pp-heading { display: flex; flex-direction: column; gap: 6px; }
+.pp-card:has(.pp-included) { gap: 24px; }
+.pp-included { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 28px; }
+.pp-included > div { display: flex; flex-direction: column; gap: 8px; }
+.pp-included h3 { font-size: 18px; }
+.pp-included p { font-size: 15px; line-height: 1.6; }
+.pp-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; }
+.pp-plan .pp-heading p { font-size: 16px; }
+.pp-plan ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.5; }
+.pp-plan li { display: flex; gap: 12px; align-items: flex-start; }
+.pp-tick { color: var(--pp-mark); }
+.pp-plan .pp-tick { flex: none; margin-top: 3px; }
+.pp .pp-plan-foot { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--pp-line); font-size: 15px; }
+.pp-pro { background: var(--pp-pro); color: #f8f1f7; }
+.pp .pp-pro h2 { color: #fff; }
+.pp .pp-pro p { color: #dccbda; }
+.pp-pro .pp-tick { color: #d9b8d6; }
+.pp .pp-pro .pp-plan-foot { border-top-color: var(--pp-pro-line); }
+.pp .pp-support { margin-top: -16px; font-size: 13px; line-height: 1.6; text-align: center; color: var(--pp-quiet); }
+.pp-price { align-items: center; text-align: center; }
+.pp .pp-price p { max-width: 720px; font-size: 18px; line-height: 1.6; color: var(--ink); }
+.pp-button { display: inline-flex; align-items: center; min-height: 44px; padding: 14px 28px; border-radius: 999px; font-size: 16px; font-weight: 600; background: #371936; color: #fff; }
+.pp-button:hover { background: #5a2b58; }
+[data-theme="dark"] .pp-button { background: #e9d6e7; color: #26122a; }
+.pp .pp-outline { padding: 12px 22px; border: 2px solid var(--pp-head); font-size: 15px; background: transparent; color: var(--pp-head); }
+.pp-work { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; }
+.pp-work > div { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 14px; background: var(--pp-soft); }
+.pp-work h3, .pp-system h3 { font-size: 19px; }
+.pp-work p, .pp-system p, .pp-note { font-size: 16px; line-height: 1.6; }
+.pp .pp-ask { font-size: 22px; font-weight: 700; color: var(--pp-head); }
+.pp-table { overflow-x: auto; }
+.pp-table table { min-width: 560px; font-size: 16px; line-height: 1.45; }
+.pp-table :is(th, td) { padding: 14px 16px; border-bottom: 1px solid var(--pp-line); vertical-align: middle; }
+.pp-table thead th { padding: 12px 16px; border-bottom: 2px solid var(--pp-head); font-size: 16px; font-weight: 700; text-align: center; color: var(--pp-head); }
+.pp-table thead th:first-child { font-size: 14px; font-weight: 600; text-align: left; color: var(--pp-quiet); }
+.pp-table tbody th { width: auto; }
+.pp-table td { box-sizing: content-box; width: 160px; text-align: center; }
+.pp-none { display: inline-block; width: 14px; height: 1.5px; vertical-align: middle; background: #9a8f98; }
+.pp-connections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+.pp-connections > div { display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid var(--pp-line); border-radius: 14px; background: var(--pp-tint); }
+.pp-connections > div > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pp-connections h3 { font-size: 18px; }
+.pp-connections span { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--pp-soft); color: var(--pp-quiet); }
+.pp-connections p { font-size: 15px; line-height: 1.6; }
+[data-theme="dark"] .pp-connections span { background: var(--surface); }
+.pp-system { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 24px; border-radius: 14px; background: var(--pp-soft); }
+.pp-system > div { flex: 1 1 360px; display: flex; flex-direction: column; gap: 6px; }
+.pp-questions { columns: 380px 2; column-gap: 40px; }
+.pp-questions > div { display: flex; flex-direction: column; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--pp-line); break-inside: avoid; }
+.pp-questions h3 { font-size: 17px; }
+.pp-questions p { font-size: 15px; line-height: 1.6; }
+.pp-questions a { color: var(--pp-mark); text-decoration: underline; }
+@media (max-width: 760px) {
+  .pp { padding-top: 48px; gap: 28px; }
+  .pp h1 { font-size: 36px; }
+  .pp-card { padding: 24px 20px; }
+  .pp-system > div { flex-basis: 100%; }
+  .pp-table table { min-width: 0; font-size: 14px; }
+  .pp-table :is(th, td), .pp-table thead th { padding: 12px 6px; }
+  .pp-table :is(th, td):first-child { padding-left: 0; }
+  .pp-table td { width: 66px; font-size: 13px; }
 }

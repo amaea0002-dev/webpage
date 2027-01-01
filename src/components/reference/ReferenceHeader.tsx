@@ -21,7 +21,6 @@ export default function ReferenceHeader() {
           <Link href="/features">{"Features"}</Link>
           <Link href="/ask-amaea">{"Ask Amaea"}</Link>
           <Link href="/pricing">{"Pricing"}</Link>
-          <Link href="/contact">{"Contact"}</Link>
           <a href="https://app.amaea.co.uk/login" className="sign-in">
             {"Sign in"}
           </a>

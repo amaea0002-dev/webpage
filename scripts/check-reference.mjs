@@ -209,6 +209,8 @@ for (const [name, viewport] of [
       "/invite-only",
       "/privacy",
       "/cookies",
+      "/security",
+      "/sub-processors",
     ]) {
       await go(page, route);
       assert.ok(await page.locator("main h1").count(), route + " heading");
@@ -428,7 +430,7 @@ await check("Ask Amaea page and links", async () => {
     await page.locator("h1").innerText(),
     "Ask a question of the whole firm.",
   );
-  assert.equal(await page.locator(".ask-questions dt").count(), 7);
+  assert.equal(await page.locator(".ask-questions dt").count(), 10);
   assert.equal(await page.locator(".ask-columns li").count(), 11);
 });
 await check("Product screenshots", async () => {
@@ -438,74 +440,29 @@ await check("Product screenshots", async () => {
   assert.equal(await page.locator("a img.product-screenshot").count(), 0);
   assert.equal(await page.locator(".feature-chapters details").count(), 0);
 });
-await check("Pricing billing toggle and FAQ", async () => {
+await check("Pricing: Core and Pro, no public prices", async () => {
   await go(page, "/pricing");
-  assert.deepEqual(await page.locator(".primary-plans h2").allTextContents(), [
-    "Professional",
-    "Scale",
-    "Enterprise",
+  assert.deepEqual(await page.locator(".pp-plan h2").allTextContents(), [
+    "Core",
+    "Pro",
   ]);
-  assert.match(
-    await page.locator(".primary-plans .plan").first().innerText(),
-    /Up to 600 active individuals/,
-  );
-  assert.match(
-    await page.locator(".page-intro").innerText(),
-    /No setup fee\. Unlimited logins/,
-  );
-  assert.equal(
-    await page.locator(".essentials-option details").getAttribute("open"),
-    null,
-  );
-  await page.locator(".essentials-option summary").click();
-  assert.ok(
-    await page.locator('.essentials-option [data-monthly="699"]').isVisible(),
-  );
+  const text = await page.locator("main").textContent();
+  assert.doesNotMatch(text, /£|Professional|Enterprise|Essentials|\bScale\b/);
   assert.deepEqual(
-    await page
-      .locator(".comparison thead tr")
-      .first()
-      .locator("th")
-      .allTextContents(),
-    ["Feature", "Professional", "Scale", "Enterprise", "Essentials"],
+    await page.locator("#plan-comparison thead th").allTextContents(),
+    ["Feature", "Core", "Pro"],
   );
-  assert.deepEqual(
-    await page
-      .getByRole("row", {
-        name: "Active individuals 600 1,000 Unlimited 300",
-        exact: true,
-      })
-      .locator("td")
-      .allTextContents(),
-    ["600", "1,000", "Unlimited", "300"],
-  );
+  // Other pages link to these two sections.
+  assert.equal(await page.locator("#plan-comparison").count(), 1);
+  assert.equal(await page.locator("#availability").count(), 1);
   const columns = await page
-    .locator(".work-cost-grid article")
-    .evaluateAll((es) =>
-      es.map((e) => ({
-        top: e.getBoundingClientRect().top,
-        width: e.getBoundingClientRect().width,
-      })),
-    );
+    .locator(".pp-work > div")
+    .evaluateAll((es) => es.map((e) => e.getBoundingClientRect().top));
   assert.equal(columns.length, 2);
-  assert.ok(Math.abs(columns[0].top - columns[1].top) < 1);
-  assert.ok(Math.abs(columns[0].width - columns[1].width) < 1);
-  await page.locator('[data-billing="annual"]').click();
-  assert.equal(
-    await page.locator('[data-monthly="699"]').innerText(),
-    "£6,990",
-  );
-  assert.equal(
-    await page.locator('[data-table-price="1599"]').innerText(),
-    "£15,990/yr",
-  );
-  await page.locator('[data-billing="monthly"]').click();
-  assert.equal(await page.locator('[data-monthly="699"]').innerText(), "£699");
-  await page.locator(".faq summary").first().click();
-  assert.equal(
-    await page.locator(".faq details").first().getAttribute("open"),
-    "",
-  );
+  assert.ok(Math.abs(columns[0] - columns[1]) < 1);
+  // Every answer is on show, as in the mock-up.
+  assert.equal(await page.locator(".pp-questions h3").count(), 13);
+  assert.ok(await page.locator(".pp-questions p").last().isVisible());
 });
 async function fillRequired(page) {
   await page.locator("#interest-name").fill("Preview Test");
@@ -626,6 +583,17 @@ await check("Invite form reaches the calendar, prefilled", async () => {
   const separate = page.getByRole("link", { name: /Open the calendar on Calendly/ });
   assert.doesNotMatch(await separate.getAttribute("href"), /[?]/);
   await page.unroute("**/api/enquiries");
+});
+await check("Top menu and homepage wording", async () => {
+  await go(page, "/");
+  assert.ok((await page.locator("#navigation a").count()) >= 4);
+  assert.equal(await page.locator('header a[href="/contact"]').count(), 0);
+  assert.equal(await page.locator('footer a[href="/contact"]').count(), 1);
+  assert.match(await page.title(), /Compliance Software for IFAs/);
+  assert.equal(
+    await page.locator(".hero-bottom .eyebrow").textContent(),
+    "Compliance Software for IFAs and UK financial advisers",
+  );
 });
 await check("Page links land at the top, chapter links on their heading", async () => {
   for (const viewport of [
