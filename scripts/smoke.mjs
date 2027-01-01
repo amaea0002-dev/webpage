@@ -30,6 +30,18 @@ for (const path of ['/waitlist', '/founders']) {
   assert.equal(response.status, 307, `${path} must redirect temporarily`)
   assert.equal(new URL(response.headers.get('location'), base).pathname, '/register-interest', `${path} destination`)
 }
+const { RETIRED_PAGES } = await import('../src/lib/retired-pages.ts')
+for (const [page, destination] of Object.entries(RETIRED_PAGES)) {
+  for (const path of [`/${page}`, `/${page}.html`]) {
+    const response = await fetch(new URL(path, base), { redirect: 'manual' })
+    assert.equal(response.status, 307, `${path} must redirect temporarily`)
+    const target = new URL(response.headers.get('location'), base)
+    assert.equal(target.pathname + target.hash, destination, `${path} destination`)
+    const landed = await fetch(target)
+    assert.equal(landed.status, 200, `${path} must reach a published page`)
+    if (target.hash) assert.ok((await landed.text()).includes(`id="${target.hash.slice(1)}"`), `${path} section missing`)
+  }
+}
 const sitemap = await (await fetch(new URL('/sitemap.xml', base))).text()
 assert.match(sitemap, /\/register-interest</)
 assert.doesNotMatch(sitemap, /invite-only|waitlist/, 'Unlisted pages must stay out of the sitemap')
@@ -38,6 +50,6 @@ assert.equal(image.status, 200)
 assert.match(image.headers.get('content-type') ?? '', /image\/png/)
 const health = await fetch(new URL('/api/health', base))
 assert.equal(health.status, local ? 503 : 200, 'Registration configuration readiness')
-const unpublished = await fetch(new URL('/blog', base))
+const unpublished = await fetch(new URL('/preview-original', base))
 assert.equal(unpublished.status, 404, 'Unreleased pages must remain unpublished')
 console.log(JSON.stringify({ base: base.origin, results, socialImage: 'ok', registrationConfigured: health.ok, unpublishedRoutes: 'ok' }, null, 2))
