@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 import { contentSecurityPolicy } from "./src/lib/content-policy.ts";
+import { retiredPageRedirects } from "./src/lib/retired-pages.ts";
+import { isFullSite } from "./src/lib/site-mode.ts";
 
 const nextConfig: NextConfig = {
   agentRules: false,
@@ -18,6 +20,8 @@ const nextConfig: NextConfig = {
       { source: "/signin", destination: "https://app.amaea.co.uk/login", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/index", destination: "/", permanent: true },
+      // Before the general .html rule, which would send these to unpublished pages.
+      ...(isFullSite() ? [] : retiredPageRedirects()),
       { source: "/:page.html", destination: "/:page", permanent: true },
       { source: "/founders", destination: "/register-interest", permanent: false },
       { source: "/waitlist", destination: "/register-interest", permanent: false },
