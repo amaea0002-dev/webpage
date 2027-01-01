@@ -410,6 +410,19 @@ if (referenceDirectory)
       assert.ok(logoMatches);
     }
   });
+await check("Top menu and homepage wording", async () => {
+  await go(page, "/");
+  assert.deepEqual(
+    await page.locator("#navigation a").allTextContents(),
+    ["About", "Features", "Pricing", "Sign in"],
+  );
+  assert.equal(await page.locator('footer a[href="/contact"]').count(), 1);
+  assert.match(await page.title(), /Compliance Software for IFAs/);
+  assert.equal(
+    await page.locator(".hero-bottom .eyebrow").textContent(),
+    "Compliance Software for IFAs and UK financial advisers",
+  );
+});
 await check("Product screenshots", async () => {
   await go(page, "/features");
   assert.equal(await page.locator("img.product-screenshot").count(), 10);
