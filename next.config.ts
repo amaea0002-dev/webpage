@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   // Hide the dev-only on-screen route indicator (Next 16: single boolean).
   devIndicators: false,
   poweredByHeader: false,
+  // 90 keeps small text readable in the full-width product screenshot.
+  images: { qualities: [75, 90] },
   async redirects() {
     return [
       { source: '/:path*', has: [{ type: 'host' as const, value: 'amaeaai.vercel.app' }], destination: 'https://amaea.co.uk/:path*', permanent: true },

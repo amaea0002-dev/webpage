@@ -1,7 +1,7 @@
 // Public routes in the updated website. Unreviewed legacy marketing pages remain gated.
 
 /** Published pages that search engines may list. */
-export const LISTED_ROUTES = ['/', '/about', '/features', '/pricing', '/contact', '/register-interest', '/privacy', '/cookies', '/terms', '/security', '/sub-processors'] as const
+export const LISTED_ROUTES = ['/', '/about', '/features', '/ask-amaea', '/pricing', '/contact', '/register-interest', '/privacy', '/cookies', '/terms', '/security', '/sub-processors'] as const
 
 /** Published for people who are sent the link: noindex, and not in the sitemap, header or footer. */
 export const UNLISTED_ROUTES = ['/invite-only'] as const

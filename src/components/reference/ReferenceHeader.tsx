@@ -19,6 +19,7 @@ export default function ReferenceHeader() {
         <nav id="navigation" aria-label="Main navigation">
           <Link href="/about">{"About"}</Link>
           <Link href="/features">{"Features"}</Link>
+          <Link href="/ask-amaea">{"Ask Amaea"}</Link>
           <Link href="/pricing">{"Pricing"}</Link>
           <a href="https://app.amaea.co.uk/login" className="sign-in">
             {"Sign in"}

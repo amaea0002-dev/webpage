@@ -73,6 +73,7 @@ export default function FeatureChapters() {
               "Ask in plain English about your clients, reviews, missing documents or health score, and get an answer with links to the records behind it. Ask about the rules and Amaea shows you the sources it used. If it isn’t sure which client you mean, it asks."
             }
           </p>
+          <a className="underlined" href="/ask-amaea">See what you can ask</a>
           <DecisionSupport />
         </div>
         <figure className="chapter-proof">

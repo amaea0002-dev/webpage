@@ -11,7 +11,7 @@ if (process.argv.includes('--wait')) {
   assert.ok(ready, 'Website did not start within 30 seconds')
 }
 const results = []
-for (const path of ['/', '/about', '/features', '/pricing', '/contact', '/register-interest', '/invite-only', '/privacy', '/cookies', '/terms', '/security', '/sub-processors']) {
+for (const path of ['/', '/about', '/features', '/ask-amaea', '/pricing', '/contact', '/register-interest', '/invite-only', '/privacy', '/cookies', '/terms', '/security', '/sub-processors']) {
   const response = await fetch(new URL(path, base), { signal: AbortSignal.timeout(15_000) })
   assert.equal(response.status, 200, `${path} must be available`)
   assert.ok(response.headers.get('content-security-policy'), `${path} must have a CSP`)
