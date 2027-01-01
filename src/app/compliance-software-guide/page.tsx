@@ -111,8 +111,8 @@ export default function GuidePage() {
               <p className="body-large">
                 Six weeks is realistic. Weeks 1–2: data audit + spreadsheet export. Weeks 3–4:
                 document import + extraction QA. Weeks 5–6: parallel run + cutover. Amaea&apos;s
-                founders programme includes hands-on migration support; outside the cohort it&apos;s
-                a paid Scale-tier add-on.
+                founders programme includes hands-on migration support; outside the cohort, it
+                is agreed with your firm.
               </p>
             </Chapter>
           </article>

@@ -719,14 +719,6 @@ button:disabled {
   color: var(--muted);
   line-height: 1.5;
 }
-.billing-toggle button {
-  background: none;
-  border: 1px solid transparent;
-  border-radius: 100px;
-  padding: 7px 12px;
-  font-size: 11px;
-  color: var(--muted);
-}
 .dashboard-image {
   display: block;
 }
@@ -854,7 +846,6 @@ button:disabled {
   font-size: 15px;
   line-height: 1.8;
 }
-/* Pricing keeps the complete plan comparison; annual billing charges ten months. */
 .page-intro {
   padding: 80px 0 55px;
 }
@@ -866,34 +857,6 @@ button:disabled {
   font-size: 17px;
   line-height: 1.8;
 }
-.billing-toggle {
-  display: flex;
-  gap: 5px;
-  width: fit-content;
-  background: var(--surface);
-  padding: 5px;
-  border: 1px solid var(--line);
-  border-radius: 100px;
-  margin-top: 32px;
-}
-.billing-toggle button {
-  font-size: 13px;
-  padding: 10px 20px;
-}
-.billing-toggle button.selected {
-  background: var(--plum);
-  color: var(--paper);
-}
-.billing-toggle button > span {
-  font-size: 10px;
-  margin-left: 7px;
-}
-.plan-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  align-items: stretch;
-}
 .plan {
   padding: 27px 23px;
   border: 1px solid var(--line);
@@ -901,54 +864,6 @@ button:disabled {
   display: flex;
   flex-direction: column;
   background: transparent;
-}
-.plan.popular {
-  border: 2px solid var(--plum);
-  padding: 26px 22px;
-}
-.plan .eyebrow {
-  font-size: 9px;
-  min-height: 32px;
-  letter-spacing: 0.1em;
-}
-.plan h2 {
-  font-size: 24px;
-  margin: 12px 0 25px;
-}
-.plan-price {
-  min-height: 76px;
-  color: var(--plum);
-  white-space: nowrap;
-}
-.price-number {
-  font-size: clamp(25px, 2.4vw, 33px);
-  letter-spacing: -0.04em;
-  font-weight: 600;
-}
-.price-unit {
-  font-size: 13px;
-  color: var(--muted);
-}
-.plan-price small {
-  display: block;
-  font-size: 11px;
-  color: var(--muted);
-}
-.price-number.custom {
-  font-size: 23px;
-}
-.plan > p {
-  font-size: 13px;
-  line-height: 1.8;
-  margin: 22px 0 25px;
-  min-height: 145px;
-}
-.plan ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 30px;
-  font-size: 12px;
-  line-height: 1.7;
 }
 .plan li {
   display: flex;
@@ -958,17 +873,6 @@ button:disabled {
 .plan li > span {
   color: var(--plum);
   flex-shrink: 0;
-}
-.plan .excluded {
-  color: var(--muted);
-}
-.plan .excluded > span {
-  color: var(--muted);
-}
-.plan .button {
-  margin-top: auto;
-  padding-inline: 12px;
-  font-size: 12px;
 }
 .perspective {
   padding: 95px 0 70px;
@@ -1138,19 +1042,6 @@ tbody th {
   }
   .chapter {
     gap: 35px;
-  }
-  .plan-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-  }
-  .plan > p {
-    min-height: 90px;
-  }
-  .plan .eyebrow {
-    min-height: 0;
-  }
-  .plan-price .price-number {
-    font-size: 34px;
   }
   .footer-grid {
     gap: 25px;
@@ -1463,35 +1354,8 @@ tbody th {
   .page-intro > p {
     font-size: 16px;
   }
-  .billing-toggle button {
-    font-size: 12px;
-    padding: 9px 15px;
-  }
-  .plan-grid {
-    grid-template-columns: 1fr;
-  }
   .plan {
     padding: 27px;
-  }
-  .plan.popular {
-    padding: 26px;
-  }
-  .plan > p {
-    min-height: 0;
-    font-size: 14px;
-    margin: 18px 0 23px;
-  }
-  .plan ul {
-    font-size: 13px;
-  }
-  .plan .eyebrow {
-    font-size: 10px;
-  }
-  .plan .button {
-    font-size: 13px;
-  }
-  .plan-price {
-    min-height: 0;
   }
   .perspective {
     padding: 60px 0;
@@ -2280,10 +2144,8 @@ tbody th {
 }
 
 /* Smooth original letter outlines with separate, curvature-timed pen paths. */
-.pricing-public-plans .plan > p { min-height: 104px; }
 .pricing-scope-note { padding-top: 24px; font-size: 13px; line-height: 1.8; color: var(--muted); }
 .pricing-scope-note a { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
-.pricing-overview-note { margin-top: 22px; font-size: 14px; color: var(--muted); max-width: 730px; }
 .integration-availability { padding: 55px 0 80px; border-top: 1px solid var(--line); scroll-margin-top: 105px; }
 .availability-intro { max-width: 720px; }
 .availability-intro h2, .team-access h2 { margin: 22px 0; }
@@ -2302,7 +2164,6 @@ tbody th {
 .team-access > .underlined, .chapter-copy > .underlined { display: inline-block; margin-top: 20px; font-size: 14px; }
 .team-access-grid .eyebrow { font-size: 10px; }
 @media (max-width: 760px) {
-  .pricing-public-plans .plan > p { min-height: 0; }
   .availability-grid, .team-access-grid { grid-template-columns: 1fr; }
   .availability-card, .team-access-grid article { padding: 24px; }
   .availability-roadmap { grid-template-columns: 1fr; }
@@ -2672,47 +2533,6 @@ tbody th {
 .story.is-animated .beat-relief > .underlined {
   font-size: 14px;
 }
-.primary-plans {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-.primary-plans .plan .eyebrow {
-  font-size: 11px;
-  min-height: 20px;
-}
-.primary-plans .plan > p {
-  font-size: 14px;
-  min-height: 110px;
-}
-.primary-plans .plan ul {
-  font-size: 13px;
-}
-.essentials-option {
-  padding-top: 30px;
-}
-.essentials-option details {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 20px 0;
-}
-.essentials-option summary {
-  font-size: 14px;
-  color: var(--muted);
-  cursor: pointer;
-  width: fit-content;
-}
-.essentials-option .plan {
-  max-width: 650px;
-  margin: 25px 0 0;
-}
-.essentials-option .plan > p {
-  min-height: 0;
-}
-.essentials-option .plan .underlined {
-  width: fit-content;
-  margin-top: auto;
-  font-size: 14px;
-}
 .work-cost-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2743,25 +2563,6 @@ tbody th {
   max-width: 100%;
   color: var(--plum);
   letter-spacing: -0.02em;
-}
-@media (max-width: 1000px) {
-  .primary-plans {
-    grid-template-columns: 1fr;
-  }
-  .primary-plans .plan > p {
-    min-height: 0;
-  }
-  .primary-plans .plan ul {
-    columns: 2;
-    column-gap: 30px;
-  }
-  .primary-plans .plan li {
-    break-inside: avoid;
-  }
-  .primary-plans .plan .button {
-    width: fit-content;
-    min-width: 190px;
-  }
 }
 @media (max-width: 760px) {
   .story.is-animated {
@@ -2918,12 +2719,6 @@ tbody th {
   }
   .story.is-animated .beat-relief > .underlined {
     font-size: 12px;
-  }
-  .primary-plans .plan ul {
-    columns: auto;
-  }
-  .primary-plans .plan .button {
-    width: 100%;
   }
   .work-cost-grid {
     grid-template-columns: 1fr;
@@ -3255,4 +3050,31 @@ tbody th {
   .founding-places { padding: 24px 20px; }
   .booking-calendar { height: 850px; }
   .interest-calendar .booking-calendar-shell { margin-inline: -14px; }
+}
+
+/* Pricing: two plans, no public prices. */
+.pricing-included-title { font-size: 24px; margin: 30px 0 18px; }
+.pricing-included { list-style: none; padding: 0; margin: 0; max-width: 810px; font-size: 17px; line-height: 1.8; }
+.pricing-included li + li { margin-top: 8px; }
+.pricing-included strong { font-weight: 600; color: var(--plum); }
+.plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.plan { padding: 35px; }
+.plan h2 { font-size: 32px; margin: 0 0 14px; }
+.plan h3 { font-size: 15px; font-weight: 600; color: var(--plum); margin: 26px 0 16px; }
+.plan > p { font-size: 16px; line-height: 1.8; }
+.plan ul { list-style: none; padding: 0; margin: 0; font-size: 15px; line-height: 1.7; }
+.price-panel { display: flex; align-items: center; justify-content: space-between; gap: 40px; margin-top: 55px; padding: 35px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.price-panel h2, .price-panel h3 { font-size: 27px; margin: 0 0 12px; }
+.price-panel p { font-size: 16px; line-height: 1.8; margin: 0; max-width: 700px; }
+.price-panel .button { flex-shrink: 0; }
+.availability-ask { margin-top: 22px; }
+.pricing-overview table { min-width: 0; font-size: 14px; }
+.pricing-overview tbody th { width: 50%; }
+.faq details a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .plan-grid { grid-template-columns: 1fr; }
+  .plan, .price-panel { padding: 24px; }
+  .price-panel { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .pricing-overview th, .pricing-overview td { padding: 13px 10px; }
+  .pricing-overview tbody th { width: 44%; }
 }

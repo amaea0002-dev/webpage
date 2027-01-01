@@ -1,93 +1,91 @@
+import Link from "@/components/SiteLink";
 import ReferenceInteractions from "@/components/reference/ReferenceInteractions";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Amaea pricing | A plan for your firm", "Compare Amaea plans, client allowances and current integration availability. Professional starts at £1,599 per month.", "/pricing");
+export const metadata = pageMetadata("Amaea pricing | Core and Pro plans", "Two plans, Core and Pro. Amaea is priced by the number of clients your firm looks after, with unlimited logins and no implementation fee.", "/pricing");
 
+const included = [
+  ["No implementation fee.", "Setting your firm up is part of the price."],
+  ["Priced by firm.", "You pay by the number of clients you look after, not by the number of logins."],
+  ["One tool.", "Clients, reviews, documents, findings and report drafts sit in one place."],
+];
 const plans = [
-  { name: "Professional", label: "Growing practices · Most popular", price: 1599,
-    description: "Bring your client evidence, compliance questions and report drafts together. A fuller workspace for the typical financial advice firm.",
-    features: ["Up to 600 active individuals", "Client journeys, reviews and document evidence", "Amaea AI with sources and visible limitations", "Consumer Duty and vulnerability assessment records", "Configurable board-report drafts", "RMAR working drafts and CSV exports for review", "Unlimited report drafts"] },
-  { name: "Scale", label: "Established firms", price: 2199,
-    description: "For a growing client book and a compliance team that needs flexible reporting. Reuse your templates and bring more evidence into each pack.",
-    features: ["Up to 1,000 active individuals", "Everything in Professional", "Configurable board and evidence packs", "Reusable custom report templates", "Choose the evidence sections your report needs", "Onboarding and training scope agreed with your firm"] },
-  { name: "Enterprise", label: "Networks + groups", price: null,
-    description: "Agree the scope around your network, policies and systems. Participating firms choose the summaries they share with their group or principal.",
-    features: ["Unlimited active individuals, with capacity agreed at onboarding", "Everything in Scale", "Shared overview of participating firms, with their permission", "AI using your approved firm policies", "Scoped API access", "Bespoke integrations and reports scoped separately", "Custom contracts and volume pricing"] },
+  { name: "Core", description: "Everything your team needs to see where each client stands and what to do next.", lead: "Core includes",
+    features: ["Dashboards and a health score", "Client journeys", "Document reading and filing, set up with your firm during onboarding", "Findings, with the most serious first", "Standard report drafts for RMAR, Consumer Duty and vulnerability, with a monthly allowance", "Amaea AI, with a monthly allowance", "In-app alerts and a firm calendar", "FCA updates", "An audit trail", "Unlimited logins"] },
+  { name: "Pro", description: "For firms that want reports built their own way, and an assistant that knows their policies.", lead: "Everything in Core, plus",
+    features: ["Custom board reports: choose the sections, the dates and your own notes", "Unlimited report drafts", "Reusable report templates", "A larger monthly allowance for Amaea AI", "Your firm’s own policies used in Amaea AI answers", "Custom integrations, by agreement"] },
 ];
 const comparison = [
-  ["Active individuals", "600", "1,000", "Unlimited", "300"],
-  ["Logins, provisioned through Amaea", "Unlimited", "Unlimited", "Unlimited", "Unlimited"],
-  ["Client journeys, reviews and document evidence", "Included", "Included", "Included", "Included"],
-  ["Recorded health dashboard and in-app alerts", "Included", "Included", "Included", "Included"],
-  ["Standard recorded-evidence exports", "Included", "Included", "Included", "Included"],
-  ["Amaea AI, Consumer Duty and vulnerability assessments", "Included", "Included", "Included", "Not included"],
-  ["RMAR working drafts", "Included", "Included", "Included", "Not included"],
-  ["Report drafts", "Unlimited", "Unlimited", "Unlimited", "Recorded evidence"],
-  ["Configurable board-report drafts", "Included", "Included", "Included", "Not included"],
-  ["Reusable custom report templates", "Not included", "Included", "Included", "Not included"],
-  ["Firm-policy context, shared group overview and scoped API", "Not included", "Not included", "Agreed scope", "Not included"],
+  ["Logins", "Unlimited", "Unlimited"],
+  ["Dashboards and health score", "Included", "Included"],
+  ["Client journeys", "Included", "Included"],
+  ["Document reading and filing", "Included", "Included"],
+  ["Findings, most serious first", "Included", "Included"],
+  ["In-app alerts and firm calendar", "Included", "Included"],
+  ["FCA updates", "Included", "Included"],
+  ["Audit trail", "Included", "Included"],
+  ["RMAR, Consumer Duty and vulnerability report drafts", "Monthly allowance", "Unlimited"],
+  ["Amaea AI", "Monthly allowance", "Larger monthly allowance"],
+  ["Custom board reports", "Not included", "Included"],
+  ["Reusable report templates", "Not included", "Included"],
+  ["Your firm’s policies in Amaea AI", "Not included", "Included"],
+  ["Custom integrations", "Not included", "By agreement"],
 ];
-const questions = [
-  ["How does client-based pricing work?", "Your allowance counts active individuals, not households. A couple counts as two clients, even when their evidence is held together. Archived, inactive and erased clients do not count. We agree and reconcile individual client numbers during onboarding."],
-  ["What is the difference between Professional and Scale reports?", "Professional and above include configurable board-report drafts: choose supported evidence sections and a reporting period, add firm notes and record your review. Scale adds reusable custom templates and larger client and AI allowances. These reports use supported sections rather than an unrestricted design tool."],
-  ["What does unlimited reporting include?", "Professional and above have no monthly report-generation count limit. Each report uses a selected evidence scope and remains a draft for human review. Large record sets may need a narrower reporting period. AI assistant and extraction allowances are separate."],
-  ["What are the AI and document-processing allowances?", "Professional allows 1,500 assistant requests and 1,500 document-extraction requests per calendar month. Scale allows 3,500 of each. Essentials has no AI assistant and allows 500 document-extraction requests. Enterprise has no configured monthly count cap, with usage and capacity agreed in your contract. An attempted model request counts even if the provider call fails. Document processing requires approved arrangements."],
-  ["Can I submit the RMAR export directly to the regulator?", "Amaea's RMAR outputs are working drafts and CSV exports for qualified review. Calculations, applicability and submission formats still require validation. They are not validated regulator-upload files."],
-  ["What is the shared group overview?", "For a network, Appointed Representative group or group of firms, it brings agreed summaries from participating firms into one view. Each firm chooses what to share, such as client counts, overdue reviews or recorded health indicators. Access to individual client files is not granted automatically. We agree permissions and scope before activation."],
-  ["How does Enterprise AI use our policies?", "It uses approved, versioned firm policies as context alongside selected regulatory evidence. This does not involve training a separate AI model on your data. Bespoke integrations and report requirements are scoped individually."],
-  ["What can administrators and advisers see?", "Administrators and compliance officers oversee the firm. Advisers see their assigned clients and personal work. Unlimited logins are provisioned through Amaea. We will confirm account setup and client assignments with your firm."],
-  ["Are reminders sent by email?", "In-app alerts and recorded deadlines are available. Automated customer email reminders and weekly digests are not enabled yet. We will confirm available notification options during onboarding."],
-  ["Can I change plans as my firm grows?", "Yes. Plan changes are managed through your Amaea contract and invoices. Amaea approves the change and records an agreed effective date after checking your active-client allowance. Customer administrators can request changes, but cannot approve them."],
-  ["How long does onboarding take?", "We agree a timetable after reviewing your records, team and integration requirements. Preparation includes client imports, adviser assignments and approved evidence handling. Provider access and processing approvals can affect the start date. Training and any bespoke services are agreed with your firm."],
-  ["What does the health score measure?", "The recorded health score combines document evidence, reviews and findings. It helps your team identify work to check. It is not a compliance certification or a separately validated score for the four Consumer Duty outcomes."],
-  ["Do you offer discounts for networks or AR firms?", "We can discuss a tailored contract for your network or Appointed Representative group. Participating firms, oversight permissions, volume pricing and any bespoke services are agreed before onboarding."],
+const questions: [string, React.ReactNode][] = [
+  ["How is the price set?", "It depends on how many clients your firm looks after and whether you choose Core or Pro. We share your price in the walkthrough. Paying annually costs 20% less than paying monthly."],
+  ["Who counts as a client?", "We count people, not households, so a couple is two clients. Archived, inactive and erased clients don’t count."],
+  ["How do you keep our data secure?", <>Access checks and database rules keep each firm’s records separate, and each person sees what their role allows. Our <Link href="/security">security page</Link> explains this, along with the providers we use and how to report a concern.</>],
+  ["What are custom reports on Pro?", "You choose which sections go into a board report, set the dates and add your own notes. You can save the layout as a template and use it again. The sections come from a set list, and every report is a draft for your team to review."],
+  ["How much AI and document reading is included?", "Each plan has a monthly allowance, and Pro’s Amaea AI allowance is larger. We’ll confirm the numbers for your firm in the walkthrough."],
+  ["What can administrators and advisers see?", "Administrators and compliance officers see the whole firm. Advisers see the clients assigned to them."],
+  ["Do you send email reminders?", "Not at the moment. Alerts appear inside Amaea."],
+  ["Can we change plans?", "Yes. Tell us what has changed and we’ll agree the new plan and a start date with you."],
+  ["How long is the contract?", "Monthly, with 30 days’ notice and no multi-year lock-in. Your agreement sets out the full terms."],
+  ["How long does onboarding take?", "It depends on your records, your team and the systems you use. We’ll agree a timetable with you before you start."],
+  ["What does the health score mean?", "It brings together your recorded documents, reviews and open findings to show where to look first. It’s a guide, not a certificate of compliance."],
+  ["Does Amaea submit our RMAR?", "No. Amaea prepares a working draft. Your team checks it and submits the return through RegData."],
+  ["Do you work with networks and AR firms?", <>Yes. Every group is set up differently, so <Link href="/contact">talk to us</Link> about which firms would use Amaea and what each should be able to see.</>],
 ];
 
 export default function Page() {
   return <>
     <section className="page-intro shell">
-      <span className="eyebrow">PRICING</span><h1>What it costs.</h1>
-      <p><strong>Professional is £1,599 a month, for up to 600 active individuals.</strong><br />No setup fee. Unlimited logins, provisioned through Amaea. Choose the plan that fits your firm, then agree your onboarding and integration requirements with us.</p>
-      <div className="billing-toggle" aria-label="Billing period"><button data-billing="monthly" className="selected" aria-pressed="true">Monthly</button><button data-billing="annual" aria-pressed="false">Annual <span>2 months free</span></button></div>
+      <span className="eyebrow">PRICING</span><h1>Plans and pricing</h1>
+      <h2 className="pricing-included-title">What’s included</h2>
+      <ul className="pricing-included">{included.map(([title, text]) => <li key={title}><strong>{title}</strong> {text}</li>)}</ul>
     </section>
-    <section className="plan-grid primary-plans shell pricing-public-plans" aria-label="Professional, Scale and Enterprise plans">
-      {plans.map(plan => <article key={plan.name} className={`plan ${plan.name === "Professional" ? "popular" : ""}`}>
-        <span className="eyebrow">{plan.label}</span><h2>{plan.name}</h2>
-        <div className="plan-price">{plan.price ? <><span className="price-number" data-monthly={plan.price}>£{plan.price.toLocaleString("en-GB")}</span><span className="price-unit"> / mo</span><small className="billing-note">billed monthly</small></> : <><span className="price-number custom">Custom pricing</span><small>tailored to your network</small></>}</div>
-        <p>{plan.description}</p><ul>{plan.features.map(feature => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>
-        <a className={`button ${plan.name === "Professional" ? "" : "secondary"}`} href={plan.name === "Enterprise" ? "/contact" : "/register-interest"}>{plan.name === "Enterprise" ? "Discuss your firm" : "Register your interest"}</a>
+    <section className="plan-grid shell" aria-label="Core and Pro plans">
+      {plans.map(plan => <article key={plan.name} className="plan">
+        <h2>{plan.name}</h2><p>{plan.description}</p><h3>{plan.lead}</h3>
+        <ul>{plan.features.map(feature => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>
       </article>)}
     </section>
-    <p className="pricing-scope-note shell">Reports are drafts for your team to review and sign off. <a href="#availability">See integration availability</a> before choosing a plan.</p>
-    <section className="essentials-option shell" aria-label="A core compliance option"><details><summary>Need core compliance only? Explore Essentials.</summary><article className="plan">
-      <span className="eyebrow">Solo + small firms</span><h2>Essentials</h2>
-      <div className="plan-price"><span className="price-number" data-monthly="699">£699</span><span className="price-unit"> / mo</span><small className="billing-note">billed monthly</small></div>
-      <p>A clearer record of your clients, reviews and documents, with the evidence together and outstanding work easy to find.</p>
-      <ul>{["Up to 300 active individuals", "Client journeys and milestone document checklists", "Annual-review tracking and overdue work", "Recorded health dashboard and in-app alerts", "Audit trail and agreed retention policy", "Recorded evidence exports, printable to PDF"].map(feature => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}<li className="excluded"><span aria-hidden="true">✕</span>AI assistant, Consumer Duty assessments and RMAR drafts</li></ul>
-      <a className="underlined" href="#plan-comparison">Compare the plans</a>
-    </article></details></section>
+    <p className="pricing-scope-note shell">Amaea provides decision support; regulated advice and final compliance judgements remain with the firm’s authorised persons.</p>
+    <section className="price-panel shell" aria-labelledby="price-panel-title"><div>
+      <h2 id="price-panel-title">What will it cost?</h2>
+      <p>The price depends on the size of your firm and whether you choose Core or Pro. We’ll share it with you in the walkthrough. It’s 20% less if you pay annually.</p>
+    </div><Link className="button" href="/register-interest">Register your interest</Link></section>
     <section className="perspective work-cost shell">
       <span className="eyebrow">YOUR TIME HAS A COST.</span><h2>The work behind the spreadsheet.</h2>
       <div className="work-cost-grid">
-        <article><h3>The jobs that repeat</h3><p>Every piece of work ends with a check. Was the fee logged? Was the ATR recorded? Does the file match the CRM? Then the same details get typed into a second or third place, because the systems don&apos;t talk to each other. One small log takes 1.5 hours a week. A firm has several of them, and someone has to remember they exist.</p></article>
-        <article><h3>The questions that don&apos;t</h3><p>Then someone asks a real, valid, business question. How many agreements were signed this month? Who are our high earners and what is their FUM? The answer is in there somewhere, usually inside a scanned fact find, in a folder, under a name spelled two different ways. Finding it means opening files one by one. Days, not minutes.</p></article>
+        <article><h3>The jobs that repeat</h3><p>Every piece of work ends with a check. Then the same details get typed into a second or third place, because the systems don’t talk to each other.</p></article>
+        <article><h3>The questions that don’t</h3><p>Which clients have overdue reviews? Who has documents missing? The answer is in there somewhere, and finding it means opening files one by one.</p></article>
       </div><p className="ask-amaea">With Amaea, you just ask.</p>
     </section>
     <section className="comparison shell pricing-overview" id="plan-comparison">
-      <span className="eyebrow">FIND YOUR FIT</span><h2>The differences that matter.</h2><p className="micro">All plans include an audit trail and retention controls. The applicable policy is agreed with your firm.</p>
-      <div className="table-scroll" tabIndex={0} role="region" aria-label="Scrollable plan comparison"><table><caption className="sr-only">Amaea plan comparison</caption><thead><tr>{["Feature", "Professional", "Scale", "Enterprise", "Essentials"].map(name => <th key={name} scope="col">{name}</th>)}</tr><tr><td></td><td data-table-price="1599">£1,599/mo</td><td data-table-price="2199">£2,199/mo</td><td>Custom</td><td data-table-price="699">£699/mo</td></tr></thead><tbody>{comparison.map(([feature,...cells]) => <tr key={feature}><th scope="row">{feature}</th>{cells.map((cell,index) => <td key={index}>{cell}</td>)}</tr>)}</tbody></table></div>
-      <p className="pricing-overview-note">Your demo helps us agree the right scope for your firm. AI allowances, setup requirements and support are explained below.</p>
+      <span className="eyebrow">FIND YOUR FIT</span><h2>Core and Pro, side by side.</h2>
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Plan comparison"><table><caption className="sr-only">What Core and Pro include</caption><thead><tr>{["Feature", "Core", "Pro"].map(name => <th key={name} scope="col">{name}</th>)}</tr></thead><tbody>{comparison.map(([feature, ...cells]) => <tr key={feature}><th scope="row">{feature}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody></table></div>
     </section>
     <section className="integration-availability shell" id="availability" aria-labelledby="availability-title">
-      <div className="availability-intro"><span className="eyebrow">YOUR EXISTING SYSTEMS</span><h2 id="availability-title">Where each connection stands.</h2><p>We will confirm the connections your firm needs at your demo. A plan inclusion does not mean a provider connection is live.</p></div>
+      <div className="availability-intro"><span className="eyebrow">YOUR EXISTING SYSTEMS</span><h2 id="availability-title">Where each connection stands.</h2><p>You can start by importing your clients and annual reviews from a CSV file. We’ll talk through any connections your firm needs in the walkthrough.</p></div>
       <div className="availability-grid">
-        <article className="availability-card"><span className="availability-status">Setup by agreement</span><h3>SharePoint</h3><p>Connection setup for Professional and above. Your selected library, access permissions and processing arrangements need approval before document ingestion, followed by end-to-end checks.</p></article>
-        <article className="availability-card"><span className="availability-status">Awaiting provider access</span><h3>Intelliflo</h3><p>Intended for Professional and above. Provider access, client-field mapping and production checks are still being arranged. We cannot offer a live connection yet.</p></article>
+        <article className="availability-card"><span className="availability-status">Setup by agreement</span><h3>SharePoint</h3><p>We agree the library, the permissions and how documents are handled with your firm, then test the connection before any documents are read.</p></article>
+        <article className="availability-card"><span className="availability-status">Awaiting provider access</span><h3>Intelliflo</h3><p>We’re still arranging access with Intelliflo and checking how client details match up, so we can’t offer a live connection yet.</p></article>
       </div>
-      <div className="availability-roadmap" aria-label="Planned connections"><div><strong>Salesforce</strong><span>Planned · Professional and above</span></div><div><strong>Curo</strong><span>Planned · Professional and above</span></div><div><strong>Assureweb</strong><span>Planned · Professional and above</span></div></div>
-      <p className="micro">Planned connections have no confirmed delivery date. Verified client and annual-review CSV imports can support your initial setup.</p>
+      <div className="availability-roadmap" aria-label="Planned connections">{["Salesforce", "Curo", "Assureweb"].map(name => <div key={name}><strong>{name}</strong><span>Planned, with no confirmed date</span></div>)}</div>
+      <div className="price-panel availability-ask"><div><h3>Don’t see your system?</h3><p>Tell us what your firm uses and we’ll let you know what’s possible.</p></div><Link className="button secondary" href="/contact">Contact us</Link></div>
     </section>
-    <section className="faq shell"><span className="eyebrow">COMMON QUESTIONS</span><h2>A little more clarity.</h2>{questions.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+    <section className="faq shell"><span className="eyebrow">COMMON QUESTIONS</span><h2>A little more clarity.</h2>{questions.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
     <ReferenceInteractions />
   </>;
 }

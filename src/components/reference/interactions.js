@@ -371,29 +371,6 @@ export function initializeReference() {
     }
   }
 
-  $$(".billing-toggle button").forEach((b) =>
-    listen(b, "click", () => {
-      const annual = b.dataset.billing === "annual";
-      $$("[data-billing]").forEach((x) => {
-        const active = x === b;
-        x.classList.toggle("selected", active);
-        x.setAttribute("aria-pressed", String(active));
-      });
-      $$("[data-monthly]").forEach((x) => {
-        const monthly = Number(x.dataset.monthly);
-        x.textContent = `£${(annual ? monthly * 10 : monthly).toLocaleString("en-GB")}`;
-        $(".price-unit", x.parentElement).textContent = annual
-          ? " / yr"
-          : " / mo";
-        $(".billing-note", x.parentElement).textContent = annual
-          ? "billed annually · 2 months free"
-          : "billed monthly";
-      });
-      $$("[data-table-price]").forEach((x) => {
-        x.textContent = `£${(Number(x.dataset.tablePrice) * (annual ? 10 : 1)).toLocaleString("en-GB")}/${annual ? "yr" : "mo"}`;
-      });
-    }),
-  );
   return () => {
     controller.abort();
     storyContext?.revert();
