@@ -608,6 +608,17 @@ await check("Invite form reaches the calendar, prefilled", async () => {
   assert.doesNotMatch(await separate.getAttribute("href"), /[?]/);
   await page.unroute("**/api/enquiries");
 });
+await check("Top menu and homepage wording", async () => {
+  await go(page, "/");
+  assert.ok((await page.locator("#navigation a").count()) >= 4);
+  assert.equal(await page.locator('header a[href="/contact"]').count(), 0);
+  assert.equal(await page.locator('footer a[href="/contact"]').count(), 1);
+  assert.match(await page.title(), /Compliance Software for IFAs/);
+  assert.equal(
+    await page.locator(".hero-bottom .eyebrow").textContent(),
+    "Compliance Software for IFAs and UK financial advisers",
+  );
+});
 await check("Page links land at the top, chapter links on their heading", async () => {
   for (const viewport of [
     { width: 1280, height: 800 },

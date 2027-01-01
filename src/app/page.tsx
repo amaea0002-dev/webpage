@@ -5,7 +5,7 @@ import FeatureChapters from "@/components/reference/FeatureChapters";
 import HeroSignature from "@/components/reference/HeroSignature";
 
 export const metadata = pageMetadata(
-  "Amaea | FCA compliance software \u00b7 Your peace of mind",
+  "Amaea | Compliance Software for IFAs \u00b7 Your peace of mind",
   SITE_DESCRIPTION,
   "/",
 );
@@ -30,7 +30,7 @@ export default function Page() {
         </p>
         <div className="hero-bottom">
           <span className="eyebrow">
-            {"FCA compliance software for UK financial advisers"}
+            {"Compliance Software for IFAs and UK financial advisers"}
           </span>
           <a href="#story" className="scroll-link">
             {"Scroll to the story "}
