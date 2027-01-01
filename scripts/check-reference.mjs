@@ -431,7 +431,10 @@ await check("Ask Amaea page and links", async () => {
     "Ask a question of the whole firm.",
   );
   assert.equal(await page.locator(".ask-questions dt").count(), 10);
-  assert.equal(await page.locator(".ask-columns li").count(), 11);
+  const shot = page.locator(".ask-proof img");
+  await shot.evaluate((img) => img.decode());
+  // At least double the shown width, so the text stays sharp on a high-density screen.
+  assert.match(await shot.getAttribute("srcset"), / 3840w/);
 });
 await check("Product screenshots", async () => {
   await go(page, "/features");
