@@ -56,11 +56,27 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "Amaea",
-              url: "https://amaea.co.uk",
-              logo: "https://amaea.co.uk/icon.png",
-              description: SITE_DESCRIPTION,
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://amaea.co.uk/#organization",
+                  name: "Amaea",
+                  url: "https://amaea.co.uk",
+                  logo: "https://amaea.co.uk/icon.png",
+                  description: SITE_DESCRIPTION,
+                  sameAs: ["https://www.linkedin.com/company/amaeauk/"],
+                },
+                {
+                  "@type": "SoftwareApplication",
+                  "@id": "https://amaea.co.uk/#software",
+                  name: "Amaea",
+                  url: "https://amaea.co.uk/features",
+                  applicationCategory: "BusinessApplication",
+                  operatingSystem: "Web browser",
+                  description: "Compliance software for IFA firms. Amaea keeps client documents, reviews and evidence in one place.",
+                  publisher: { "@id": "https://amaea.co.uk/#organization" },
+                },
+              ],
             }).replace(/</g, "\\u003c"),
           }}
         />

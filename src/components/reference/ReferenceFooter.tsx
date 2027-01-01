@@ -49,7 +49,7 @@ export default function ReferenceFooter() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>{"© 2026 Amaea"}</span>
+          <span>© {new Date().getFullYear()} Amaea</span>
         </div>
       </div>
     </footer>
