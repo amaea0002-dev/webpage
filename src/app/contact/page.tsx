@@ -2,7 +2,7 @@ import ReferenceInteractions from "@/components/reference/ReferenceInteractions"
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "Contact us | Amaea",
+  "Contact Amaea | Compliance software for IFAs",
   "How to reach Amaea: support, general enquiries, security and privacy, and LinkedIn.",
   "/contact",
 );

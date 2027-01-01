@@ -2,7 +2,7 @@ import Link from 'next/link'
 import LegalPage from '@/components/LegalPage'
 import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = pageMetadata('Security · Amaea', 'How Amaea keeps your clients’ data safe: firm separation, encryption, sign-in, AI, hosting and backups.', '/security')
+export const metadata = pageMetadata('Security and data protection | Amaea compliance software', 'How Amaea keeps your clients’ data safe: firm separation, encryption, sign-in, AI, hosting and backups.', '/security')
 
 export default function SecurityPage() {
   return (

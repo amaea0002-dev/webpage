@@ -1,7 +1,8 @@
 import ReferenceInteractions from "@/components/reference/ReferenceInteractions";
 import Link from 'next/link'
 
-export const metadata = { title: 'Not found · Amaea' }
+// No main address: this page stands in for many addresses, and must not claim to be the homepage.
+export const metadata = { title: 'Not found · Amaea', alternates: null }
 
 // Also what an unreleased route renders: the proxy rewrites those here with a
 // 404, so this page must not hint at what is hidden, to a visitor there is no
