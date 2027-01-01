@@ -3,7 +3,7 @@ import Link from "@/components/SiteLink";
 import ReferenceInteractions from "@/components/reference/ReferenceInteractions";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Amaea plans and pricing | Core and Pro", "Two plans, Core and Pro. Amaea is priced by the size of your firm, with unlimited logins and no implementation fee.", "/pricing");
+export const metadata = pageMetadata("Amaea plans and pricing | Compliance software for IFAs", "Two plans, Core and Pro. Amaea is priced by the size of your firm, with unlimited logins and no implementation fee.", "/pricing");
 
 /* Laid out from Hasna's approved mock-up, "Amaea plans page". Where its wording isn't true of the app yet, the line here says what is. */
 const included = [
