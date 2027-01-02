@@ -172,8 +172,7 @@ export const COMPARISONS: readonly Comparison[] = [
     rows: [
       { question: 'Main job', amaea: AMAEA_JOB, other: 'AI assistants for the admin around advice, from preparing for the meeting to checking the file' },
       { question: 'Where it works', amaea: 'In its own app, connected to Intelliflo Office and SharePoint', other: 'Inside intelliflo office' },
-      { question: 'What was live when we looked', amaea: 'See our features and pricing pages', other: 'IQ Engage (meetings and notes) and IQ Suitability (report drafts)' },
-      { question: 'Compliance', amaea: 'Findings, missing documents, reviews and reports for every client', other: 'IQ Quality, to check files, was listed for December 2026. IQ Compliance, for oversight of the whole firm, was listed for January 2027' },
+      { question: 'Compliance', amaea: 'Findings, missing documents, reviews and reports for every client', other: 'IQ Quality, to check files, and IQ Compliance. Neither is released yet' },
       { question: 'Tracks reviews due across the firm', amaea: AMAEA_REVIEWS, other: 'Not covered on the IQ pages we read. Ask intelliflo what intelliflo office itself offers' },
       { question: 'Cost', amaea: 'Priced by the size of your firm, with set-up included', other: 'On top of the standard intelliflo office licence' },
     ],
@@ -181,8 +180,8 @@ export const COMPARISONS: readonly Comparison[] = [
       {
         heading: 'What is intelliflo IQ?',
         paragraphs: [
-          'IQ Engage records and writes up client meetings, then updates the client record once you approve it. IQ Suitability drafts the suitability report from that record. More assistants are on the way, including IQ Quality for checking files and IQ Compliance for a view across the firm.',
-          'intelliflo’s own pages gave slightly different dates for these when we looked, so ask intelliflo what’s available today.',
+          'IQ Engage records and writes up client meetings, then updates the client record once you approve it. IQ Suitability drafts the suitability report from that record. IQ Quality, for checking files, and IQ Compliance are not released yet.',
+          'Ask intelliflo what’s available today.',
         ],
       },
       {
