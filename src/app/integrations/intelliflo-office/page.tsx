@@ -22,7 +22,7 @@ export default function Page() {
         <li>Who is due a review, and who is overdue</li>
         <li>Which clients have documents missing</li>
         <li>Which findings to fix first, and the evidence behind each one</li>
-        <li>Where the fee on record doesn’t match the signed agreement, on the Pro plan</li>
+        <li>Where the fee in your records doesn’t match the signed agreement, on the Pro plan</li>
       </ul>
     </section>
     <section className="ask-section shell" aria-labelledby="set-up">

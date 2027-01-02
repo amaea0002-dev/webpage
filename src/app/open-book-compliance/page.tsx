@@ -40,7 +40,7 @@ export default function Page() {
     </section>
     <section className="ask-section shell" aria-labelledby="open-book">
       <h2 id="open-book">What is open-book compliance?</h2>
-      <p>It keeps the whole client book open. A report can be perfect on the day it’s sent, and a year later the review is overdue, the agreement was never signed or the fee on record no longer matches the one the client agreed.</p>
+      <p>It keeps the whole client book open. A report can be perfect on the day it’s sent, and a year later the review is overdue, the agreement was never signed or the fee in your records no longer matches the one the client agreed.</p>
       <p>Nobody gave bad advice. The gap opened afterwards, and checking the report again wouldn’t find it. You have to look at the client.</p>
     </section>
     <section className="ask-section shell" aria-labelledby="differences">
@@ -53,7 +53,7 @@ export default function Page() {
     </section>
     <section className="ask-section shell" aria-labelledby="how-amaea">
       <h2 id="how-amaea">How Amaea keeps the book open</h2>
-      <p>Amaea brings your clients across from Intelliflo and their documents from SharePoint. Then it shows you, for the whole firm:</p>
+      <p>Amaea brings your clients across from your CRM and their documents from SharePoint. Then it shows you, for the whole firm:</p>
       <ul className="compare-points">
         <li>which reviews are due or overdue</li>
         <li>which clients have documents missing</li>

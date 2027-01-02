@@ -21,7 +21,7 @@ export type Comparison = {
 
 const CHECKED = '2 January 2027'
 const AMAEA_JOB = 'Keeps track of every client, review and document across the firm, and drafts the reports that come from them'
-const AMAEA_START = 'Your whole client list, from Intelliflo, SharePoint or a spreadsheet'
+const AMAEA_START = 'Your whole client list, from your CRM, SharePoint or a spreadsheet'
 const AMAEA_REVIEWS = 'Yes. Reviews due and overdue for every client, with alerts inside Amaea'
 const AMAEA_REPORTS = 'Drafts of your RMAR, Consumer Duty, vulnerability and board reports'
 const AMAEA_DECIDES = 'Your team. Findings and reports are there to check and sign off'
@@ -189,7 +189,7 @@ export const COMPARISONS: readonly Comparison[] = [
         heading: 'How is Amaea different?',
         paragraphs: [
           'A back office holds what someone typed in. The client file holds what was agreed. Amaea puts the two side by side, so you can find the gaps between them.',
-          'For example, on the Pro plan Amaea compares the fee in a client’s signed agreement with the fee on record, and shows you where they don’t match.',
+          'For example, on the Pro plan Amaea compares the fee in a client’s signed agreement with the fee in your records, and shows you where they don’t match.',
         ],
       },
     ],
