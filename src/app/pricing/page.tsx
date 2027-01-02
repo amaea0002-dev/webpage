@@ -12,7 +12,7 @@ const included = [
   ["One tool.", "Suitability-review tracking, your Consumer Duty evidence and firm-wide document questions sit in one place."],
 ];
 const core = [
-  "SharePoint and Intelliflo Office connections, as each goes live",
+  "SharePoint and Intelliflo Office connections",
   "Firm health score, plus dashboards for clients, journeys and reviews",
   "Journey builder",
   "Document upload, read and matched to a client for you to confirm",
@@ -32,7 +32,7 @@ const pro = [
   "Custom integrations",
 ];
 const comparison: [string, true | string, true | string][] = [
-  ["SharePoint and Intelliflo Office connections, as each goes live", true, true],
+  ["SharePoint and Intelliflo Office connections", true, true],
   ["Standard integrations, as they launch", true, true],
   ["Unlimited logins", true, true],
   ["Firm, client, journey and review dashboards", true, true],
@@ -53,8 +53,8 @@ const comparison: [string, true | string, true | string][] = [
   ["Custom integrations", "", true],
 ];
 const connections = [
-  ["Intelliflo Office", "Coming next", "We’re arranging access with Intelliflo now, so your client records can sync straight across."],
-  ["SharePoint", "Set up with you", "Your client files are read straight from your SharePoint library, with permissions agreed at setup."],
+  ["Intelliflo Office", "Live", "Your clients come straight across, each with their adviser and status."],
+  ["SharePoint", "Live", "Your client files are read straight from your SharePoint library, with permissions agreed at setup."],
   ["Salesforce, Curo, Assureweb", "Planned", "On our list. We’ll confirm timing in your walkthrough."],
 ];
 const questions: [string, ReactNode][] = [

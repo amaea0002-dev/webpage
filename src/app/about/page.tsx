@@ -18,7 +18,7 @@ export default function Page() {
         <h1>{"Who are we?"}</h1>
         <p>
           {
-            "Amaea is an FCA compliance platform for UK financial advisers, built by someone who lived the problem. Amaea will connect to Intelliflo, bring your clients, reviews and documents together, show you what’s missing and draft your reports."
+            "Amaea is an FCA compliance platform for UK financial advisers, built by someone who lived the problem. Amaea connects to Intelliflo and SharePoint, brings your clients, reviews and documents together, shows you what’s missing and drafts your reports."
           }
         </p>
       </section>

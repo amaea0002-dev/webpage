@@ -8,7 +8,7 @@ const screens = {
   ask: "answer to a question about fee mismatches",
   governance: "FCA publications and deadlines",
   reports: "reports page",
-  integrations: "integrations page",
+  integrations: "integrations page, with Intelliflo and SharePoint connected",
   clients: "client book",
   documents: "documents page",
   setup: "firm setup checklist",
@@ -21,6 +21,7 @@ const retaken: Partial<Record<keyof typeof screens, { file: string; height: numb
   insights: { file: "insights-20270102", height: 1000 },
   assistant: { file: "assistant-20270102", height: 1000 },
   governance: { file: "governance-20270102", height: 1000 },
+  integrations: { file: "integrations-20270102", height: 1000 },
 };
 
 export type ProductScreen = keyof typeof screens;
