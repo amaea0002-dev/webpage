@@ -32,7 +32,7 @@ export default function Page() {
         </p>
         <div className="hero-bottom">
           <span className="eyebrow">
-            {"Compliance Software for IFAs"}
+            {"Compliance Software for UK Financial Advice Firms"}
           </span>
           <a href="#story" className="scroll-link">
             {"Scroll to the story "}

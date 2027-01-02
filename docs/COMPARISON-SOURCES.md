@@ -20,8 +20,6 @@ recheck in February 2027, because it was about to release more assistants.
 | Fintel | Navigator's features, including client review activity and vulnerable clients | https://www.simplybiz.co.uk/what-we-do/regulatory-expertise/navigator |
 | Fintel | Helpdesks, file reviews, audits | https://www.simplybiz.co.uk/services/compliance/ |
 | Fintel | AI-enabled compliance and oversight platform launched | https://www.wearefintel.com/newsroom/half-year-results-for-the-six-months-ended-30-june-2026/ |
-| Templi | Drafts suitability reports, and checks them against Handbook rules | https://templi.ai/llms.txt |
-| Saturn | Meeting notes, reports and workflows | https://www.saturnos.com/ |
 
 ## Left out on purpose
 

@@ -164,7 +164,7 @@ export const COMPARISONS: readonly Comparison[] = [
     slug: 'amaea-vs-intelliflo-iq',
     name: 'intelliflo IQ',
     title: 'Amaea and intelliflo IQ',
-    description: 'How Amaea and intelliflo IQ differ, which IQ assistants were live in January 2027, and how Amaea works alongside Intelliflo Office.',
+    description: 'How Amaea and intelliflo IQ differ, what the IQ assistants do, and how Amaea works alongside Intelliflo Office.',
     answer: [
       'intelliflo IQ is a set of AI assistants inside intelliflo office, each helping with one stage of giving advice. Amaea is a separate compliance tool that works alongside your back office, bringing client records from Intelliflo together with the documents in SharePoint.',
       'You don’t have to choose between Amaea and Intelliflo Office. Your back office stays where it is.',
