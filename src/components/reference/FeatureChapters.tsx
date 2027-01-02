@@ -131,7 +131,7 @@ export default function FeatureChapters() {
           <h2>{"It runs on what you already use"}</h2>
           <p>
             {
-              "Bring your clients and suitability reviews in from a spreadsheet to get started. Once your firm approves it, Amaea AI reads your documents, from suitability reports to fact finds, and suggests which client each one belongs to. You confirm the match. SharePoint is set up with you during onboarding, and Intelliflo is on the way."
+              "Connect Intelliflo to bring your clients across, and SharePoint to bring in their documents. We set both up with you. You can also bring clients and suitability reviews in from a spreadsheet. Once your firm approves it, Amaea AI reads your documents, from suitability reports to fact finds, and matches each one to a client for your team to check."
             }
           </p>
           <DecisionSupport />
