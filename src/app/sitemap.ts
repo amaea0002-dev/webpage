@@ -10,10 +10,10 @@ const LAST_CHANGED: Record<(typeof LISTED_ROUTES)[number], string> = {
   '/pricing': '2027-01-01',
   '/contact': '2027-01-01',
   '/register-interest': '2027-01-01',
-  '/privacy': '2027-01-01',
+  '/privacy': '2027-01-02',
   '/cookies': '2026-12-29',
   '/terms': '2027-01-01',
-  '/security': '2027-01-01',
+  '/security': '2027-01-02',
   '/sub-processors': '2027-01-01',
 }
 
