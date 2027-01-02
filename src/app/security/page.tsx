@@ -6,7 +6,7 @@ export const metadata = pageMetadata('Security and data protection | Amaea compl
 
 export default function SecurityPage() {
   return (
-    <LegalPage title="How we keep your clients’ data safe." eyebrow="Trust and security" lastUpdated="1 January 2027">
+    <LegalPage title="How we keep your clients’ data safe." eyebrow="Trust and security" lastUpdated="2 January 2027">
       <p className="body-large">Your clients trust you with their details, and you’re trusting us. Here’s how we look after them.</p>
 
       <h2>Your data stays yours</h2>
@@ -25,6 +25,7 @@ export default function SecurityPage() {
 
       <h2>How we use AI</h2>
       <p>Documents are only sent for AI reading once your firm has approved it. We keep a log of every AI request, so there’s a trail of when AI was used and which model answered.</p>
+      <p>The AI companies we use, Anthropic and Voyage AI, don’t train their models on your firm’s data. Anthropic’s terms rule it out, and we’ve opted out with Voyage AI.</p>
       <p>Amaea AI is decision support for qualified compliance staff, not regulated advice. Verify before acting.</p>
 
       <h2 id="hosting">Where your data is</h2>
