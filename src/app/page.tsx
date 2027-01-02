@@ -1,4 +1,5 @@
 /* CEO mockup 2026-10-01 v2; preserve supplied copy and story order. */
+import Link from "@/components/SiteLink";
 import ReferenceInteractions from "@/components/reference/ReferenceInteractions";
 import { pageMetadata, SITE_DESCRIPTION } from "@/lib/metadata";
 import FeatureChapters from "@/components/reference/FeatureChapters";
@@ -619,6 +620,12 @@ export default function Page() {
       {"\n\n"}
       <FeatureChapters />
       <SuitabilityReviews />
+      <section className="ask-section shell" aria-labelledby="home-question">
+        <h2 id="home-question">How is Amaea different from AI suitability report checkers?</h2>
+        <p>A report checker looks at one piece of advice and tells you whether it stands up. Amaea looks at every client on your books, all year: who is due a review, which documents are missing and what to fix first.</p>
+        <p>Many firms will want both. One helps you send good advice, and the other helps you look after every client once it’s sent.</p>
+        <p className="compare-links"><Link href="/open-book-compliance">See the difference</Link></p>
+      </section>
       <ReferenceInteractions />
     </>
   );
