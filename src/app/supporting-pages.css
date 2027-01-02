@@ -356,5 +356,5 @@
   }
 }
 
-/* Note between two chapters: two short paragraphs, then the source. */
+/* Suitability Reviews on the Features page: two short paragraphs, then the source. */
 .review-note p + p { margin-top: -10px; }
