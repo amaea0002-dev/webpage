@@ -172,8 +172,7 @@ export const COMPARISONS: readonly Comparison[] = [
     rows: [
       { question: 'Main job', amaea: AMAEA_JOB, other: 'AI assistants for the admin around advice, from preparing for the meeting to checking the file' },
       { question: 'Where it works', amaea: 'In its own app, connected to Intelliflo Office and SharePoint', other: 'Inside intelliflo office' },
-      { question: 'What was live when we looked', amaea: 'See our features and pricing pages', other: 'IQ Engage (meetings and notes) and IQ Suitability (report drafts)' },
-      { question: 'Compliance', amaea: 'Findings, missing documents, reviews and reports for every client', other: 'IQ Quality, to check files, was listed for December 2026. IQ Compliance, for oversight of the whole firm, was listed for January 2027' },
+      { question: 'Compliance', amaea: 'Findings, missing documents, reviews and reports for every client', other: 'IQ Quality, to check files, and IQ Compliance, for oversight of the whole firm. Ask intelliflo whether each is available yet' },
       { question: 'Tracks reviews due across the firm', amaea: AMAEA_REVIEWS, other: 'Not covered on the IQ pages we read. Ask intelliflo what intelliflo office itself offers' },
       { question: 'Cost', amaea: 'Priced by the size of your firm, with set-up included', other: 'On top of the standard intelliflo office licence' },
     ],
