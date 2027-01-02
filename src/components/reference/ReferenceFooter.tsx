@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { COMPARISONS } from "@/lib/comparisons";
 import BrandMark from "./BrandMark";
 /* Approved 30 September mockup, adapted to React. */
 
@@ -48,6 +49,13 @@ export default function ReferenceFooter() {
             <Link href="/cookies#cookie-settings">{"Cookie settings"}</Link>
           </div>
         </div>
+        <nav className="footer-compare" aria-label="Compare">
+          <h2>{"Compare"}</h2>
+          <Link href="/open-book-compliance">{"Open-book compliance"}</Link>
+          {COMPARISONS.map(({ slug, name }) => <Link key={slug} href={`/compare/${slug}`}>{`Amaea vs ${name}`}</Link>)}
+          <Link href="/integrations/intelliflo-office">{"Amaea for Intelliflo Office"}</Link>
+          <Link href="/integrations/sharepoint">{"Amaea for SharePoint"}</Link>
+        </nav>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Amaea</span>
         </div>

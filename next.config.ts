@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
       ...(isFullSite() ? [] : retiredPageRedirects()),
       { source: "/:page.html", destination: "/:page", permanent: true },
       { source: "/founders", destination: "/register-interest", permanent: false },
+      // The address as Hasna wrote it in the plan for this page.
+      { source: "/compare/amaea-vs-intellifloIQ", destination: "/compare/amaea-vs-intelliflo-iq", permanent: true },
       { source: "/waitlist", destination: "/register-interest", permanent: false },
     ];
   },

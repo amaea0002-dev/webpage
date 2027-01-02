@@ -3132,3 +3132,18 @@ tbody th {
   .pp-table :is(th, td):first-child { padding-left: 0; }
   .pp-table td { width: 66px; font-size: 13px; }
 }
+
+/* Explainer, comparison and integration pages, and their links in the footer. */
+.compare-table { margin-bottom: 0; table-layout: fixed; }
+.compare-table thead th { font-size: 16px; color: var(--ink); }
+.compare-table tbody th { width: auto; font-weight: 600; color: var(--ink); }
+.compare-table th a, .compare-links a, .compare-sources a { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
+.ask-section > p + .compare-table { margin-top: 32px; }
+.compare-points { max-width: 810px; margin: 0 0 18px; padding-left: 22px; font-size: 17px; line-height: 1.8; }
+.compare-points li + li { margin-top: 6px; }
+.ask-section > .compare-links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 26px 0 0; font-size: 15px; }
+.compare-sources { margin: 14px 0; padding-left: 20px; }
+.footer-compare { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 22px 0; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.8; }
+.footer-compare h2 { margin: 0; font-size: 12px; letter-spacing: 0; line-height: 1.8; font-weight: 600; }
+.footer-compare a { color: var(--muted); }
+.footer-compare a:hover { color: var(--plum); }

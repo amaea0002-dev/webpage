@@ -15,6 +15,14 @@ const LAST_CHANGED: Record<(typeof LISTED_ROUTES)[number], string> = {
   '/terms': '2027-01-01',
   '/security': '2027-01-02',
   '/sub-processors': '2027-01-01',
+  '/open-book-compliance': '2027-01-02',
+  '/compare/amaea-vs-advisoryai': '2027-01-02',
+  '/compare/amaea-vs-aveni': '2027-01-02',
+  '/compare/amaea-vs-model-office': '2027-01-02',
+  '/compare/amaea-vs-intelliflo-iq': '2027-01-02',
+  '/compare/amaea-vs-fintel': '2027-01-02',
+  '/integrations/intelliflo-office': '2027-01-02',
+  '/integrations/sharepoint': '2027-01-02',
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
