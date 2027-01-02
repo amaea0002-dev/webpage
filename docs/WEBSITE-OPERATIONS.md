@@ -29,12 +29,13 @@ The founders should assign one person to check the inbox and Resend delivery fai
 Each is off until its settings are added in Vercel, and needs a new deployment afterwards.
 
 - **Turnstile** (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`). Create a Managed widget in Cloudflare for `amaea.co.uk` only. Set both keys together: with only one, the form works but nothing is checked. With both, a registration is refused unless Cloudflare confirms it, including when Cloudflare is down; the visitor is given hello@amaea.co.uk. Cloudflare's published test keys work on previews and are refused in production. The invite form never uses Turnstile.
-- **Welcome email** (`WELCOME_EMAIL_ENABLED=true`). Sent once per address in 24 hours, only for a registration that passed Turnstile, and only after the team email was accepted. It is sent whether or not the visitor ticked the marketing box, so keep it a one-off thank you.
+- **Welcome email** (`WELCOME_EMAIL_ENABLED=true`). Sent once per address in 24 hours, only for a registration that passed Turnstile with the marketing box ticked, and only after the team email was accepted. It also needs `UNSUBSCRIBE_SECRET`, a long random value of at least 32 characters. Without it no welcome email is sent, because its unsubscribe link could not work. Keep the value: changing it breaks the links in emails already sent.
+- **Unsubscribing**. The link opens `/unsubscribe`, where one button finishes it. Email apps that show their own unsubscribe button use `/api/unsubscribe` directly. Either way, the sheet row changes to `Unsubscribed` (if the tracker is set up with the current script), founders@ is told, and the person gets one email to confirm. If neither the sheet nor the team email can be updated, the person is asked to try again. For an email you write by hand, ask people to reply to unsubscribe, then change their row yourself.
 - **Tracker** (`ENQUIRY_TRACKER_URL`, `ENQUIRY_TRACKER_SECRET`). See [Enquiry tracker](ENQUIRY-TRACKER.md).
 
 The team email records the marketing answer, the time of a yes and the exact wording shown. Only email updates to people who said yes, include a way to unsubscribe in each one, and keep a list of those who opt out.
 
-Log events for these features carry a reference or a reason, never contact details: `enquiry.turnstile_refused`, `enquiry.tracker_failed`, `enquiry.tracker_misconfigured`, `enquiry.welcome_failed`.
+Log events for these features carry a reference or a reason, never contact details: `enquiry.turnstile_refused`, `enquiry.tracker_failed`, `enquiry.tracker_misconfigured`, `enquiry.welcome_failed`, `unsubscribe.failed`, `unsubscribe.partly_recorded`, `unsubscribe.confirmation_failed`.
 
 ## Abuse protection
 

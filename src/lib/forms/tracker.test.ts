@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import vm from 'node:vm'
-import { recordInTracker, trackerUrl, type TrackerRow } from './tracker.ts'
+import { recordInTracker, trackerUrl, unsubscribeInTracker, type TrackerRow } from './tracker.ts'
 
 const URL_OK = 'https://script.google.com/macros/s/synthetic/exec'
 const env = { ENQUIRY_TRACKER_URL: URL_OK, ENQUIRY_TRACKER_SECRET: 'synthetic-secret' }
@@ -49,7 +49,10 @@ async function script() {
   const rows: string[][] = []
   const sheet = {
     getLastRow: () => rows.length, setFrozenRows() {}, appendRow: (cells: string[]) => { rows.push([...cells]) },
-    getRange: (top: number, column: number, count: number) => ({ getValues: () => rows.slice(top - 1, top - 1 + count).map(cells => [cells[column - 1]]) }),
+    getRange: (top: number, column: number, count: number) => ({
+      getValues: () => rows.slice(top - 1, top - 1 + count).map(cells => [cells[column - 1]]),
+      setValue: (value: string) => { rows[top - 1][column - 1] = value },
+    }),
   }
   const context = vm.createContext({
     PropertiesService: { getScriptProperties: () => ({ getProperty: () => 'synthetic-secret' }) },
@@ -83,4 +86,16 @@ test('the sheet script stores formula-like answers as plain text', async () => {
   post({ secret: 'synthetic-secret', row: { ...row, name: '=HYPERLINK("https://evil.test")', role: '+1', firm: '-1', email: '@x', message: ' \t=1+1', clients: '100–249' } })
   assert.deepEqual(rows[1].slice(2, 7), ['\'=HYPERLINK("https://evil.test")', "'+1", "'-1", "'@x", '100–249'])
   assert.equal(rows[1][11], "' \t=1+1")
+})
+
+test('unsubscribing marks every row for that address and no other', async () => {
+  const { rows, post } = await script()
+  const people = [['a@example.test', 'AM-000000000001'], ['A@Example.test', 'AM-000000000002'], ['b@example.test', 'AM-000000000003']]
+  for (const [email, reference] of people) post({ secret: 'synthetic-secret', row: { ...row, consent: 'Yes', email, reference } })
+  assert.equal(post({ secret: 'wrong', unsubscribe: 'a@example.test' }).ok, false)
+  let sent: unknown
+  await unsubscribeInTracker('a@example.test', env, async (_url, init) => { sent = JSON.parse(String(init?.body)); return Response.json({ ok: true }) })
+  assert.deepEqual(post(sent), { ok: true, found: 2 })
+  assert.deepEqual(rows.slice(1).map(cells => cells[12]), ['Unsubscribed', 'Unsubscribed', 'Yes'])
+  assert.equal(post({ secret: 'synthetic-secret', unsubscribe: 'nobody@example.test' }).ok, false)
 })

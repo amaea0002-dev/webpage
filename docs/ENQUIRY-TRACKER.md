@@ -32,12 +32,15 @@ version**. The address stays the same.
 const HEADINGS = ['Date', 'Source', 'Name', 'Role', 'Firm', 'Email', 'Clients', 'CRM', 'Start', 'Heard from', 'Needs', 'Message', 'Marketing consent', 'Reference', 'Status']
 const FIELDS = ['date', 'source', 'name', 'role', 'firm', 'email', 'clients', 'crm', 'start', 'heard', 'needs', 'message', 'consent', 'reference', 'status']
 const REFERENCE_COLUMN = FIELDS.indexOf('reference') + 1
+const EMAIL_COLUMN = FIELDS.indexOf('email') + 1
+const CONSENT_COLUMN = FIELDS.indexOf('consent') + 1
 
 function doPost(event) {
   let body
   try { body = JSON.parse(event.postData.contents) } catch (error) { return answer({ ok: false, error: 'unreadable' }) }
   const secret = PropertiesService.getScriptProperties().getProperty('SECRET')
   if (!secret || !body || body.secret !== secret) return answer({ ok: false, error: 'refused' })
+  if (body.unsubscribe) return unsubscribe(String(body.unsubscribe))
   const row = body.row || {}
   if (!/^AM-[A-F0-9]{12}$/.test(row.reference)) return answer({ ok: false, error: 'reference' })
 
@@ -61,6 +64,27 @@ function doPost(event) {
   }
 }
 
+// Somebody used the unsubscribe link: mark every row with their address.
+function unsubscribe(email) {
+  const lock = LockService.getScriptLock()
+  if (!lock.tryLock(8000)) return answer({ ok: false, error: 'busy' })
+  try {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
+    const rows = sheet.getLastRow() - 1
+    const known = rows > 0 ? sheet.getRange(2, EMAIL_COLUMN, rows, 1).getValues() : []
+    let found = 0
+    known.forEach((cells, index) => {
+      if (String(cells[0]).trim().toLowerCase() !== email.trim().toLowerCase()) return
+      sheet.getRange(index + 2, CONSENT_COLUMN, 1, 1).setValue('Unsubscribed')
+      found += 1
+    })
+    SpreadsheetApp.flush()
+    return answer(found ? { ok: true, found: found } : { ok: false, error: 'not found' })
+  } finally {
+    lock.releaseLock()
+  }
+}
+
 // A visitor's answer must never run as a formula. A leading apostrophe tells
 // Sheets to keep the value as text, and it is not shown in the cell.
 function plainText(value) {
@@ -79,7 +103,11 @@ function answer(result) {
 - A repeated reference is ignored, so a visitor who presses the button twice
   appears once.
 - **Status** starts as `New`. Change it by hand as you follow up. The website
-  never edits an existing row.
+  never changes it.
+- **Marketing consent** changes to `Unsubscribed` by itself when somebody uses the
+  unsubscribe link. Only email people whose newest row says `Yes`. If you don't
+  have the version of the script above, the website emails founders@ and asks you
+  to change it by hand.
 - The sheet holds personal information. The deletion rules in
   [Website operations](WEBSITE-OPERATIONS.md#data-retention-and-rights) apply
   to its rows too, including the sheet's version history.

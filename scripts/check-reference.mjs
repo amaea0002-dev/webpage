@@ -207,6 +207,7 @@ for (const [name, viewport] of [
       "/contact",
       "/register-interest",
       "/invite-only",
+      "/unsubscribe",
       "/privacy",
       "/cookies",
       "/security",
@@ -651,6 +652,7 @@ await check("Accessibility, both themes", async () => {
     "/contact",
     "/register-interest",
     "/invite-only",
+    "/unsubscribe",
     "/privacy",
     "/cookies",
   ])

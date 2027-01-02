@@ -18,7 +18,7 @@ const APP: Provider[] = [
 ]
 const WEBSITE: Provider[] = [
   { name: 'Vercel', does: 'Hosts this website and handles its forms', data: 'Website enquiries and technical request information', where: 'United States' },
-  { name: 'Resend', does: 'Sends your enquiry to our team', data: 'Website enquiries', where: 'United States' },
+  { name: 'Resend', does: 'Sends your enquiry to our team, and our emails to you', data: 'Website enquiries', where: 'United States' },
   { name: 'Google Workspace', does: 'Email and our list of enquiries', data: 'Correspondence and website enquiries', where: 'Countries where Google operates' },
   { name: 'Cloudflare', does: 'Checks that our registration form is used by people, not bots', data: 'Technical information such as your IP address', where: 'Countries where Cloudflare operates' },
   { name: 'Calendly', does: 'Booking calendar on our invitation page', data: 'Your name, email address and booking details', where: 'United States' },
@@ -45,7 +45,7 @@ function Providers({ caption, rows }: { caption: string; rows: Provider[] }) {
 
 export default function SubProcessorsPage() {
   return (
-    <LegalPage title="Sub-processors." eyebrow="Trust and security" lastUpdated="1 January 2027">
+    <LegalPage title="Sub-processors." eyebrow="Trust and security" lastUpdated="2 January 2027">
       <p className="body-large">These are the companies that help us run Amaea, what each one does and the data it handles.</p>
 
       <h2>In the Amaea app</h2>

@@ -58,7 +58,7 @@ export const CONTACT_SUBJECTS = ['Demo request', 'Founders programme', 'Integrat
 
 /** The exact wording beside the marketing tick box. It is recorded with each
  * answer, so change it here and nowhere else. */
-export const MARKETING_CONSENT = 'Keep me updated about Amaea by email. You can unsubscribe at any time. See our privacy notice.'
+export const MARKETING_CONSENT = 'I’d like to receive occasional emails from Amaea, including news and ideas for advice firms. You can unsubscribe at any time. See our privacy notice.'
 
 const INVITE_FIELDS: FieldSpec[] = [
   { name: 'name',       label: 'Your name',     required: true, max: LIMITS.short },
