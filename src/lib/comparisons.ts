@@ -181,7 +181,7 @@ export const COMPARISONS: readonly Comparison[] = [
         heading: 'What is intelliflo IQ?',
         paragraphs: [
           'IQ Engage records and writes up client meetings, then updates the client record once you approve it. IQ Suitability drafts the suitability report from that record. More assistants are on the way, including IQ Quality for checking files and IQ Compliance for a view across the firm.',
-          'intelliflo’s own pages gave slightly different dates for these when we looked, so ask intelliflo what’s available today.',
+          'Ask intelliflo what’s available today.',
         ],
       },
       {
