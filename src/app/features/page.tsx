@@ -7,7 +7,7 @@ import TeamAccess from "@/components/reference/TeamAccess";
 
 export const metadata = pageMetadata(
   "Amaea features | Every client, every review, every document",
-  "Explore seven Amaea workflows: client journeys, firm overview, insights, AI, Horizon, reports and integrations.",
+  "Client journeys, suitability reviews (including annual reviews), findings, Ask Amaea, FCA updates, reports and connections, all in one place.",
   "/features",
 );
 

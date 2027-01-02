@@ -14,15 +14,22 @@ const screens = {
   setup: "firm setup checklist",
 } as const;
 
-/** Screens retaken since the first set. This one is shown full width, so it is captured at double size. */
-const files: Partial<Record<keyof typeof screens, string>> = { ask: "ask-amaea-20270101" };
+/** Screens retaken since the first set, captured at double size so small text stays sharp. */
+const retaken: Partial<Record<keyof typeof screens, { file: string; height: number }>> = {
+  ask: { file: "ask-amaea-20270101", height: 1300 },
+  dashboard: { file: "dashboard-20270102", height: 1000 },
+  insights: { file: "insights-20270102", height: 1000 },
+  assistant: { file: "assistant-20270102", height: 1000 },
+  governance: { file: "governance-20270102", height: 1000 },
+};
 
 export type ProductScreen = keyof typeof screens;
 
 export default function ProductScreenshot({ screen, sizes = "(max-width: 760px) 92vw, 50vw" }: { screen: ProductScreen; sizes?: string }) {
+  const retake = retaken[screen];
   return (
-    <Image className="product-screenshot" src={`/product/${files[screen] ?? `${screen}-20261006`}.jpg`}
+    <Image className="product-screenshot" src={`/product/${retake?.file ?? `${screen}-20261006`}.jpg`}
       alt={`Amaea’s ${screens[screen]}, shown with made-up clients.`}
-      width={1440} height={files[screen] ? 1300 : 1000} sizes={sizes} quality={files[screen] ? 90 : 75} />
+      width={1440} height={retake?.height ?? 1000} sizes={sizes} quality={retake ? 90 : 75} />
   );
 }
