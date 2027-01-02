@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("Amaea plans and pricing | Compliance software for IFAs", "Two plans, Core and Pro. Amaea is priced by the size of your firm, with unlimited logins and no implementation fee.", "/pricing");
 
-/* Laid out from Hasna's approved mock-up, "Amaea plans page". Where its wording isn't true of the app yet, the line here says what is. */
+/* Plans and wording come from Hasna's approved mock-up, "Amaea plans page"; the look follows the rest of the site. Where the mock-up isn't true of the app yet, the line here says what is. */
 const included = [
   ["No implementation fee.", "Set-up, system connections and onboarding are all included in your plan, whether you pay monthly or annually."],
   ["Priced by firm.", "You pay according to the number of clients you look after, not the number of people who log in. Add advisers, paraplanners or compliance staff without the bill creeping up."],
@@ -84,53 +84,53 @@ const cell = (value: true | string) => value === true ? <Tick label="Included" /
 
 export default function Page() {
   return (
-    <div className="pp">
-      <h1>Plans and pricing</h1>
-      <section className="pp-card" aria-labelledby="pp-included">
-        <h2 className="pp-eyebrow" id="pp-included">What’s included</h2>
-        <div className="pp-included">{included.map(([title, text]) => <div key={title}><h3>{title}</h3><p>{text}</p></div>)}</div>
+    <div className="pp shell">
+      <section className="page-intro"><span className="eyebrow">Pricing</span><h1>Plans and pricing</h1></section>
+      <section className="pp-section" aria-labelledby="pp-included">
+        <h2 className="eyebrow" id="pp-included">What’s included</h2>
+        <div className="pp-included">{included.map(([title, text], index) => <div key={title}><span className="chapter-number">{`0${index + 1} /`}</span><h3>{title}</h3><p>{text}</p></div>)}</div>
       </section>
       <div className="pp-plans">
         {[{ name: "Core", lead: "Whole-book tracking, reviews and evidence", features: core }, { name: "Pro", lead: "Everything in Core, plus", features: pro }].map(plan => (
-          <section key={plan.name} className={`pp-card pp-plan ${plan.name === "Pro" ? "pp-pro" : ""}`}>
-            <div className="pp-heading"><h2>{plan.name}</h2><p>{plan.lead}</p></div>
+          <section key={plan.name} className="pp-plan">
+            <div className="pp-plan-heading"><h2>{plan.name}</h2><p>{plan.lead}</p></div>
             <ul>{plan.features.map(feature => <li key={feature}><Tick /><span>{feature}</span></li>)}</ul>
             <p className="pp-plan-foot">Priced to the size of your firm. Save 20% when you pay annually.</p>
           </section>
         ))}
       </div>
       <p className="pp-support">Amaea provides decision support; regulated advice and final compliance judgements remain with the firm’s authorised persons.</p>
-      <div className="pp-card pp-price">
+      <div className="pp-section pp-price">
         <p>We want every firm to pay a price that’s fair for them. Your price is based on the size of your firm and on whether you choose Core or Pro, and we’ll share it with you in your walkthrough. Pay annually and you’ll save 20%.</p>
-        <Link className="pp-button" href="/register-interest">Register your interest</Link>
+        <Link className="button" href="/register-interest">Register your interest</Link>
       </div>
-      <section className="pp-card">
-        <div className="pp-heading"><p className="pp-eyebrow">Your time has a cost</p><h2>The work behind the spreadsheet</h2></div>
+      <section className="pp-section">
+        <div className="pp-heading"><p className="eyebrow">Your time has a cost</p><h2>The work behind the spreadsheet</h2></div>
         <div className="pp-work">
           <div><h3>The jobs that repeat</h3><p>Logging fees, recording ATRs, matching files to the CRM. The same details get typed into several systems, and one small log can take about 1.5 hours a week.</p></div>
           <div><h3>The questions that don’t</h3><p>Which clients have documents missing? Questions like this can take days, because the answers sit in scanned files and folders.</p></div>
         </div>
         <p className="pp-ask">With Amaea, you just ask.</p>
       </section>
-      <section className="pp-card" id="plan-comparison">
-        <div className="pp-heading"><p className="pp-eyebrow">Find your fit</p><h2>The differences that matter</h2></div>
+      <section className="pp-section" id="plan-comparison">
+        <div className="pp-heading"><p className="eyebrow">Find your fit</p><h2>The differences that matter</h2></div>
         <div className="pp-table" tabIndex={0} role="region" aria-label="Plan comparison"><table>
           <caption className="sr-only">What Core and Pro include</caption>
           <thead><tr>{["Feature", "Core", "Pro"].map(name => <th key={name} scope="col">{name}</th>)}</tr></thead>
           <tbody>{comparison.map(([feature, ...cells]) => <tr key={feature}><th scope="row">{feature}</th>{cells.map((value, index) => <td key={index}>{cell(value)}</td>)}</tr>)}</tbody>
         </table></div>
       </section>
-      <section className="pp-card" id="availability">
-        <div className="pp-heading"><p className="pp-eyebrow">Your existing systems</p><h2>Where each connection stands</h2></div>
+      <section className="pp-section" id="availability">
+        <div className="pp-heading"><p className="eyebrow">Your existing systems</p><h2>Where each connection stands</h2></div>
         <div className="pp-connections">{connections.map(([name, status, text]) => <div key={name}><div><h3>{name}</h3><span>{status}</span></div><p>{text}</p></div>)}</div>
         <p className="pp-note">Verified client and annual-review CSV imports can also support your setup.</p>
         <div className="pp-system">
           <div><h3>Don’t see your system?</h3><p>We want to connect to as many systems as we can, and your feedback decides what comes next. Please let us know which ones you use.</p></div>
-          <Link className="pp-button pp-outline" href="/contact">Tell us your system</Link>
+          <Link className="button secondary" href="/contact">Tell us your system</Link>
         </div>
       </section>
-      <section className="pp-card pp-faq">
-        <div className="pp-heading"><p className="pp-eyebrow">Common questions</p><h2>A little more clarity</h2></div>
+      <section className="pp-section pp-faq">
+        <div className="pp-heading"><p className="eyebrow">Common questions</p><h2>A little more clarity</h2></div>
         <div className="pp-questions">{questions.map(([question, answer]) => <div key={question}><h3>{question}</h3><p>{answer}</p></div>)}</div>
       </section>
       <ReferenceInteractions />
