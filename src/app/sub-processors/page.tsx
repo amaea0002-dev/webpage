@@ -18,7 +18,7 @@ const APP: Provider[] = [
 ]
 const WEBSITE: Provider[] = [
   { name: 'Vercel', does: 'Hosts this website and handles its forms', data: 'Website enquiries and technical request information', where: 'United States' },
-  { name: 'Resend', does: 'Sends your enquiry to our team', data: 'Website enquiries', where: 'United States' },
+  { name: 'Resend', does: 'Sends your enquiry to our team, and our emails to you', data: 'Website enquiries', where: 'United States' },
   { name: 'Google Workspace', does: 'Email and our list of enquiries', data: 'Correspondence and website enquiries', where: 'Countries where Google operates' },
   { name: 'Cloudflare', does: 'Checks that our registration form is used by people, not bots', data: 'Technical information such as your IP address', where: 'Countries where Cloudflare operates' },
   { name: 'Calendly', does: 'Booking calendar on our invitation page', data: 'Your name, email address and booking details', where: 'United States' },

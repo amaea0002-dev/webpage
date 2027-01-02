@@ -11,7 +11,7 @@ if (process.argv.includes('--wait')) {
   assert.ok(ready, 'Website did not start within 30 seconds')
 }
 const results = []
-for (const path of ['/', '/about', '/features', '/ask-amaea', '/pricing', '/contact', '/register-interest', '/invite-only', '/privacy', '/cookies', '/terms', '/security', '/sub-processors']) {
+for (const path of ['/', '/about', '/features', '/ask-amaea', '/pricing', '/contact', '/register-interest', '/invite-only', '/unsubscribe', '/privacy', '/cookies', '/terms', '/security', '/sub-processors']) {
   const response = await fetch(new URL(path, base), { signal: AbortSignal.timeout(15_000) })
   assert.equal(response.status, 200, `${path} must be available`)
   assert.ok(response.headers.get('content-security-policy'), `${path} must have a CSP`)
@@ -22,7 +22,7 @@ for (const path of ['/', '/about', '/features', '/ask-amaea', '/pricing', '/cont
     assert.match(html, /method="post"/, 'Registration must use POST without JavaScript')
     assert.match(html, /action="\/api\/enquiries"/, 'Native registration endpoint missing')
   }
-  assert.equal(/<meta name="robots" content="[^"]*noindex/.test(html), path === '/invite-only', `${path} search visibility`)
+  assert.equal(/<meta name="robots" content="[^"]*noindex/.test(html), ['/invite-only', '/unsubscribe'].includes(path), `${path} search visibility`)
   results.push({ path, status: response.status })
 }
 for (const path of ['/waitlist', '/founders']) {
@@ -44,7 +44,7 @@ for (const [page, destination] of Object.entries(RETIRED_PAGES)) {
 }
 const sitemap = await (await fetch(new URL('/sitemap.xml', base))).text()
 assert.match(sitemap, /\/register-interest</)
-assert.doesNotMatch(sitemap, /invite-only|waitlist/, 'Unlisted pages must stay out of the sitemap')
+assert.doesNotMatch(sitemap, /invite-only|unsubscribe|waitlist/, 'Unlisted pages must stay out of the sitemap')
 const image = await fetch(new URL('/opengraph-image', base))
 assert.equal(image.status, 200)
 assert.match(image.headers.get('content-type') ?? '', /image\/png/)

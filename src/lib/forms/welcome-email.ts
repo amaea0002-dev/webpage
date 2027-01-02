@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { escapeHtml } from './escape-html.ts'
+import { unsubscribeLinks } from './unsubscribe-link.ts'
 
 type Environment = Record<string, string | undefined>
 
@@ -33,13 +34,14 @@ const HABITS = [
 ]
 const FEATURES_BEFORE = 'And if you’d like to see how Amaea could help you, our '
 const FEATURES_AFTER = ' shows exactly what it looks like, using an example firm.'
+const WHY = 'You’re getting this email because you ticked the box to hear from us when you registered your interest.'
 const PS = 'P.S. Any questions at all, you can always reply to this email.'
 
-export function welcomeEmail(name: string): { subject: string; html: string; text: string } {
+export function welcomeEmail(name: string, unsubscribe: string): { subject: string; html: string; text: string } {
   const greeting = `Hi ${firstName(name) ?? 'there'},`
   const text = [
     greeting, ...BEFORE, HABITS_TITLE, ...HABITS.map(([title, body]) => `${title}\n${body}`),
-    `${FEATURES_BEFORE}features page (${FEATURES})${FEATURES_AFTER}`, PS, 'Kind regards,\nHasna',
+    `${FEATURES_BEFORE}features page (${FEATURES})${FEATURES_AFTER}`, PS, 'Kind regards,\nHasna', `${WHY} Unsubscribe (${unsubscribe})`,
   ].join('\n\n')
 
   const font = 'font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;color:#2a2229;'
@@ -51,17 +53,21 @@ export function welcomeEmail(name: string): { subject: string; html: string; tex
     box(`<h1 style="margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.3;font-weight:normal;color:#371936;">${HABITS_TITLE}</h1>${HABITS.map(([title, body], index) => p(`<strong>${title}</strong><br>${body}`, index === HABITS.length - 1 ? '0' : '0 0 16px')).join('')}`),
     p(`${FEATURES_BEFORE}<a href="${FEATURES}" style="color:#371936;text-decoration:underline;">features page</a>${FEATURES_AFTER}`, '0 0 24px'),
     box(p(PS, '0')),
-    p('Kind regards,<br>Hasna', '0'),
+    p('Kind regards,<br>Hasna', '0 0 28px'),
+    `<p style="margin:0;padding-top:16px;border-top:1px solid #e3d9e1;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#6b5d69;">${WHY} <a href="${escapeHtml(unsubscribe)}" style="color:#371936;text-decoration:underline;">Unsubscribe</a></p>`,
   ].join('')}</td></tr></table></td></tr></table></body></html>`
   return { subject: SUBJECT, html, text }
 }
 
 export type WelcomeResult = 'off' | 'sent' | 'failed'
 
-/** Best effort: the registration already stands, whatever happens here. */
+/** Only for people who ticked the marketing box. Without a working unsubscribe
+ * link it stays off. Best effort: the registration already stands, whatever happens here. */
 export async function sendWelcomeEmail(contact: { name: string; email: string }, env: Environment, send: typeof fetch): Promise<WelcomeResult> {
   if (env.WELCOME_EMAIL_ENABLED !== 'true' || !env.RESEND_API_KEY) return 'off'
   if (!PLAIN_ADDRESS.test(contact.email)) return 'failed'
+  const links = unsubscribeLinks(contact.email, env)
+  if (!links) return 'failed'
   // One per address in Resend's 24-hour window, however often the form is sent.
   const key = createHash('sha256').update(contact.email.toLowerCase()).digest('hex')
   try {
@@ -69,7 +75,8 @@ export async function sendWelcomeEmail(contact: { name: string; email: string },
       method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `website-welcome/${key}` },
       signal: AbortSignal.timeout(5_000),
-      body: JSON.stringify({ from: env.WELCOME_EMAIL_FROM || 'Hasna at Amaea <hello@amaea.co.uk>', to: [contact.email], reply_to: REPLY_TO, ...welcomeEmail(contact.name) }),
+      body: JSON.stringify({ from: env.WELCOME_EMAIL_FROM || 'Hasna at Amaea <hello@amaea.co.uk>', to: [contact.email], reply_to: REPLY_TO, ...welcomeEmail(contact.name, links.page),
+        headers: { 'List-Unsubscribe': `<${links.oneClick}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } }),
     })
     if (!response.ok) return 'failed'
     const { id } = await response.json() as { id?: unknown }

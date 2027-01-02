@@ -20,7 +20,12 @@ export function trackerUrl(value: string | undefined): string | null {
  * Append one row to the team's sheet (see docs/ENQUIRY-TRACKER.md). The email
  * is the primary record, so this reports a problem but never throws.
  */
-export async function recordInTracker(row: TrackerRow, env: Environment, send: typeof fetch): Promise<TrackerResult> {
+export const recordInTracker = (row: TrackerRow, env: Environment, send: typeof fetch) => tellTracker({ row }, env, send)
+
+/** Mark every row for this address as unsubscribed. 'recorded' means at least one was found. */
+export const unsubscribeInTracker = (email: string, env: Environment, send: typeof fetch) => tellTracker({ unsubscribe: email }, env, send)
+
+async function tellTracker(change: { row: TrackerRow } | { unsubscribe: string }, env: Environment, send: typeof fetch): Promise<TrackerResult> {
   if (!env.ENQUIRY_TRACKER_URL && !env.ENQUIRY_TRACKER_SECRET) return 'off'
   const url = trackerUrl(env.ENQUIRY_TRACKER_URL)
   if (!url || !env.ENQUIRY_TRACKER_SECRET) return 'misconfigured'
@@ -30,7 +35,7 @@ export async function recordInTracker(row: TrackerRow, env: Environment, send: t
       method: 'POST',
       // Apps Script cannot read request headers, so the secret travels in the body.
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ secret: env.ENQUIRY_TRACKER_SECRET, row }),
+      body: JSON.stringify({ secret: env.ENQUIRY_TRACKER_SECRET, ...change }),
       redirect: 'manual',
       signal,
     })

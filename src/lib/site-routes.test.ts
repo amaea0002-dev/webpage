@@ -14,9 +14,10 @@ test('the old waitlist and founders addresses go to registration, temporarily', 
   assert.equal(isPublishedRoute('/waitlist'), false)
 })
 
-test('the invite page is public but absent from the sitemap', () => {
+test('the invite and unsubscribe pages are public but absent from the sitemap', () => {
   assert.equal(isPublishedRoute('/invite-only'), true)
+  assert.equal(isPublishedRoute('/unsubscribe'), true)
   const urls = sitemap().map(entry => entry.url)
   assert.ok(urls.includes('https://amaea.co.uk/register-interest'))
-  for (const hidden of ['invite-only', 'waitlist', 'founders']) assert.ok(!urls.some(url => url.includes(hidden)), hidden)
+  for (const hidden of ['invite-only', 'unsubscribe', 'waitlist', 'founders']) assert.ok(!urls.some(url => url.includes(hidden)), hidden)
 })
