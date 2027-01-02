@@ -19,7 +19,7 @@ export default function ReferenceFooter() {
           </div>
           <div>
             <h2>{"Integrations"}</h2>
-            <Link href="/features#chapter-7">{"Intelliflo"}</Link>
+            <Link href="/features#chapter-7">{"CRM"}</Link>
             <Link href="/features#chapter-7">{"SharePoint"}</Link>
             <Link href="/features#chapter-7">{"Import documents"}</Link>
           </div>

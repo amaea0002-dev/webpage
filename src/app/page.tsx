@@ -3,6 +3,7 @@ import ReferenceInteractions from "@/components/reference/ReferenceInteractions"
 import { pageMetadata, SITE_DESCRIPTION } from "@/lib/metadata";
 import FeatureChapters from "@/components/reference/FeatureChapters";
 import HeroSignature from "@/components/reference/HeroSignature";
+import SuitabilityReviews from "@/components/reference/SuitabilityReviews";
 
 export const metadata = pageMetadata(
   "Amaea | Compliance Software for IFAs \u00b7 Your peace of mind",
@@ -30,7 +31,7 @@ export default function Page() {
         </p>
         <div className="hero-bottom">
           <span className="eyebrow">
-            {"Compliance Software for IFAs and UK financial advisers"}
+            {"Compliance Software for IFAs"}
           </span>
           <a href="#story" className="scroll-link">
             {"Scroll to the story "}
@@ -617,6 +618,7 @@ export default function Page() {
       </section>
       {"\n\n"}
       <FeatureChapters />
+      <SuitabilityReviews />
       <ReferenceInteractions />
     </>
   );

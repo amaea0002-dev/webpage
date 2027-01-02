@@ -7,7 +7,7 @@ export const metadata = pageMetadata("Ask Amaea | Ask a question of the whole fi
 
 // Each question works word for word in the app today. Check the app before adding one.
 const questions = [
-  ["Which clients have a fee mismatch?", "See the signed fee next to the fee on record, client by client. Part of Pro."],
+  ["Which clients have a fee mismatch?", "See the signed fee next to the fee on your CRM, client by client."],
   ["Which client agreements are unsigned?", "Find the agreements with no signature on record, before anyone else does."],
   ["Where is our Consumer Duty evidence?", "See which clients have evidence for each outcome and where the gaps are, from your completed assessments."],
   ["Which clients have overdue reviews?", "The full list, for the whole firm or just one adviser."],

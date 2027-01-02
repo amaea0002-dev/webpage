@@ -18,7 +18,6 @@ export default function FeatureChapters() {
       id="features"
       aria-label="Seven ways Amaea supports your firm"
     >
-      <p className="product-preview-note shell">Real screens from the app, with made-up clients.</p>
       <article className="chapter shell" id="chapter-1">
         <div className="chapter-copy">
           <span className="chapter-number">{"01 /"}</span>
@@ -119,7 +118,7 @@ export default function FeatureChapters() {
           <h2>{"It runs on what you already use"}</h2>
           <p>
             {
-              "Connect Intelliflo to bring your clients across, and SharePoint to bring in their documents. We set both up with you. You can also bring clients and suitability reviews in from a spreadsheet. Once your firm approves it, Amaea AI reads your documents, from suitability reports to fact finds, and matches each one to a client for your team to check."
+              "Amaea connects to your CRM, including Intelliflo, to bring your clients across, and to SharePoint to bring in their documents. We set both up with you. You can also bring clients and suitability reviews in from a spreadsheet. Once your firm approves it, Amaea AI reads your documents, from suitability reports to fact finds, and matches each one to a client for your team to check."
             }
           </p>
           <DecisionSupport />
