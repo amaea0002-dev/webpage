@@ -21,8 +21,6 @@ const tools: [string, string, string?][] = [
   ["Model Office", "Scores the firm against FCA rules, and reviews files", "amaea-vs-model-office"],
   ["intelliflo IQ", "AI assistants inside the intelliflo office back office", "amaea-vs-intelliflo-iq"],
   ["Fintel (Simplybiz and threesixty)", "Compliance support, file reviews and an online compliance hub", "amaea-vs-fintel"],
-  ["Templi", "Writes and checks suitability reports"],
-  ["Saturn", "Meeting notes, reports and workflows"],
 ];
 const linked = new Set(COMPARISONS.map(({ slug }) => slug));
 
@@ -70,7 +68,7 @@ export default function Page() {
     </section>
     <section className="ask-section shell" aria-labelledby="tools">
       <h2 id="tools">Who does what</h2>
-      <p>A quick guide to some of the tools UK advice firms look at. Each description comes from the company’s own website, read on 2 January 2027.</p>
+      <p>A quick guide to some of the tools UK advice firms look at. Each description comes from the company’s own website.</p>
       <table className="provider-table compare-table">
         <caption className="sr-only">Compliance and advice tools and their main job</caption>
         <thead><tr><th scope="col">Name</th><th scope="col">Main job</th></tr></thead>

@@ -46,7 +46,7 @@ export default async function Page({ params }: Props) {
       <p className="compare-links"><Link href="/open-book-compliance">Open-book and point-in-time compliance, explained</Link></p>
     </section>
     <section className="ask-note shell" aria-label="Sources">
-      <p>{`What we say about ${item.name} comes from its own public pages, read on ${item.checked}. Products change, so please check with ${item.name} before you decide. If we’ve got something wrong, `}<Link href="/contact">tell us</Link> and we’ll put it right.</p>
+      <p>{`What we say about ${item.name} comes from its own public pages. Products change, so please check with ${item.name} before you decide. If we’ve got something wrong, `}<Link href="/contact">tell us</Link> and we’ll put it right.</p>
       <ul className="compare-sources">{item.sources.map(source => <li key={source.url}><a href={source.url} rel="noopener">{source.label}</a></li>)}</ul>
       <p>{`${item.name} is a separate company’s name or trade mark. Amaea isn’t endorsed by it.`}</p>
     </section>
