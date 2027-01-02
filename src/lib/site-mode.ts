@@ -4,7 +4,7 @@
 export const LISTED_ROUTES = ['/', '/about', '/features', '/ask-amaea', '/pricing', '/contact', '/register-interest', '/privacy', '/cookies', '/terms', '/security', '/sub-processors', '/open-book-compliance', '/compare/amaea-vs-advisoryai', '/compare/amaea-vs-aveni', '/compare/amaea-vs-model-office', '/compare/amaea-vs-intelliflo-iq', '/compare/amaea-vs-fintel', '/integrations/intelliflo-office', '/integrations/sharepoint'] as const
 
 /** Published for people who are sent the link: noindex, and not in the sitemap, header or footer. */
-export const UNLISTED_ROUTES = ['/invite-only'] as const
+export const UNLISTED_ROUTES = ['/invite-only', '/unsubscribe'] as const
 
 export const RELEASE_ROUTES = [...LISTED_ROUTES, ...UNLISTED_ROUTES] as const
 

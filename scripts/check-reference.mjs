@@ -207,6 +207,7 @@ for (const [name, viewport] of [
       "/contact",
       "/register-interest",
       "/invite-only",
+      "/unsubscribe",
       "/privacy",
       "/cookies",
       "/security",
@@ -595,7 +596,7 @@ await check("Top menu and homepage wording", async () => {
   assert.match(await page.title(), /Compliance Software for IFAs/);
   assert.equal(
     await page.locator(".hero-bottom .eyebrow").textContent(),
-    "Compliance Software for IFAs and UK financial advisers",
+    "Compliance Software for IFAs",
   );
 });
 await check("Page links land at the top, chapter links on their heading", async () => {
@@ -651,6 +652,7 @@ await check("Accessibility, both themes", async () => {
     "/contact",
     "/register-interest",
     "/invite-only",
+    "/unsubscribe",
     "/privacy",
     "/cookies",
   ])

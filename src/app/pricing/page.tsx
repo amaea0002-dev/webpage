@@ -12,7 +12,7 @@ const included = [
   ["One tool.", "Suitability-review tracking, your Consumer Duty evidence and firm-wide document questions sit in one place."],
 ];
 const core = [
-  "SharePoint and Intelliflo Office connections",
+  "CRM and SharePoint connections",
   "Firm health score, plus dashboards for clients, journeys and reviews",
   "Journey builder",
   "Document upload, read and matched to a client for you to confirm",
@@ -32,7 +32,7 @@ const pro = [
   "Custom integrations",
 ];
 const comparison: [string, true | string, true | string][] = [
-  ["SharePoint and Intelliflo Office connections", true, true],
+  ["CRM and SharePoint connections", true, true],
   ["Standard integrations, as they launch", true, true],
   ["Unlimited logins", true, true],
   ["Firm, client, journey and review dashboards", true, true],

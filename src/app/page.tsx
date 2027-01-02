@@ -4,6 +4,7 @@ import ReferenceInteractions from "@/components/reference/ReferenceInteractions"
 import { pageMetadata, SITE_DESCRIPTION } from "@/lib/metadata";
 import FeatureChapters from "@/components/reference/FeatureChapters";
 import HeroSignature from "@/components/reference/HeroSignature";
+import SuitabilityReviews from "@/components/reference/SuitabilityReviews";
 
 export const metadata = pageMetadata(
   "Amaea | Compliance Software for IFAs \u00b7 Your peace of mind",
@@ -31,7 +32,7 @@ export default function Page() {
         </p>
         <div className="hero-bottom">
           <span className="eyebrow">
-            {"Compliance Software for IFAs and UK financial advisers"}
+            {"Compliance Software for IFAs"}
           </span>
           <a href="#story" className="scroll-link">
             {"Scroll to the story "}
@@ -618,6 +619,7 @@ export default function Page() {
       </section>
       {"\n\n"}
       <FeatureChapters />
+      <SuitabilityReviews />
       <section className="ask-section shell" aria-labelledby="home-question">
         <h2 id="home-question">How is Amaea different from AI suitability report checkers?</h2>
         <p>A report checker looks at one piece of advice and tells you whether it stands up. Amaea looks at every client on your books, all year: who is due a review, which documents are missing and what to fix first.</p>

@@ -3,6 +3,7 @@ import ReferenceInteractions from "@/components/reference/ReferenceInteractions"
 import { pageMetadata } from "@/lib/metadata";
 import ProductCaptures from "@/components/reference/ProductCaptures";
 import FeatureChapters from "@/components/reference/FeatureChapters";
+import SuitabilityReviews from "@/components/reference/SuitabilityReviews";
 import TeamAccess from "@/components/reference/TeamAccess";
 
 export const metadata = pageMetadata(
@@ -21,6 +22,7 @@ export default function Page() {
       <FeatureChapters />
       <TeamAccess />
       <ProductCaptures />
+      <SuitabilityReviews />
       <ReferenceInteractions />
     </>
   );

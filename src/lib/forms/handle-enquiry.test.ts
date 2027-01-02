@@ -138,8 +138,9 @@ function services(overrides: Record<string, () => Response | Promise<Response>> 
   return { calls, send, emails: () => calls.filter(call => call.host === 'api.resend.com').map(call => call.body) }
 }
 const turnstile = { NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'site', TURNSTILE_SECRET_KEY: 'synthetic' }
-const everything = { ...env, ...turnstile, WELCOME_EMAIL_ENABLED: 'true', ENQUIRY_TRACKER_URL: 'https://script.google.com/macros/s/x/exec', ENQUIRY_TRACKER_SECRET: 'synthetic' }
+const everything = { ...env, ...turnstile, WELCOME_EMAIL_ENABLED: 'true', ENQUIRY_TRACKER_URL: 'https://script.google.com/macros/s/x/exec', ENQUIRY_TRACKER_SECRET: 'synthetic', UNSUBSCRIBE_SECRET: 'synthetic-secret-of-at-least-32-characters' }
 const signed = { ...data, 'cf-turnstile-response': 'token' }
+const agreed = { ...signed, marketing: 'yes' }
 
 test('the source is validated, shown in the subject and separates references', async () => {
   const { send, emails } = services()
@@ -199,14 +200,14 @@ test('a native post records every ticked box', async () => {
   assert.match(String(emails()[0].text), /help you most: Overdue suitability reviews, RMAR reporting/)
 })
 
-test('the welcome email follows only a verified waitlist registration, after the team email', async () => {
+test('the welcome email follows only a verified waitlist registration that ticked the box, after the team email', async () => {
   const on = services()
-  const body = await (await handleEnquiry(request(signed), { ...base, env: everything, send: on.send })).json()
+  const body = await (await handleEnquiry(request(agreed), { ...base, env: everything, send: on.send })).json()
   assert.equal(body.welcome, true)
   assert.deepEqual(hosts(on.calls.map(call => `https://${call.host}`)), ['challenges.cloudflare.com', 'api.resend.com', 'script.google.com', 'api.resend.com'])
   assert.deepEqual(on.emails()[0].to, ['inbox@example.test'])
   assert.deepEqual(on.emails()[1].to, ['test@example.test'])
-  for (const [fields, settings] of [[signed, { ...everything, WELCOME_EMAIL_ENABLED: undefined }], [data, { ...everything, NEXT_PUBLIC_TURNSTILE_SITE_KEY: undefined }], [{ ...signed, source: 'invite-only' }, everything]] as const) {
+  for (const [fields, settings] of [[signed, everything], [agreed, { ...everything, WELCOME_EMAIL_ENABLED: undefined }], [{ ...data, marketing: 'yes' }, { ...everything, NEXT_PUBLIC_TURNSTILE_SITE_KEY: undefined }], [{ ...agreed, source: 'invite-only' }, everything]] as const) {
     const off = services()
     const reply = await (await handleEnquiry(request(fields), { ...base, env: settings, send: off.send })).json()
     assert.equal(reply.ok, true)
@@ -233,7 +234,7 @@ test('tracker and welcome failures never fail the visitor and log no personal da
   const events: unknown[] = []
   let emails = 0
   const service = services({ 'script.google.com': () => { throw new Error('test@example.test') }, 'api.resend.com': () => ++emails === 1 ? Response.json({ id: 'id' }) : new Response('test@example.test', { status: 500 }) })
-  const response = await handleEnquiry(request(signed), { ...base, env: everything, send: service.send, log: event => events.push(event) })
+  const response = await handleEnquiry(request(agreed), { ...base, env: everything, send: service.send, log: event => events.push(event) })
   assert.equal(response.status, 200)
   assert.equal((await response.json()).welcome, false)
   assert.deepEqual(events.map(event => (event as { event: string }).event), ['enquiry.accepted', 'enquiry.tracker_failed', 'enquiry.welcome_failed'])

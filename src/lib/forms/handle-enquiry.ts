@@ -142,7 +142,7 @@ export async function handleEnquiry(request: Request, dependencies: Dependencies
   if (dependencies.defer) dependencies.defer(track)
   else await track()
 
-  const welcome = source === 'waitlist' && turnstile === 'passed' ? await sendWelcomeEmail({ name: fields.name, email: fields.email }, env, send) : 'off'
+  const welcome = source === 'waitlist' && turnstile === 'passed' && fields.marketing ? await sendWelcomeEmail({ name: fields.name, email: fields.email }, env, send) : 'off'
   if (welcome === 'failed') log({ event: 'enquiry.welcome_failed', reference })
   return reply(200, 'Thank you for registering your interest.', {}, reference, welcome === 'sent')
 }
