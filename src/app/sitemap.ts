@@ -14,7 +14,7 @@ const LAST_CHANGED: Record<(typeof LISTED_ROUTES)[number], string> = {
   '/cookies': '2026-12-29',
   '/terms': '2027-01-01',
   '/security': '2027-01-02',
-  '/sub-processors': '2027-01-01',
+  '/sub-processors': '2027-01-02',
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
