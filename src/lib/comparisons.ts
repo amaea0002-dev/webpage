@@ -172,7 +172,7 @@ export const COMPARISONS: readonly Comparison[] = [
     rows: [
       { question: 'Main job', amaea: AMAEA_JOB, other: 'AI assistants for the admin around advice, from preparing for the meeting to checking the file' },
       { question: 'Where it works', amaea: 'In its own app, connected to Intelliflo Office and SharePoint', other: 'Inside intelliflo office' },
-      { question: 'Compliance', amaea: 'Findings, missing documents, reviews and reports for every client', other: 'IQ Quality, to check files, and IQ Compliance. Not released yet' },
+      { question: 'Compliance', amaea: 'Findings, missing documents, reviews and reports for every client', other: 'IQ Quality, to check files, and IQ Compliance. Neither is released yet' },
       { question: 'Tracks reviews due across the firm', amaea: AMAEA_REVIEWS, other: 'Not covered on the IQ pages we read. Ask intelliflo what intelliflo office itself offers' },
       { question: 'Cost', amaea: 'Priced by the size of your firm, with set-up included', other: 'On top of the standard intelliflo office licence' },
     ],
@@ -180,7 +180,7 @@ export const COMPARISONS: readonly Comparison[] = [
       {
         heading: 'What is intelliflo IQ?',
         paragraphs: [
-          'IQ Engage records and writes up client meetings, then updates the client record once you approve it. IQ Suitability drafts the suitability report from that record. More assistants are on the way, including IQ Quality for checking files and IQ Compliance.',
+          'IQ Engage records and writes up client meetings, then updates the client record once you approve it. IQ Suitability drafts the suitability report from that record. IQ Quality, for checking files, and IQ Compliance are not released yet.',
           'Ask intelliflo what’s available today.',
         ],
       },
