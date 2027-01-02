@@ -53,7 +53,7 @@ export const CRMS = ['Intelliflo', 'Iress Xplan', 'Curo', 'Plannr', 'Advisa Cent
 export const START_TIMES = ['As soon as possible', 'In the next six months', 'Just exploring for now'] as const
 export const RECOMMENDED = 'Recommended by another firm'
 export const HEARD_FROM = ['LinkedIn', RECOMMENDED, 'An event', 'Search engine', 'Other'] as const
-export const NEEDS = ['Overdue annual reviews', 'Missing client documents', 'Consumer Duty board reports', 'Vulnerable client evidence', 'RMAR reporting', 'Getting ready for an FCA visit'] as const
+export const NEEDS = ['Overdue suitability reviews', 'Missing client documents', 'Consumer Duty board reports', 'Vulnerable client evidence', 'RMAR reporting', 'Getting ready for an FCA visit'] as const
 export const CONTACT_SUBJECTS = ['Demo request', 'Founders programme', 'Integration', 'Press', 'Something else'] as const
 
 /** The exact wording beside the marketing tick box. It is recorded with each

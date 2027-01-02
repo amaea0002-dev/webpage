@@ -22,8 +22,8 @@ export default function HomeHero() {
         </div>
         <figure className="product-preview">
           <div className="product-preview-heading"><span>Amaea</span><span>Product preview</span></div>
-          <a className="product-preview-window" href="/product/dashboard-20261006.jpg" target="_blank" rel="noreferrer" aria-label="Open the fictional demo dashboard screenshot at full size">
-            <Image src="/product/dashboard-20261006.jpg" width={1440} height={1000} sizes="(max-width: 860px) 100vw, 55vw" alt="The current Amaea dashboard with recorded findings, overdue reviews and evidence gaps, using fictional records." loading="eager" fetchPriority="high" />
+          <a className="product-preview-window" href="/product/dashboard-20270102.jpg" target="_blank" rel="noreferrer" aria-label="Open the fictional demo dashboard screenshot at full size">
+            <Image src="/product/dashboard-20270102.jpg" width={1440} height={1000} sizes="(max-width: 860px) 100vw, 55vw" alt="The current Amaea dashboard with recorded findings, overdue reviews and evidence gaps, using fictional records." loading="eager" fetchPriority="high" />
           </a>
           <figcaption>
             <strong>Your firm, at a glance.</strong>

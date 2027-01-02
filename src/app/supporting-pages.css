@@ -355,3 +355,6 @@
     animation: reference-link-wait 1.2s ease-in-out infinite;
   }
 }
+
+/* Note between two chapters: two short paragraphs, then the source. */
+.review-note p + p { margin-top: -10px; }

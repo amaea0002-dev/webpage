@@ -26,7 +26,7 @@ export default function ReferenceFooter() {
           <div>
             <h2>{"Compliance capabilities"}</h2>
             <Link href="/features#chapter-1">{"Client journeys"}</Link>
-            <Link href="/features#chapter-2">{"Annual reviews"}</Link>
+            <Link href="/features#suitability-reviews">{"Suitability Reviews"}</Link>
             <Link href="/features#chapter-4">{"Consumer Duty"}</Link>
             <Link href="/features#chapter-6">{"RMAR & reports"}</Link>
           </div>

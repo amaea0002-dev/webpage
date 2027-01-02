@@ -49,6 +49,18 @@ export default function FeatureChapters() {
           <figcaption>Your whole firm on one screen.</figcaption>
         </figure>
       </article>
+      <div className="stay-in-control review-note shell" id="suitability-reviews">
+        <h2>Suitability Reviews (including annual reviews)</h2>
+        <p>
+          From 2 June 2027, the FCA is removing the fixed annual suitability review. Your firm will decide how often
+          to review each client, and you’ll need to be able to show why.
+        </p>
+        <p>
+          With Amaea, you set your firm’s usual timeframe, change it for any client who needs something different, and
+          record your reason alongside it. So when the rules change, you’re ready.
+        </p>
+        <a className="underlined" href="https://www.fca.org.uk/publications/policy-statements/ps26-27-simplifying-pensions-and-investment-advice-rules" target="_blank" rel="noopener noreferrer">Read the FCA’s policy statement, PS26/27<span className="sr-only"> (opens in a new tab)</span></a>
+      </div>
       <article className="chapter shell" id="chapter-3">
         <div className="chapter-copy">
           <span className="chapter-number">{"03 /"}</span>
@@ -119,7 +131,7 @@ export default function FeatureChapters() {
           <h2>{"It runs on what you already use"}</h2>
           <p>
             {
-              "Bring your clients and annual reviews in from a spreadsheet to get started. Once your firm approves it, Amaea AI reads your documents, from suitability reports to fact finds, and suggests which client each one belongs to. You confirm the match. SharePoint is set up with you during onboarding, and Intelliflo is on the way."
+              "Bring your clients and suitability reviews in from a spreadsheet to get started. Once your firm approves it, Amaea AI reads your documents, from suitability reports to fact finds, and suggests which client each one belongs to. You confirm the match. SharePoint is set up with you during onboarding, and Intelliflo is on the way."
             }
           </p>
           <DecisionSupport />
