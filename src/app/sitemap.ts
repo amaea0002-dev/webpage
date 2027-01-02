@@ -7,7 +7,7 @@ const LAST_CHANGED: Record<(typeof LISTED_ROUTES)[number], string> = {
   '/about': '2027-01-01',
   '/features': '2027-01-01',
   '/ask-amaea': '2027-01-01',
-  '/pricing': '2027-01-01',
+  '/pricing': '2027-01-02',
   '/contact': '2027-01-01',
   '/register-interest': '2027-01-01',
   '/privacy': '2027-01-01',
