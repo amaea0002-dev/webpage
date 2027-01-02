@@ -17,6 +17,10 @@ const screens = {
 /** Screens retaken since the first set, captured at double size so small text stays sharp. */
 const retaken: Partial<Record<keyof typeof screens, { file: string; height: number }>> = {
   ask: { file: "ask-amaea-20270101", height: 1300 },
+  dashboard: { file: "dashboard-20270102", height: 1000 },
+  insights: { file: "insights-20270102", height: 1000 },
+  assistant: { file: "assistant-20270102", height: 1000 },
+  governance: { file: "governance-20270102", height: 1000 },
   integrations: { file: "integrations-20270102", height: 1000 },
 };
 

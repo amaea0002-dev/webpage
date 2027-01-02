@@ -463,7 +463,7 @@ await check("Pricing: Core and Pro, no public prices", async () => {
     .evaluateAll((es) => es.map((e) => e.getBoundingClientRect().top));
   assert.equal(columns.length, 2);
   assert.ok(Math.abs(columns[0] - columns[1]) < 1);
-  // Every answer is on show, as in the mock-up.
+  // Every answer is on show.
   assert.equal(await page.locator(".pp-questions h3").count(), 13);
   assert.ok(await page.locator(".pp-questions p").last().isVisible());
 });
@@ -514,14 +514,14 @@ await check("Registration form with mocked replies (no email)", async () => {
   assert.equal(await page.locator("#interest-heardOther").isVisible(), false);
   await firm.fill("Sterling Wealth");
   await page.getByLabel("RMAR reporting").check();
-  await page.getByLabel("Overdue annual reviews").check();
+  await page.getByLabel("Overdue suitability reviews").check();
   await submit.click();
   await page.getByText("Kept. Please try again.").waitFor();
   assert.equal(
     await page.locator("#interest-name").inputValue(),
     "Preview Test",
   );
-  assert.deepEqual(sent.needs, ["Overdue annual reviews", "RMAR reporting"]);
+  assert.deepEqual(sent.needs, ["Overdue suitability reviews", "RMAR reporting"]);
   assert.equal(sent.source, "waitlist");
   assert.equal(sent.heardFirm, "Sterling Wealth");
   assert.equal(await firm.inputValue(), "Sterling Wealth");
