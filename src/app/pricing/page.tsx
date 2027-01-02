@@ -53,7 +53,7 @@ const comparison: [string, true | string, true | string][] = [
   ["Custom integrations", "", true],
 ];
 const connections = [
-  ["Intelliflo Office", "Live", "Your client records come straight across, with each client’s adviser and status."],
+  ["Intelliflo Office", "Live", "Your clients come straight across, each with their adviser and status."],
   ["SharePoint", "Live", "Your client files are read straight from your SharePoint library, with permissions agreed at setup."],
   ["Salesforce, Curo, Assureweb", "Planned", "On our list. We’ll confirm timing in your walkthrough."],
 ];
